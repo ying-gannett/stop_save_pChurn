@@ -43,14 +43,15 @@ The assignment itself is created outside this repository and read from `gannett-
 
 The primary business question is whether the retention strategies—especially the pChurn-based Tiered strategy—improve retained-customer value relative to Control and Midpoint without creating excessive offer-seeking behavior or repeat-stop/restart loopholes.
 
-The repository approaches that question through four related result families:
+The repository approaches that question through five related result families:
 
 1. **Contact and retention:** What share contacts after the price notice, and among contacted users what share is Saved versus voluntarily Stopped?
 2. **Revenue efficiency:** How much standardized post-contact revenue is generated per contacted subscription (CNRC), by cohort, treatment, starting price, risk tier, market, and behavior type?
 3. **Offer-seeking and restart behavior:** Which users repeatedly contact through multiple channels, pay below the intended stop-save rate, stop and restart, or restart on a different contract/rate?
 4. **Customer behavior and timing:** How do engagement profiles differ across populations, and how is first-contact timing associated with the Saved rate and CNRC?
+5. **Contact propensity:** Among mature users in starting-price group `5. <=19.99`, which pre-contact usage, RFV, price, pChurn, and market signals predict contact after the pricing email, and can the ranking identify candidates for a prospective alternative-pricing test?
 
-The implemented analyses are primarily descriptive. Treatment assignment may support causal comparisons if the external design confirms randomization and balance, but this repository does not itself establish those assumptions. Contact timing, contact channel, Gamer status, and payment behavior are post-assignment outcomes and must not be interpreted as randomized treatments.
+Most implemented analyses are descriptive; the contact-propensity notebook is predictive. Treatment assignment may support causal comparisons if the external design confirms randomization and balance, but this repository does not itself establish those assumptions. Contact timing, contact channel, Gamer status, and payment behavior are post-assignment outcomes and must not be interpreted as randomized treatments. Contact propensity predicts behavior under the observed price-increase policy; it does not estimate the causal effect of withholding a price increase.
 
 ### Common analysis definitions
 
@@ -60,7 +61,7 @@ The implemented analyses are primarily descriptive. Treatment assignment may sup
 | First contact | The earliest call or online-cancel timestamp after the pricing notice, stored as `earliest_contact_date`. |
 | Saved | A contacted subscription with `churn_code = 0`, meaning no permanent stop was found. This is a retention-based proxy, not a recorded offer-acceptance event. |
 | Voluntary Stopped | `churn_code = 1`, derived from a voluntary permanent-stop event. |
-| Involuntary/other Stopped | `churn_code = 2`; should be excluded from all analysis. |
+| Involuntary/other Stopped | `churn_code = 2`; excluded from the current retention and revenue outcome analyses. The pre-email contact-propensity population is not filtered on future `churn_code`, because that outcome is unavailable at scoring time; it may be retained only as a post-model diagnostic. |
 | No Action | No contact; if there is also no stop, `churn_code` is set to null rather than Saved. |
 | Repeat stop-save | No rejoin plus contact through both channels or at least two contact points; P2 further labels whether the user paid below the stop-save price. |
 | Repeat restarter | A voluntary stopper who saw an offer within 90 days of notice, stopped within 90 days of notice, and started a new subscription within 90 days of that stop. The restart is labeled intro or winback. |
@@ -79,10 +80,11 @@ Use the analyses in this order:
 2. Run `examine_result.ipynb` for the top-level treatment, cohort, price-point, Gamer, and market scorecard.
 3. Use `EDA_complete_v3.ipynb` to understand population mix and behavioral differences that may explain aggregate performance.
 4. Use `contact_timing_acceptance_analysis.ipynb` to describe the association between first-contact timing, the Saved proxy, and CNRC.
-5. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
-6. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
+5. Use `contact_propensity_model.ipynb` to evaluate pre-contact signals, out-of-time probability calibration, and lift for mature users in starting-price group `5. <=19.99`.
+6. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
+7. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
 
-All three notebooks currently hard-code production result tables. A staging preparation run is suitable for validation, but it does not change notebook inputs unless the notebook queries are deliberately redirected for a staging comparison.
+All four primary analysis notebooks currently hard-code production result tables. A staging preparation run is suitable for validation, but it does not change notebook inputs unless the notebook queries are deliberately redirected for a staging comparison.
 
 ## 2. Prepare-data skill and data lineage
 
@@ -115,7 +117,7 @@ daily GA platform sessions ─────────────────�
 | 3. P1 events | `src/sql/ss_test_P1_gcp_events.sql` | `test_results_zone.ss_test_P1_gcp_events` | One experiment event record per targeted subscription/account after consolidating pricing targets, calls, online-cancel contacts, permanent stops, and starts. Derives contact channel/count/timing, Saved/Stopped status, conflicts, repeat stop-saves, and repeat restarts. |
 | 4. P2 combined result | `src/sql/ss_test_P2_combined_results.sql` | `ss_test_P2_combined_results_unfiltered` and filtered `ss_test_P2_combined_results` | Joins the external assignments to P1, weekly pChurn and source features, plus paid invoices. Adds cohort/treatment, prices and the canonical starting-price group, risk tier, frequency/breadth/tenure/cost, actual and standardized revenue, payment behavior, Gamer labels, and the mature cutoff flag. |
 | 5. Repeat-restart revenue | `src/sql/ss_test_P3_revenue_analysis.sql` | `test_results_zone.ss_test_P3_revenue_analysis` | One row per original Repeat restarter. Compares actual paid restart-invoice value with a fixed-original-stop-save-price scenario and labels first service period plus whether a restart stop-save rate was applied. This is a scenario analysis, not a causal estimate. |
-| 6. Usage features | `src/sql/ss_test_P3_usages_features.sql` | `test_results_zone.ss_test_P3_usages_features` | P2 result enriched with market metadata, RFV model score/bin, favorite platform(s), and average engaged sessions per day in the trailing 90 days. This is the main input to all three requested notebooks. |
+| 6. Usage features | `src/sql/ss_test_P3_usages_features.sql` | `test_results_zone.ss_test_P3_usages_features` | P2 result enriched with market metadata, RFV model score/bin, favorite platform(s), and average engaged sessions per day in the trailing 90 days. This is the main input to the four primary analysis notebooks. |
 
 In staging, all mutable outputs above are redirected to `gannett-datascience.stop_save_refactor_staging`. The external intervention table and selected-market reference remain read-only production inputs in both environments.
 
@@ -233,7 +235,37 @@ Contact timing is chosen by the user after assignment, so the notebook supports 
 
 Sections 4-6 contain commented-out code for point-biserial correlations, bootstrap intervals, spline logistic models, a treatment-by-timing likelihood-ratio test, adjusted weekly odds ratios, and a headline model table. Their old cell outputs and CSV files can remain visible even though the code is currently archived. Do not treat those modeled results as refreshed by a current notebook run unless the code is deliberately re-enabled, reviewed, and executed.
 
-## 6. Working rules for future analysis
+## 6. `contact_propensity_model.ipynb`
+
+### Business question and decision point
+
+The notebook asks whether signals available before the pricing email can rank mature subscriptions in starting-price group `5. <=19.99` by their likelihood of contacting after the planned increase. The operational idea is to identify possible "sleeping bear" users for whom the business may test no increase, a delayed increase, or a smaller increase.
+
+The prediction is made from the inference-date feature snapshot, before the pricing email. The estimand is the probability of contact within a fixed number of days after the email, conditional on receiving the planned price increase. The primary horizon is 90 days: the production timing curve showed substantial contact after day 60, and 90 days aligns with the existing P1 contact window. The notebook still reports the cumulative timing of first contact among older batches so this boundary remains visible.
+
+### Population, label, and features
+
+The training population reads `test_results_zone.ss_test_P3_usages_features` and keeps one row per subscription with `is_two_payment_cycle_ago = 1`, the canonical `start_price_group = '5. <=19.99'`, and complete follow-up for the configured contact horizon. The currently deployed production P3 snapshot predates the canonical `start_price_group` column, so the notebook reproduces the exact P2 `start_price` CASE definition in its extraction SQL; a refreshed P3 table will yield the same population. Maturity remains the established batch-age rule; the fixed label horizon separately ensures that every training row has the same opportunity to become a positive case.
+
+The label is 1 when first call-center or online-cancel contact occurs from the email date through the configured horizon and 0 otherwise. A contact after the horizon remains 0 for that fixed-horizon target.
+
+The feature allowlist contains only pre-contact fields: pChurn frequency, breadth, tenure, cost and source risk tier; RFV score/bin; trailing-90-day engaged sessions and favorite platform; start price, step-up price, and price-increase amount/percentage; market attributes; and cohort. Treatment, stop-save price, IDs, dates, contact channel/count/timing, repeat stop-save/restart behavior, churn outcomes, payments, and revenue are not predictors. Future `churn_code` is not used to define the modeling population; it is loaded only for a descriptive holdout diagnostic.
+
+P3 inherits the filtered P2 population, which excludes some rows using post-contact full-target payment and contact/stop conflict fields. The notebook reports an audit against unfiltered P2 so this selection boundary remains visible. A future operational scoring dataset should reuse the same inference-date feature definitions without applying those post-contact filters.
+
+### Modeling and evaluation
+
+The notebook uses scikit-learn implementations rather than project-specific model code: a prevalence baseline, regularized logistic regression as the interpretable primary model, and histogram gradient boosting as a nonlinear challenger. Assignment weeks are split chronologically into training, validation, and untouched holdout periods. No oversampling is used because the output must preserve probability calibration.
+
+Evaluation includes ROC-AUC, PR-AUC, log loss, Brier score, calibration by probability bin, propensity-decile lift, cumulative contact capture, stability by cohort and pChurn tier, permutation importance, and logistic coefficients. The primary model should remain logistic regression unless the challenger provides a meaningful and stable out-of-time improvement.
+
+### Supporting a "not pricing" decision
+
+Contact propensity is a screening tool, not a pricing-policy effect estimate. It identifies users likely to contact if they receive the increase, but it does not show what their churn or revenue would have been without the increase. Candidate selection should therefore combine contact propensity with existing pChurn risk, expected price increase, expected retained revenue, retention-offer cost, and service cost.
+
+The recommended next step is a prospective randomized policy test among eligible high-propensity users, comparing standard pricing with the proposed no-price, delayed-price, or reduced-price policy. Contact rate, voluntary churn, retained revenue, offer cost, and service cost should be measured over a predeclared horizon. That experiment—not the propensity model alone—determines whether withholding pricing improves net retained revenue.
+
+## 7. Working rules for future analysis
 
 - Inspect the upstream SQL population and filters before changing a notebook result.
 - Use `src/run_prepare_data.py`; do not execute the six workflow SQL files directly for a refresh.

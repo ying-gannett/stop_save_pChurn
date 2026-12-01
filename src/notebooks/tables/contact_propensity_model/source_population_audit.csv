@@ -1,0 +1,2 @@
+p2_unfiltered_rows,p2_unfiltered_contacts,excluded_paid_target_rows,excluded_paid_target_contacts,excluded_missing_conflict_rows,excluded_conflict_rows,rows_passing_p2_filters,contacts_passing_p2_filters,p3_rows_loaded,p3_contacts_loaded
+21282,1826,10,10,1,314,20957,1812,20957,1812

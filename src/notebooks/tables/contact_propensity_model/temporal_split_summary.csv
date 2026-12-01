@@ -1,0 +1,4 @@
+split,first_inference_date,last_inference_date,weeks,subscriptions,contacts,contact_rate
+Train,2026-03-29,2026-06-14,12,6087,600,0.09857072449482504
+Validation,2026-06-21,2026-07-12,4,4827,403,0.0834887093432774
+Test,2026-07-19,2026-08-16,5,10043,809,0.08055361943642338

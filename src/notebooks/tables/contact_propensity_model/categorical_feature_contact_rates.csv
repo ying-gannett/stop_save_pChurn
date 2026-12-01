@@ -1,0 +1,77 @@
+feature,feature_value,subscriptions,contacts,contact_rate
+src_risk_tier,4. Med-High,1506,166,0.1102257636122178
+src_risk_tier,2. Med-Low,4805,439,0.09136316337148803
+src_risk_tier,Missing,4250,378,0.08894117647058823
+src_risk_tier,3. Medium,5505,470,0.08537693006357856
+src_risk_tier,1. Low,4849,357,0.07362342751082697
+src_risk_tier,5. High,42,2,0.047619047619047616
+rfv_bin,Missing,26,3,0.11538461538461539
+rfv_bin,Indifferent,1995,210,0.10526315789473684
+rfv_bin,AtRisk,3729,378,0.10136765888978279
+rfv_bin,Moderate,1905,165,0.08661417322834646
+rfv_bin,Zombie,4845,413,0.08524251805985553
+rfv_bin,Enthusiast,2211,179,0.08095884215287201
+rfv_bin,SuperUser,6246,464,0.07428754402817804
+favor_platforms,mobileweb | desktop | native app,2,1,0.5
+favor_platforms,mobileweb | native app,23,4,0.17391304347826086
+favor_platforms,desktop | native app,24,4,0.16666666666666666
+favor_platforms,native app | desktop,40,6,0.15
+favor_platforms,mobileweb,2620,260,0.09923664122137404
+favor_platforms,mobileweb | desktop,54,5,0.09259259259259259
+favor_platforms,Missing,5512,485,0.08798984034833092
+favor_platforms,desktop,5376,445,0.08277529761904762
+favor_platforms,native app,7225,597,0.08262975778546713
+favor_platforms,native app | mobileweb,28,2,0.07142857142857142
+favor_platforms,desktop | mobileweb,48,3,0.0625
+favor_platforms,desktop | mobileweb | native app,2,0,0.0
+favor_platforms,mobileweb | native app | desktop,1,0,0.0
+favor_platforms,native app | desktop | mobileweb,1,0,0.0
+favor_platforms,native app | mobileweb | desktop,1,0,0.0
+market,Brevard,168,24,0.14285714285714285
+market,Treasure Coast,303,43,0.1419141914191419
+market,Cherry Hill,61,8,0.13114754098360656
+market,Green Bay,131,17,0.1297709923664122
+market,Tallahassee,213,26,0.12206572769953052
+market,Pensacola,128,15,0.1171875
+market,SpringfieldIL,231,27,0.11688311688311688
+market,Asheville,141,16,0.11347517730496454
+market,Asbury,502,55,0.10956175298804781
+market,Memphis,194,21,0.10824742268041238
+market,Cincinnati,626,66,0.10543130990415335
+market,Eugene,38,4,0.10526315789473684
+market,WilmingtonDE,619,65,0.1050080775444265
+market,Bergen,355,37,0.10422535211267606
+market,Reno,248,25,0.10080645161290322
+market,Naples,408,40,0.09803921568627451
+market,Phoenix,932,90,0.09656652360515021
+market,Daytona Beach,825,78,0.09454545454545454
+market,Milwaukee,806,76,0.09429280397022333
+market,Sarasota,1663,156,0.09380637402285028
+market,Erie,460,43,0.09347826086956522
+market,Knoxville,343,32,0.09329446064139942
+market,Peoria,86,8,0.09302325581395349
+market,Lansing,167,15,0.08982035928143713
+market,Sioux Falls,79,7,0.08860759493670886
+market,Gainesville,609,53,0.08702791461412152
+market,Columbus,606,51,0.08415841584158416
+market,Oklahoma City,274,23,0.08394160583941605
+market,Providence,1450,121,0.08344827586206896
+market,Akron,157,13,0.08280254777070063
+market,Cape Cod,1197,93,0.07769423558897243
+market,Westchester,1222,93,0.07610474631751228
+market,Louisville,448,34,0.07589285714285714
+market,Palm Beach,2170,160,0.07373271889400922
+market,Middletown,123,9,0.07317073170731707
+market,Stockton,96,7,0.07291666666666667
+market,Binghamton,286,19,0.06643356643356643
+market,JacksonvilleFL,1295,84,0.06486486486486487
+market,Utica,50,3,0.06
+market,Worcester,991,45,0.045408678102926335
+market,Evansville,171,7,0.04093567251461988
+market,Lubbock,85,3,0.03529411764705882
+market_tier,1,15004,1317,0.08777659290855772
+market_tier,2,5953,495,0.08315135225936503
+is_T1T2,T1T2,8674,840,0.09684113442471755
+is_T1T2,Others,12283,972,0.07913376211023365
+is_selected_80Mkts,Others,4244,377,0.08883129123468426
+is_selected_80Mkts,Selected_81Mkts,16713,1435,0.08586130557051397
