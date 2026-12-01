@@ -1,10 +1,4 @@
 feature,feature_value,subscriptions,contacts,contact_rate
-src_risk_tier,4. Med-High,1506,166,0.1102257636122178
-src_risk_tier,2. Med-Low,4805,439,0.09136316337148803
-src_risk_tier,Missing,4250,378,0.08894117647058823
-src_risk_tier,3. Medium,5505,470,0.08537693006357856
-src_risk_tier,1. Low,4849,357,0.07362342751082697
-src_risk_tier,5. High,42,2,0.047619047619047616
 rfv_bin,Missing,26,3,0.11538461538461539
 rfv_bin,Indifferent,1995,210,0.10526315789473684
 rfv_bin,AtRisk,3729,378,0.10136765888978279
