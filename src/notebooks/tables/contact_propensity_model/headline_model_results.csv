@@ -1,6 +1,6 @@
 metric,value
-Holdout ROC-AUC,0.546533033586576
-Holdout PR-AUC,0.09345958617973898
-Holdout Brier score,0.07418188315567964
-Top-decile observed contact rate,0.10845771144278607
-Top-decile share of all holdout contacts,0.13473423980222496
+Holdout ROC-AUC,0.5644184910430547
+Holdout PR-AUC,0.10804910454129094
+Holdout Brier score,0.07877392313085732
+Top-decile observed contact rate,0.12380952380952381
+Top-decile share of all holdout contacts,0.14325068870523416

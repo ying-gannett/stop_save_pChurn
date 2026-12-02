@@ -1,0 +1,3 @@
+training_sample,subscriptions,contacts,non_contacts,contact_rate
+Natural prevalence,12574,1087,11487,0.08644822649912517
+Random undersample 1:3,4348,1087,3261,0.25
