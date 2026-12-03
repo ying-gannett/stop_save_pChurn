@@ -1,6 +1,6 @@
 # pChurn-Assisted Stop & Save Project Knowledge Base
 
-Last reviewed against the repository implementation: 2026-11-25.
+Last reviewed against the repository implementation: 2026-12-02.
 
 This document is the project-level reference for future analysis. It describes what the current SQL and notebooks actually implement. When comments, saved notebook outputs, and executable code disagree, treat the current SQL and executable notebook cells as the source of truth, then document any intentional change here.
 
@@ -80,7 +80,7 @@ Use the analyses in this order:
 2. Run `examine_result.ipynb` for the top-level treatment, cohort, price-point, Gamer, and market scorecard.
 3. Use `EDA_complete_v3.ipynb` to understand population mix and behavioral differences that may explain aggregate performance.
 4. Use `contact_timing_acceptance_analysis.ipynb` to describe the association between first-contact timing, the Saved proxy, and CNRC.
-5. Use `contact_propensity_model.ipynb` to evaluate pre-contact signals, out-of-time probability calibration, and lift for mature users in starting-price group `5. <=19.99`.
+5. Use `contact_propensity_model.ipynb` to evaluate pre-contact signals, holdout probability calibration, and lift for mature users in starting-price group `5. <=19.99`.
 6. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
 7. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
 
@@ -250,6 +250,8 @@ The training population reads `test_results_zone.ss_test_P3_usages_features` and
 The label is 1 when first call-center or online-cancel contact occurs from the email date through the configured horizon and 0 otherwise. A contact after the horizon remains 0 for that fixed-horizon target.
 
 The feature allowlist contains only pre-contact fields: pChurn frequency, breadth, tenure, cost, and model score; RFV bin; trailing-90-day engaged sessions and favorite platform; start price, step-up price, and price-increase amount/percentage; and market attributes. Source risk tier and cohort are retained for diagnostic reporting but are not active predictors. Treatment, stop-save price, IDs, dates, contact channel/count/timing, repeat stop-save/restart behavior, churn outcomes, payments, and revenue are not predictors. Future `churn_code` is not used to define the modeling population; it is loaded only for a descriptive holdout diagnostic.
+
+Feature enrichment is prioritized by expected incremental contact signal relative to likely data-engineering effort: (1) prior contact recency and frequency, (2) low-cost account fields already present in the intervention source such as e-bill, payment method, and product, (3) response to a previous price increase, and (4) pre-existing promotion, discount, and price-tenure context. Historical payment friction, recent account changes, and engagement trends remain optional ranks 5-7 only; they are retained as fallback ideas and are not expected to add much. The first enrichment being drafted is prior price-increase response. Its historical outcome window must end before the current inference date. Existing P1/P2 tables cannot recover repeat-notice history because their account-level uniqueness rules retain only one pricing-notice date, so `src/sql/contact_propensity_prior_price_response_features.sql` reads the underlying consumer events directly. The initial draft links history on the same subscription ID; cross-subscription consumer linkage is a possible later extension if coverage is inadequate. Validation found that all 1,416,021 targeted pricing events have `DATE(event_timestamp)` equal to the event's `notice_date`, so the draft derives the normalized Friday campaign date from `event_timestamp`. Historical voluntary-stop response was dropped: only 2 of 59,941 eligible same-subscription prior-campaign links had a voluntary permanent stop within 90 days, making the feature unusably sparse for this population.
 
 P3 inherits the filtered P2 population, which excludes some rows using post-contact full-target payment and contact/stop conflict fields. The notebook reports an audit against unfiltered P2 so this selection boundary remains visible. A future operational scoring dataset should reuse the same inference-date feature definitions without applying those post-contact filters.
 
