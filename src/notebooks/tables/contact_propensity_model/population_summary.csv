@@ -1,8 +1,8 @@
 metric,value
-subscriptions,20957
-contacts,1812
-contact_rate,0.08646275707400869
+subscriptions,24877
+contacts,2138
+contact_rate,0.08594283876673232
 first_inference_date,2026-03-29
-last_inference_date,2026-08-16
-minimum_followup_days,95
-median_followup_days,130.0
+last_inference_date,2026-08-30
+minimum_followup_days,91
+median_followup_days,126.0

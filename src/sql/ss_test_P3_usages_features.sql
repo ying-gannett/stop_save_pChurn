@@ -55,7 +55,7 @@ rfv as (
 ga as (   -- rank 1 platform in the past 90d
   select
     inference_date, id_subscrip, 
-    STRING_AGG(favor_platform, ' | ') AS favor_platforms, 
+    STRING_AGG(favor_platform, ' | ' ORDER BY favor_platform ASC) AS favor_platforms, 
     avg(freq) as session_per_day_in_90d
   from (
     select
