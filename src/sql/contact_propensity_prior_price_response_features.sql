@@ -1,8 +1,4 @@
--- Draft analytical query for leakage-safe prior price-increase response features.
---
--- This query is intentionally read-only and is not yet wired into run_prepare_data.py.
--- It reads raw consumer events because the current P1/P2 uniqueness rules retain only
--- accounts with one pricing-notice date and therefore cannot supply repeat-campaign history.
+-- Draft analytical query for leakage-safe historical price-increase repeat-campaigns' responses features.
 --
 -- Initial identity boundary: prior and current campaigns must share id_subscrip.
 -- If coverage is too low, evaluate a separately validated consumer-level linkage rather
