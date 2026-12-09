@@ -140,6 +140,10 @@ Important workflow guardrails:
 
 GA catch-up appends dates after the current maximum through the requested end date. It does not repair an older internal gap automatically. Repeat-restarter revenue is prepared by `src/sql/ss_test_P3_revenue_analysis.sql`.
 
+The standalone query `src/sql/ga_unique_pageviews.sql` summarizes GA4 page views, screen views, and video play clicks over an inclusive date window. It returns one row per anonymous ID and recorded site code with eligible activity and preserves null site codes. `unique_pageviews` counts distinct cleaned page paths. `content_share_of_pageviews` is the fraction of those paths with a valid Presto ID on at least one page view. All distinct content counts exclude blank IDs and the observed `'0'` placeholder.
+
+Story and gallery shares divide the distinct IDs observed with each type by the distinct page-view IDs with any populated type. The unclassified share divides the distinct IDs with no populated type anywhere in the same anonymous-ID and site-code group by all distinct page-view IDs in that group. In the 2026-12-01 partition, 228 combinations of anonymous ID, site code, and content ID included both a `story` tag and a missing tag. The partition had zero IDs with conflicting populated types. Shares are null when their denominator is zero. `unique_screenview_content_items` and `unique_video_play_content_items` count distinct valid Presto IDs on screen-view and video-play-click events, respectively. For pre-inference use, end the date window before the inference date.
+
 ## 3. `examine_result.ipynb`
 
 ### Data and population

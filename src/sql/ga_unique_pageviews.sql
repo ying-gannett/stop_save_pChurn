@@ -9,7 +9,9 @@
 --   page_path: URL path.
 --   page_location: Full URL, with relative paths also observed for ePaper.
 -- Blank and '0' Presto content IDs are excluded from distinct content counts.
--- Page-view mix counts event rows. A share is NULL if its denominator is zero.
+-- Content coverage counts distinct page paths. Content mix counts distinct IDs.
+-- A populated type on any page view of an ID takes precedence over a missing
+-- type in that anonymous ID and site group. Shares are NULL for zero denominators.
 
 WITH events AS (
   SELECT
@@ -26,7 +28,7 @@ WITH events AS (
     NULLIF(TRIM(page_path), '') AS page_path,
     NULLIF(TRIM(page_location), '') AS page_location
   FROM `gannett-enterprise-data.google_analytics_cz.ga4_events_refined`
-  WHERE event_date BETWEEN @start_date AND @end_date
+  WHERE event_date BETWEEN '2025-12-29' AND '2026-11-01'
     AND (is_page_view = 1 OR is_screen_view = 1 OR is_video_play_click = 1)
 ),
 keyed_events AS (
@@ -55,24 +57,40 @@ keyed_events AS (
     END AS page_key
   FROM events
   WHERE anonymous_id IS NOT NULL
-)
-select 
-  *,
-  SAFE_DIVIDE(unique_pageview_content_items, unique_pageviews) AS content_share_of_pageviews,
-  SAFE_DIVIDE(unique_pageview_story_items, unique_pageview_content_items) AS story_share_of_classified_pageview_content_items,
-  SAFE_DIVIDE(unique_pageview_gallery_items, unique_pageview_content_items) AS gallery_share_of_classified_pageview_content_items,
-  SAFE_DIVIDE(unique_pageview_unclassified_items, unique_pageview_content_items) AS unclassified_share_of_pageview_content_items,
-  COUNT(DISTINCT IF(is_screen_view = 1, content_id, NULL)) AS unique_screenview_content_items,
-  COUNT(DISTINCT IF(is_video_play_click = 1, content_id, NULL)) AS unique_video_play_content_items
-from (
+),
+feature_counts AS (
   SELECT
     anonymous_id,
     site_code,
     COUNT(DISTINCT page_key) AS unique_pageviews,
-    COUNT(DISTINCT IF(is_page_view = 1, content_id, NULL)) AS unique_pageview_content_items,
-    COUNT(DISTINCT IF(is_page_view = 1 AND content_type = 'story', content_id, NULL)) AS unique_pageview_story_items,
-    COUNT(DISTINCT IF(is_page_view = 1 AND content_type = 'gallery', content_id, NULL)) AS unique_pageview_gallery_items,
-    COUNT(DISTINCT IF(is_page_view = 1 AND content_type IS NULL, content_id, NULL)) AS unique_pageview_unclassified_items,
+    COUNT(DISTINCT IF(content_id IS NOT NULL, page_key, NULL)) AS unique_pageviews_with_content,
+    COUNT(DISTINCT IF(is_page_view = 1, content_id, NULL)) AS pageview_total_unique_content_items,
+    COUNT(DISTINCT IF(is_page_view = 1 AND content_type IS NOT NULL, content_id, NULL)) AS pageview_unique_classified_items,
+    COUNT(DISTINCT IF(is_page_view = 1 AND content_type = 'story', content_id, NULL)) AS pageview_unique_story_items,
+    COUNT(DISTINCT IF(is_page_view = 1 AND content_type = 'gallery', content_id, NULL)) AS pageview_unique_gallery_items,
+    COUNT(DISTINCT IF(is_screen_view = 1, content_id, NULL)) AS screenview_total_unique_content_items,
+    COUNT(DISTINCT IF(is_video_play_click = 1, content_id, NULL)) AS video_play_total_unique_content_items
   FROM keyed_events
   GROUP BY anonymous_id, site_code
-);
+)
+SELECT
+  anonymous_id,
+  site_code,
+  unique_pageviews,
+  unique_pageviews_with_content, 
+  SAFE_DIVIDE(unique_pageviews_with_content, unique_pageviews) AS content_share_of_pageviews,   -- Share of page views with a content ID, NULL if no page views.
+  pageview_total_unique_content_items,
+  pageview_unique_classified_items,
+  pageview_total_unique_content_items - pageview_unique_classified_items AS pageview_unique_unclassified_items,
+  SAFE_DIVIDE(
+    pageview_total_unique_content_items - pageview_unique_classified_items,
+    pageview_total_unique_content_items
+  ) AS pageview_unclassified_share_of_content_items,  -- Share of page view content items without a content type, NULL if no page view content items.
+  pageview_unique_story_items,
+  SAFE_DIVIDE(pageview_unique_story_items, pageview_unique_classified_items) AS pageview_story_share_of_classified_content_items,
+  pageview_unique_gallery_items,
+  SAFE_DIVIDE(pageview_unique_gallery_items, pageview_unique_classified_items) AS pageview_gallery_share_of_classified_content_items,  
+  screenview_total_unique_content_items,
+  video_play_total_unique_content_items
+FROM feature_counts;
+
