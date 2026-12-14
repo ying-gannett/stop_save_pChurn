@@ -1,6 +1,6 @@
 # pChurn-Assisted Stop & Save Project Knowledge Base
 
-Last reviewed against the repository implementation: 2026-12-04.
+Last reviewed against the repository implementation: 2026-12-14.
 
 This document is the project-level reference for future analysis. It describes what the current SQL and notebooks actually implement. When comments, saved notebook outputs, and executable code disagree, treat the current SQL and executable notebook cells as the source of truth, then document any intentional change here.
 
@@ -81,10 +81,11 @@ Use the analyses in this order:
 3. Use `EDA_complete_v3.ipynb` to understand population mix and behavioral differences that may explain aggregate performance.
 4. Use `contact_timing_acceptance_analysis.ipynb` to describe the association between first-contact timing, the Saved proxy, and CNRC.
 5. Use `contact_propensity_model.ipynb` to evaluate pre-contact signals, holdout probability calibration, and lift for mature users in starting-price group `5. <=19.99`.
-6. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
-7. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
+6. Use `experiment_event_time_analysis.ipynb` to see how outcomes accumulate after the pricing email and after first contact, with complete follow-up at the chosen horizon.
+7. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
+8. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
 
-All four primary analysis notebooks currently hard-code production result tables. A staging preparation run is suitable for validation, but it does not change notebook inputs unless the notebook queries are deliberately redirected for a staging comparison.
+The four mature-analysis notebooks hard-code production result tables. The event-time notebook can read the production or staging tables through the workflow environment mapping.
 
 ## 2. Prepare-data skill and data lineage
 
@@ -121,12 +122,13 @@ daily GA platform sessions ─────────────────�
 
 In staging, all mutable outputs above are redirected to `gannett-datascience.stop_save_refactor_staging`. The external intervention table and selected-market reference remain read-only production inputs in both environments.
 
-Important P2 filtering rules:
+P2 source-quality screening:
 
-- The unfiltered table is retained for reconciliation.
-- The main filtered table removes subscriptions that contacted but subsequently paid the full target/step-up price (`paid_target = 1`).
-- It removes contact/stop conflicts and records not covered by the consumer-events result.
-- It does **not** filter to mature assignments; maturity is applied by the notebooks or detail SQL.
+- Under the experiment's business rules, a subscription with a recorded post-notice stop-save contact should pay an offered rate. A subsequent qualifying payment equal to the full step-up price (`paid_target = 1`) indicates a disagreement between the contact and invoice sources.
+- A voluntary permanent stop without a recorded contact, or an involuntary permanent stop with a recorded contact, is also treated as a source disagreement (`conflict_tag = 'Yes'`). A missing P1 match leaves the assignment without consumer-event coverage (`conflict_tag IS NULL`).
+- Gannett cannot currently resolve these source discrepancies. The filtered P2 analysis table excludes the affected records as potentially inaccurate. This workaround is appropriate while exclusions remain a small share. Use unfiltered P2 to reconcile and monitor exclusion counts and shares by email batch, cohort, and treatment.
+- The screening uses the available source history, which can include evidence recorded after an early event-time landmark. Use a single screened population across each descriptive curve and disclose this selection boundary.
+- Maturity is applied separately by the notebooks or detail SQL.
 
 Important workflow guardrails:
 
@@ -275,7 +277,29 @@ Contact propensity is a screening tool, not a pricing-policy effect estimate. It
 
 If stronger predictors identify a useful candidate segment, a prospective randomized test can compare standard pricing with a no-price, delayed-price, or reduced-price policy in that segment. Measure contact rate, voluntary churn, retained revenue, offer cost, and service cost over a predeclared horizon to estimate whether withholding the increase improves net retained revenue.
 
-## 7. Working rules for future analysis
+## 7. `experiment_event_time_analysis.ipynb`
+
+### Population and follow-up
+
+Set `ANALYSIS_CUTOFF_DATE` to the last complete day for consumer events and paid invoices, covered by the prepared P2 snapshot. `experiment_event_time_panel.sql` reads filtered P2 and left-joins P3 usage and market attributes. Subscriptions with missing enrichment remain in the overall population. The email view uses the same subscriptions at every elapsed day and defaults to batches with 180 days of complete follow-up. The post-contact view defaults to 90 days and holds the set of first contacts fixed across that curve. It includes contacts occurring within the email horizon with sufficient follow-up after contact. The two-payment maturity flag continues to define the separate mature snapshot.
+
+The audit query reads unfiltered P2 and reports the source-quality exclusions for the identical email batches by cohort and treatment. The panel uses that screen from the prepared P2 snapshot at every landmark. Later source evidence can therefore affect which subscriptions appear at early landmarks. These estimates describe the screened population. The volume of excluded records and any concentration by batch or arm belong alongside the results.
+
+### Event and revenue definitions
+
+- Day zero is the P2 email date or the first qualifying contact date, depending on the clock. The panel reconstructs contact dates from P1's call and digital online-cancel sources, counting contacts from the email date through the original subscription's permanent-stop day, inclusive. It uses P1's `perm_stop_date` for stop outcomes and preserves `perm_stop_sys_date` for the qualifying invoice cutoff. The original P2 quality rules and the chronological event rules serve different purposes. For example, a contact recorded only after a stop can satisfy P2's coverage rule and is outside the panel's contact window.
+- Voluntary-stop incidence uses all screened subscriptions. Nonconflicting involuntary stops remain in the population and end the opportunity for a future first contact or voluntary stop on the original subscription. Weekly rates use the population at risk at each week's start. The email-day events enter the cumulative curve on day zero. The 80%, 90%, and 95% event milestones describe the timing of events observed through the selected maximum horizon.
+- A contacted subscription without a stop through the landmark is classified as retained through that day. For time after contact, all entrants have equal post-contact follow-up and the scorecard shows voluntary stops, retention, offer seeking and CNRC. First-contact timing groups describe observed associations.
+- Repeat contact starts with a second distinct contact, including two channels. A lower payment starts with the first qualifying invoice below the offer price. A repeat restarter keeps the 90-day contact and stop windows after notice and the 90-day restart window after stop, and is observed when the restart has occurred. A rejoin can remove someone from the repeat-stop-save state. The mutually exclusive summary gives priority to a qualifying restart, then a lower payment, then a repeat contact without a rejoin by that landmark.
+- Original-subscription CNRC accumulates the P2-standardized invoice values by dated payment and divides by subscriptions contacted through the landmark. The corresponding raw measure uses recorded qualifying paid invoice amounts. Restart contract and stop-save rate profiles are based on qualifying dated restart invoices observed by the landmark. The first paid restart contract follows payment order. The P3 repeat-restart revenue scenario remains a separate analysis.
+
+### Outputs and interpretation
+
+The notebook writes aggregate CSVs and charts under `src/notebooks/tables/experiment_event_time/` and `src/notebooks/charts/experiment_event_time/`, in a folder labeled with the environment, cutoff and horizons. It includes cohort-by-treatment curves, weekly denominators, landmark scorecards by price, risk, market, channel and offer-seeking status, post-contact results by first-contact timing, and inference-date feature profiles of users in each landmark state. The profiles track changes in population composition. Measuring changes in engagement itself would require dated post-email usage.
+
+This is a read-only analysis of existing BigQuery inputs. It can use prepared staging tables or read production, and it adds no weekly materialization stage.
+
+## 8. Working rules for future analysis
 
 - Inspect the upstream SQL population and filters before changing a notebook result.
 - Use `src/run_prepare_data.py`; do not execute the six workflow SQL files directly for a refresh.
