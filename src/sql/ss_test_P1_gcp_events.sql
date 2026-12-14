@@ -48,6 +48,7 @@
   contacts as (
     select
       t.id_subscrip,
+      min(c.contact_time) as earliest_contact_date,
       min(if(c.channel = 'Called', c.contact_time, null)) as min_contact_call_date,
       min(if(c.channel = 'OL Cancel', c.contact_time, null)) as min_contact_ol_date,
       countif(c.channel = 'Called') as call_counts,
@@ -125,6 +126,7 @@
       if(date_diff(c.min_contact_ol_date, t.pricing_notice_date, day)<=90, 1, 0) as olContact_90d_of_notice,
       c.* except(id_subscrip),
       s.perm_stop_sys_date, s.perm_stop_date, 
+      coalesce(date(c.earliest_contact_date) > s.perm_stop_date, false) as first_contact_after_stop,
       s.is_vol_perm, stop_code,
       if(date_diff(s.perm_stop_date, t.pricing_notice_date, day) <= 90, 'Yes', 'No') perm_90d_of_notice,
       case
@@ -144,6 +146,20 @@
       t.id_subscrip = r.perm_stop_subid
       and r.perm_stop_date between t.pricing_notice_date and date_add(t.pricing_notice_date, interval 90 day)
   ),
+  screened_contacts as (
+    select * replace (
+      if(first_contact_after_stop, 'No Action yet', contact_channels) as contact_channels,
+      if(first_contact_after_stop, null, earliest_contact_date) as earliest_contact_date,
+      if(first_contact_after_stop, null, min_contact_call_date) as min_contact_call_date,
+      if(first_contact_after_stop, null, min_contact_ol_date) as min_contact_ol_date,
+      if(first_contact_after_stop, null, second_contact_date) as second_contact_date,
+      if(first_contact_after_stop, 0, call_counts) as call_counts,
+      if(first_contact_after_stop, 0, olContact_counts) as olContact_counts,
+      if(first_contact_after_stop, 0, called_90d_of_notice) as called_90d_of_notice,
+      if(first_contact_after_stop, 0, olContact_90d_of_notice) as olContact_90d_of_notice
+    )
+    from combine
+  ),
   features_1 as (
     select
       c.zuora_billing_account, c.id_subscrip, c.website_id,
@@ -156,10 +172,7 @@
             'Contacted both ways - Called-In first')
         else c.contact_channels
       end as contact_channels,
-      case 
-        when c.contact_channels="Contacted both ways" then least(c.min_contact_call_date, c.min_contact_ol_date)
-        else coalesce(c.min_contact_call_date, c.min_contact_ol_date)
-      end as earliest_contact_date,
+      c.earliest_contact_date,
       date(c.min_contact_call_date) as first_call_date,
       date(c.min_contact_ol_date) as first_online_date,
       c.second_contact_date,
@@ -179,12 +192,14 @@
       c.new_subid_counts, c.restart_history, c.first_rejoin_date,
       c.has_rejoin,
       c.ever_winback_rejoin,
+      c.first_contact_after_stop,
       case
+        when c.first_contact_after_stop then 'Yes'
         when c.contact_channels = 'No Action yet' and c.churn_code = 1 then 'Yes'
         when c.contact_channels != 'No Action yet' and c.churn_code = 2 then 'Yes'
         else 'No'
       end as conflict_tag
-    from combine c
+    from screened_contacts c
   ),
   feature_2 as (
     select distinct 
@@ -203,7 +218,10 @@
       end as multi_contact_points,
       earliest_contact_date,
       first_call_date, first_online_date, second_contact_date, first_rejoin_date,
-      if(earliest_contact_date<pricing_effective_date, 'Contact Before Pricing', 'Contact On/After Pricing') as contact_timing,
+      case
+        when earliest_contact_date < pricing_effective_date then 'Contact Before Pricing'
+        when not first_contact_after_stop then 'Contact On/After Pricing'
+      end as contact_timing,
       case 
         when olContact_90d_of_notice=1 or called_90d_of_notice=1 then 1
         else 0
@@ -214,6 +232,7 @@
       new_subid_counts, restart_history,
       has_rejoin,
       ever_winback_rejoin,
+      first_contact_after_stop,
       conflict_tag
     from features_1
   ),
