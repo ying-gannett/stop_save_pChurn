@@ -31,25 +31,33 @@
     and 
     COUNT(DISTINCT pricing_notice_date) OVER(PARTITION BY zuora_billing_account) = 1
   ),
-  called as (     -- contacted the call center.
+  contact_events as (
     select distinct
-      event_timestamp as contact_call_time,
-      case 
-        when event_name = "contact_stop_save" then cast(json_value(event_attributes, '$.id_subscrip') as int64)
-        else cast(json_value(event_attributes, '$.idsubscrip') as int64)
-      end as id_subscrip,
-      "Called" as contact_call
-    FROM src
-    where event_name in ("contact_stop_save", "stop_save")
+      event_timestamp as contact_time,
+      cast(case
+        when event_name = 'stop_save' then json_value(event_attributes, '$.idsubscrip')
+        else json_value(event_attributes, '$.id_subscrip')
+      end as int64) as id_subscrip,
+      if(event_name = 'snap_cancel_subscription_click_after_reason_selection',
+         'OL Cancel', 'Called') as channel
+    from src
+    where event_name in ('contact_stop_save', 'stop_save')
+      or (event_name = 'snap_cancel_subscription_click_after_reason_selection'
+          and json_value(event_attributes, '$.snap_flow_product') = 'digital')
   ),
-  ol as (         -- online cancel flow at anon_id level
-    select distinct
-      event_timestamp as contact_ol_time,
-      cast(json_value(event_attributes, '$.id_subscrip') as int64) as id_subscrip,
-      "OL Cancel" as contact_ol,
-    FROM src
-    where event_name='snap_cancel_subscription_click_after_reason_selection'
-    and json_value(event_attributes, '$.snap_flow_product') = 'digital'
+  contacts as (
+    select
+      t.id_subscrip,
+      min(if(c.channel = 'Called', c.contact_time, null)) as min_contact_call_date,
+      min(if(c.channel = 'OL Cancel', c.contact_time, null)) as min_contact_ol_date,
+      countif(c.channel = 'Called') as call_counts,
+      countif(c.channel = 'OL Cancel') as olContact_counts,
+      date(array_agg(c.contact_time order by c.contact_time limit 2)[safe_offset(1)])
+        as second_contact_date
+    from (select distinct id_subscrip, pricing_notice_date from priced) t
+    join contact_events c on c.id_subscrip = t.id_subscrip
+      and c.contact_time >= t.pricing_notice_date
+    group by t.id_subscrip
   ),
   vol_perm as (   -- vol perm stops
     select * from (
@@ -107,16 +115,15 @@
     select
       t.*,
       case
-        when c.contact_call is null and o.contact_ol is null then "No Action yet"
-        when c.contact_call is not null and o.contact_ol is not null then "Contacted both ways"
-        else coalesce(c.contact_call, o.contact_ol)
+        when c.min_contact_call_date is not null and c.min_contact_ol_date is not null
+          then 'Contacted both ways'
+        when c.min_contact_call_date is not null then 'Called'
+        when c.min_contact_ol_date is not null then 'OL Cancel'
+        else 'No Action yet'
       end as contact_channels,
-      if(date_diff(c.contact_call_time, t.pricing_notice_date, day)<=90, 1, 0) as called_90d_of_notice, 
-      if(date_diff(o.contact_ol_time, t.pricing_notice_date, day)<=90, 1, 0) as olContact_90d_of_notice, 
-      count(distinct c.contact_call_time) over (partition by t.id_subscrip) as call_counts,   
-      count(distinct o.contact_ol_time) over (partition by t.id_subscrip) as olContact_counts,
-      min(c.contact_call_time) OVER (PARTITION BY t.id_subscrip) as min_contact_call_date,
-      min(o.contact_ol_time) OVER (PARTITION BY t.id_subscrip) as min_contact_ol_date,
+      if(date_diff(c.min_contact_call_date, t.pricing_notice_date, day)<=90, 1, 0) as called_90d_of_notice,
+      if(date_diff(c.min_contact_ol_date, t.pricing_notice_date, day)<=90, 1, 0) as olContact_90d_of_notice,
+      c.* except(id_subscrip),
       s.perm_stop_sys_date, s.perm_stop_date, 
       s.is_vol_perm, stop_code,
       if(date_diff(s.perm_stop_date, t.pricing_notice_date, day) <= 90, 'Yes', 'No') perm_90d_of_notice,
@@ -126,13 +133,11 @@
         else 2
       end as churn_code,
       r.new_subid_counts, r.restart_history,
+      r.restart_history[safe_offset(0)].event_date as first_rejoin_date,
       if(r.new_subid_counts is null, 'No Rejoin', 'Rejoin') as has_rejoin,
       coalesce(r.ever_winback_rejoin, 'No Rejoin') as ever_winback_rejoin
     from priced t
-    left join called c on     -- called after targeted
-      t.id_subscrip = c.id_subscrip and c.contact_call_time >= t.pricing_notice_date
-    left join ol o on         -- clicked cancel after targeted
-      t.id_subscrip = o.id_subscrip and o.contact_ol_time >= t.pricing_notice_date
+    left join contacts c on t.id_subscrip = c.id_subscrip
     left join vol_perm s on   -- create perm stopped after targeted
       t.id_subscrip = s.id_subscrip and s.perm_stop_sys_date >= t.pricing_notice_date
     left join rejoin r on     -- vol perm 90d of targeted and rejoin 90d of vol perm
@@ -155,6 +160,9 @@
         when c.contact_channels="Contacted both ways" then least(c.min_contact_call_date, c.min_contact_ol_date)
         else coalesce(c.min_contact_call_date, c.min_contact_ol_date)
       end as earliest_contact_date,
+      date(c.min_contact_call_date) as first_call_date,
+      date(c.min_contact_ol_date) as first_online_date,
+      c.second_contact_date,
       case
         when c.call_counts>1 then "2+ Called"
         when c.call_counts=1 then "1 Called"
@@ -163,12 +171,12 @@
         when c.olContact_counts>1 then "2+ OL Contact"
         when c.olContact_counts=1 then "1 OL Contact"
       end as ol_contact_counts_tag, 
-      if(sum(c.called_90d_of_notice) over(partition by c.id_subscrip)>0, 1, 0) as called_90d_of_notice,
-      if(sum(c.olContact_90d_of_notice) over(partition by c.id_subscrip)>0, 1, 0) as olContact_90d_of_notice,
+      c.called_90d_of_notice,
+      c.olContact_90d_of_notice,
       c.perm_stop_sys_date, c.perm_stop_date, 
       c.is_vol_perm, c.stop_code, c.perm_90d_of_notice,
       if(c.contact_channels='No Action yet' and c.churn_code=0, null, c.churn_code) as churn_code,
-      c.new_subid_counts, c.restart_history,
+      c.new_subid_counts, c.restart_history, c.first_rejoin_date,
       c.has_rejoin,
       c.ever_winback_rejoin,
       case
@@ -194,6 +202,7 @@
         else '0 Contact'
       end as multi_contact_points,
       earliest_contact_date,
+      first_call_date, first_online_date, second_contact_date, first_rejoin_date,
       if(earliest_contact_date<pricing_effective_date, 'Contact Before Pricing', 'Contact On/After Pricing') as contact_timing,
       case 
         when olContact_90d_of_notice=1 or called_90d_of_notice=1 then 1
@@ -207,17 +216,27 @@
       ever_winback_rejoin,
       conflict_tag
     from features_1
+  ),
+  dated as (
+    select *,
+      case
+        when has_rejoin = 'Rejoin'
+          and see_off_90d_of_notice = 1
+          and perm_90d_of_notice = 'Yes'
+          then first_rejoin_date
+      end as repeat_restart_date
+    from feature_2
   )
   select
     *,
     case
       when has_rejoin='No Rejoin' and contains_substr(contact_channels, 'Contacted both ways') then 'seek offer both channels'
-      when has_rejoin='No Rejoin' and multi_contact_points = '2+ Contacts' then 'seek offer 2+'
+      when has_rejoin='No Rejoin' and second_contact_date is not null then 'seek offer 2+'
       else "not repeat stop-saves"
     end as Repeat_StopSaves,
     case
-      when has_rejoin='Rejoin' and see_off_90d_of_notice = 1 and perm_90d_of_notice = 'Yes' then ever_winback_rejoin
+      when repeat_restart_date is not null then ever_winback_rejoin
       else "not repeat restarts"
     end as Repeat_Restarts,
-  from feature_2
+  from dated
   ;
