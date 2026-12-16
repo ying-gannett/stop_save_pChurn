@@ -2,7 +2,7 @@
 
 Last reviewed against the repository implementation: 2026-12-14.
 
-This document is the project-level reference for future analysis. It describes what the current SQL and notebooks actually implement. When comments, saved notebook outputs, and executable code disagree, treat the current SQL and executable notebook cells as the source of truth, then document any intentional change here.
+This document records the agreed reporting definitions and the current implementation. Section 7 specifies the post-contact reporting design agreed on 2026-12-16. The existing notebooks and readout still use the populations described in their implementation notes. Use executable SQL and notebook cells to determine how a saved output was produced.
 
 ## 1. Experiment overview
 
@@ -45,8 +45,8 @@ The primary business question is whether the retention strategies—especially t
 
 The repository approaches that question through five related result families:
 
-1. **Contact and retention:** What share contacts after the price notice, and among contacted users what share is Saved versus voluntarily Stopped?
-2. **Revenue efficiency:** How much standardized post-contact revenue is generated per contacted subscription (CNRC), by cohort, treatment, starting price, risk tier, market, and behavior type?
+1. **Contact and retention:** What share contacts after the price notice, and among contacted Regular Users and Gamers separately, what share is retained versus voluntarily stopped?
+2. **Revenue efficiency:** How much qualifying post-contact revenue is generated per contacted subscription (CNRC), by cohort and treatment, with Regular Users and Gamers reported separately? Use the latest snapshot and the 30-, 60-, 90-, and 180-day post-contact landmarks in Section 7.
 3. **Offer-seeking and restart behavior:** Which users repeatedly contact through multiple channels, pay below the intended stop-save rate, stop and restart, or restart on a different contract/rate?
 4. **Customer behavior and timing:** How do engagement profiles differ across populations, and how is first-contact timing associated with the Saved rate and CNRC?
 5. **Contact propensity:** Among mature users in starting-price group `5. <=19.99`, which pre-contact usage, RFV, price, pChurn, and market signals predict contact after the pricing email, and can the ranking identify candidates for a prospective alternative-pricing test?
@@ -55,37 +55,30 @@ Most implemented analyses are descriptive; the contact-propensity notebook is pr
 
 ### Common analysis definitions
 
-| Term | Current code definition |
+| Term | Definition |
 | --- | --- |
-| Contacted | `contact_channels != 'No Action yet'`. Contact may be a call, an online-cancel event, or both. |
-| First contact | The earliest call or online-cancel timestamp after the pricing notice, stored as `earliest_contact_date`. |
-| Saved | A contacted subscription with `churn_code = 0`, meaning no permanent stop was found. This is a retention-based proxy, not a recorded offer-acceptance event. |
-| Voluntary Stopped | `churn_code = 1`, derived from a voluntary permanent-stop event. |
+| Contacted / offer seen | A qualifying post-notice call-center or online-cancel contact. The stop-save flow presents the offer at qualifying contact. P1 stores the channel and contact dates. |
+| First contact | The earliest call or online-cancel timestamp after the pricing notice, stored as `earliest_contact_date`. A contact on the permanent-stop date is eligible. If the first contact's calendar date is after the original subscription's `perm_stop_date`, P1 flags the chronology conflict, clears the contact fields, and sets the contact status to `No Action yet`. |
+| Saved / retained | A contacted subscription that remains free of a recorded voluntary permanent stop through the reporting endpoint. Save rate measures retention. Offer acceptance is a separate event. |
+| Voluntary Stopped | A qualifying post-contact voluntary permanent stop recorded through the reporting endpoint. P1 uses `churn_code = 1` for voluntary stops and supplies `perm_stop_date` for the time window. A stop on the first contact date counts on day zero. |
 | Involuntary/other Stopped | `churn_code = 2`; excluded from the current retention and revenue outcome analyses. The pre-email contact-propensity population is not filtered on future `churn_code`, because that outcome is unavailable at scoring time; it may be retained only as a post-model diagnostic. |
 | No Action | No contact; if there is also no stop, `churn_code` is set to null rather than Saved. |
-| Repeat stop-save | No rejoin plus contact through both channels or at least two contact points; P2 further labels whether the user paid below the stop-save price. |
-| Repeat restarter | A voluntary stopper who saw an offer within 90 days of notice, stopped within 90 days of notice, and started a new subscription within 90 days of that stop. The restart is labeled intro or winback. |
-| Gamer | Analytical umbrella for Repeat stop-save or Repeat restarter behavior. `Not Gamer`/`Regular User` means neither behavior. |
-| Mature | `is_two_payment_cycle_ago = 1`. This is a **batch-age flag implemented as a global email-date cutoff**. The latest email batch containing at least one subscription with two distinct qualifying paid payment dates establishes the cutoff; that batch and every earlier batch are labeled mature. Because the price-effective date is approximately one month after the email and the payment cycle is monthly, two qualifying post-effective payment dates indicate that the batch is at least approximately two months old. Requiring only one such subscription is intentional: it establishes that enough time has passed for the batch, while users who stopped or did not retain are not expected to make two payments. The flag does not mean each included subscription paid twice. |
+| Repeat stop-save | P1 labels contacts across both channels or contacts at two or more points on subscriptions with no rejoin. P2 finalizes the label using qualifying below-offer payments as evidence of repeat or cross-channel contact where the contact history is incomplete. |
+| Repeat restarter | A voluntary stopper with `has_rejoin = 'Rejoin'`, `see_off_90d_of_notice = 1`, and `perm_90d_of_notice = 'Yes'`. The offer flag indicates that a qualifying contact occurred within 90 days of notice. The new subscription starts within 90 days of the stop and the restart is labeled intro or winback. |
+| Gamer / Regular User | A Gamer has the final P2 Repeat Stop-Save or Repeat Restarter label. A contacted subscription with neither label is a Regular User. Use the latest classification from the staging facts for all reporting windows within a run. |
+| Post-contact follow-up | The latest snapshot includes all qualifying contacts through the staging cutoff. A subscription qualifies for day H once at least H days have elapsed since first contact, with H set to 30, 60, 90, or 180. |
+| Legacy batch-age flag | For `is_two_payment_cycle_ago = 1`, the latest email batch with a subscription that has two distinct qualifying paid payment dates establishes the cutoff. That batch and earlier batches qualify. The flag is still used by existing consumers, including the price-point workbook export. Section 7 defines eligibility for post-contact reporting. |
 | `revenue_raw` | Sum of qualifying paid invoice amounts after first contact and on/after the price-effective date, ending before a permanent stop where applicable. |
 | `revenue_single_saved` | The same qualifying revenue, but each invoice below the assigned stop-save price is raised to the stop-save price. It is a standardized “lower-rate gaming prevented” measure, not strictly actual collected revenue. |
-| CNRC | In implemented notebooks, `SUM(revenue_single_saved) / contacted subscriptions`. In the contact-timing notebook all rows are contacted, so the denominator is distinct subscriptions in the timing cell. |
+| CNRC | Sum of qualifying standardized revenue through the reporting endpoint divided by all eligible contacted subscriptions in the same cohort, treatment, and Gamer group. Include subscriptions with zero qualifying payments in the denominator. Raw paid revenue per contact uses the same denominator and recorded paid amounts. |
 | Starting-price group | Derived once in P2 from numeric `start_price`: `<=4.99`, `<=9.99`, `<=14.99`, `<=16.99`, `<=19.99`, and `>19.99 or null`. All downstream analyses consume this `start_price_group` field. |
 
 ### How to examine the experiment result
 
-Use the analyses in this order:
-
-1. Refresh and validate the preparation pipeline in staging, compare it with production, and promote only with explicit production approval.
-2. Run `examine_result.ipynb` for the top-level treatment, cohort, price-point, Gamer, and market scorecard.
-3. Use `EDA_complete_v3.ipynb` to understand population mix and behavioral differences that may explain aggregate performance.
-4. Use `contact_timing_acceptance_analysis.ipynb` to describe the association between first-contact timing, the Saved proxy, and CNRC.
-5. Use `contact_propensity_model.ipynb` to evaluate pre-contact signals, holdout probability calibration, and lift for mature users in starting-price group `5. <=19.99`.
-6. Use `experiment_event_time_analysis.ipynb` to see how outcomes accumulate after the pricing email and after first contact, with complete follow-up at the chosen horizon.
-7. Read results with denominators and population filters visible. Start with cohort-by-treatment comparisons, then examine price, pChurn risk tier, market, contact channel/timing, and Gamer segments.
-8. Treat saved CSVs, charts, and notebook cell outputs as snapshots. Re-run the relevant notebook after a production data refresh before quoting a result.
-
-The four mature-analysis notebooks hard-code production result tables. The event-time notebook can read the production or staging tables through the workflow environment mapping.
+1. Use verified staging facts for the post-contact readout. Set the cutoff to the latest complete day for contacts, stops, restarts, and paid invoices.
+2. Report the latest snapshot and the four post-contact landmarks together, with the volume and outcome denominator displayed for each cohort, treatment, and Gamer group.
+3. Use the same reporting definitions when drilling into starting price, pChurn tier, market, contact channel, contact timing, or other segments.
+4. Check the implementation notes in Sections 3–7 before reusing saved results. Regenerate the results after migrating the analysis to the reporting definition or refreshing its staging inputs.
 
 ## 2. Prepare-data skill and data lineage
 
@@ -115,20 +108,23 @@ daily GA platform sessions ─────────────────�
 | --- | --- | --- | --- |
 | 1. Weekly source | `src/sql/stop_save_source.sql` | `test_activation_zone.stop_save_test_Bart` | Sunday-partitioned pChurn population: inference date, billing account, subscription, risk tier, and publication/market for the participating-market allowlist. |
 | 2. GA platform | `src/sql/ss_test_P1_raw_ga_platform.sql` | `test_activation_zone.ss_test_P1_raw_ga_platform` | Daily engaged-session counts by event date, anonymous ID, site code, and platform. Used for the trailing 90-day platform/session features. |
-| 3. P1 events | `src/sql/ss_test_P1_gcp_events.sql` | `test_results_zone.ss_test_P1_gcp_events` | One experiment event record per targeted subscription/account after consolidating pricing targets, calls, online-cancel contacts, permanent stops, and starts. Derives contact channel/count/timing, Saved/Stopped status, conflicts, repeat stop-saves, and repeat restarts. |
-| 4. P2 combined result | `src/sql/ss_test_P2_combined_results.sql` | `ss_test_P2_combined_results_unfiltered` and filtered `ss_test_P2_combined_results` | Joins the external assignments to P1, weekly pChurn and source features, plus paid invoices. Adds cohort/treatment, prices and the canonical starting-price group, risk tier, frequency/breadth/tenure/cost, actual and standardized revenue, payment behavior, Gamer labels, and the mature cutoff flag. |
-| 5. Repeat-restart revenue | `src/sql/ss_test_P3_revenue_analysis.sql` | `test_results_zone.ss_test_P3_revenue_analysis` | One row per original Repeat restarter. Compares actual paid restart-invoice value with a fixed-original-stop-save-price scenario and labels first service period plus whether a restart stop-save rate was applied. This is a scenario analysis, not a causal estimate. |
+| 3. P1 events | `src/sql/ss_test_P1_gcp_events.sql` | `test_results_zone.ss_test_P1_gcp_events` | Intermediate record per targeted subscription/account. Supplies dated notice, contact, stop, and restart facts, contact-based Repeat Stop-Save labels, and Repeat Restarter labels for P2. |
+| 4. P2 combined result | `src/sql/ss_test_P2_combined_results.sql` | `ss_test_P2_combined_results_unfiltered` and filtered `ss_test_P2_combined_results` | Joins assignments to P1, weekly pChurn, features, and paid invoices. Keeps qualifying original-subscription payments by payment date and finalizes the Repeat Stop-Save label using below-offer payment evidence to reconcile missing contact events. The filtered table applies the source-quality screen. |
+| 5. Repeat-restart revenue | `src/sql/ss_test_P3_revenue_analysis.sql` | `test_results_zone.ss_test_P3_revenue_analysis` | One row per original Repeat restarter. The same restart invoices and matched rates supply the revenue scenario, service period, stop-save rate flag, and dated restart contract and rate evidence. |
 | 6. Usage features | `src/sql/ss_test_P3_usages_features.sql` | `test_results_zone.ss_test_P3_usages_features` | P2 result enriched with market metadata, RFV model score/bin, favorite platform(s), and average engaged sessions per day in the trailing 90 days. This is the main input to the four primary analysis notebooks. |
 
 In staging, all mutable outputs above are redirected to `gannett-datascience.stop_save_refactor_staging`. The external intervention table and selected-market reference remain read-only production inputs in both environments.
 
+The price-point workbook export via `src/sql/price_point_raw_data.sql` retains its existing production input and batch-age filter. Its output is based on the workbook's population and follow-up rules. Use staging and Section 7 for the post-contact readout.
+
+For a downstream-only staging refresh, the staging `stop_save_test_Bart` and `ss_test_P1_raw_ga_platform` objects can be views over the existing production inputs, with weekly source and GA coverage verified first. This setup uses the individual `p1`, `p2`, `revenue`, and `features` stages in order.
+
 P2 source-quality screening:
 
-- Under the experiment's business rules, a subscription with a recorded post-notice stop-save contact should pay an offered rate. A subsequent qualifying payment equal to the full step-up price (`paid_target = 1`) indicates a disagreement between the contact and invoice sources.
-- A voluntary permanent stop without a recorded contact, or an involuntary permanent stop with a recorded contact, is also treated as a source disagreement (`conflict_tag = 'Yes'`). A missing P1 match leaves the assignment without consumer-event coverage (`conflict_tag IS NULL`).
+- Under the experiment's business rules, a subscription with a recorded post-notice stop-save contact should pay an offered rate or even less if multi contact points. A subsequent qualifying payment equal to the full step-up price (`paid_target = 1`) indicates a disagreement between the contact and invoice sources.
+- A voluntary permanent stop without a recorded contact, an involuntary permanent stop with a recorded contact, or a first contact dated after the original permanent stop is treated as a source disagreement (`conflict_tag = 'Yes'`). P1 exposes `first_contact_after_stop` so the audit can count that reason separately. A missing P1 match leaves the assignment without consumer-event coverage (`conflict_tag IS NULL`).
 - Gannett cannot currently resolve these source discrepancies. The filtered P2 analysis table excludes the affected records as potentially inaccurate. This workaround is appropriate while exclusions remain a small share. Use unfiltered P2 to reconcile and monitor exclusion counts and shares by email batch, cohort, and treatment.
-- The screening uses the available source history, which can include evidence recorded after an early event-time landmark. Use a single screened population across each descriptive curve and disclose this selection boundary.
-- Maturity is applied separately by the notebooks or detail SQL.
+- Apply the source-quality screen to the latest available facts once per run. The screen can use evidence from after an early landmark. Each reporting view then applies its own follow-up rule in Section 7.
 
 Important workflow guardrails:
 
@@ -150,7 +146,7 @@ Story and gallery shares divide the distinct IDs observed with each type by the 
 
 ### Data and population
 
-The notebook executes `src/sql/price_point_detail_data.sql`, which reads `test_results_zone.ss_test_P3_usages_features` and returns one row per mature subscription. It includes both No Action and Contacted subscriptions and retains null, Saved, and voluntary-Stop outcomes, while excluding `churn_code = 2`.
+The current notebook executes `src/sql/price_point_detail_data.sql`, which reads the staging `ss_test_P3_usages_features` table and returns one row per subscription that passes the legacy batch-age flag. It includes both No Action and Contacted subscriptions and retains null, Saved, and voluntary-Stop outcomes, while excluding `churn_code = 2`. The top-level outcomes pool Regular Users and Gamers. Post-contact reporting uses the separate populations and follow-up windows in Section 7.
 
 The detail query supplies assignment dates, cohort/treatment, start/step-up/stop-save prices, the P2-defined `start_price_group`, pChurn risk tier, market attributes, contact status/timing, Gamer type, standardized revenue, and payment count.
 
@@ -176,7 +172,7 @@ This is a scorecard and segmentation notebook. It does not calculate confidence 
 
 ### Data and population
 
-The notebook reads mature rows from `test_results_zone.ss_test_P3_usages_features` and left-joins `test_results_zone.ss_test_P3_revenue_analysis` by original subscription. It analyzes all mature accounts first, then defines:
+The current notebook filters staging `ss_test_P3_usages_features` on the legacy batch-age flag and left-joins staging `ss_test_P3_revenue_analysis` by original subscription. It analyzes accounts that pass that flag first, then defines:
 
 - No Action versus Contacted;
 - Contacted Gamers versus Contacted Not Gamers/Regular Users;
@@ -210,14 +206,14 @@ The notebook is intended to explain population composition and behavior, not to 
 
 ### Data and population
 
-The notebook reads the production P3 usage table and keeps only:
+The notebook reads the staging P3 usage table and keeps only:
 
-- mature subscriptions;
+- subscriptions passing the legacy batch-age flag;
 - Contacted users;
 - Regular/Not Gamer users—neither Repeat restarters nor Repeat stop-saves;
 - `churn_code` 0 or 1, so every row is classified as Saved or voluntarily Stopped.
 
-It defines `accepted = 1` when `churn_code = 0`. This is explicitly a retention proxy, not a recorded acceptance event. Timing is the day difference between first contact and both the email date and pricing-effective date.
+The current code uses `accepted = 1` when `churn_code = 0`. Its outputs labeled “acceptance” measure retention to date. Timing here describes when first contact occurred relative to email and pricing. Section 7 uses days from first contact to measure follow-up.
 
 ### What it does
 
@@ -225,7 +221,7 @@ The active notebook cells:
 
 - summarize population size, Saved proxy, standardized revenue, CNRC, and timing distribution by treatment and before/on-after-pricing timing;
 - construct weekly, 30-day monthly, and business-oriented timing bands spanning email delivery through contacts after pricing;
-- calculate acceptance rate with 95% Wilson intervals, revenue, and CNRC in each timing cell;
+- calculate the save rate with 95% Wilson intervals, revenue, and CNRC in each timing cell;
 - plot Two-Offer treatments separately from Three-Offer treatments;
 - repeat monthly timing views within cohort/start-price group and cohort/source-risk-tier combinations;
 - save low-volume points but mark cells with fewer than 30 users as hollow/unstable;
@@ -247,11 +243,11 @@ Sections 4-6 contain commented-out code for point-biserial correlations, bootstr
 
 The notebook asks whether signals available before the pricing email can rank mature subscriptions in starting-price group `5. <=19.99` by their likelihood of contacting after the planned increase. The operational idea is to identify possible "sleeping bear" users for whom the business may test no increase, a delayed increase, or a smaller increase.
 
-The prediction is made from the inference-date feature snapshot, before the pricing email. The estimand is the probability of contact within a fixed number of days after the email, conditional on receiving the planned price increase. The primary horizon is 90 days: the production timing curve showed substantial contact after day 60, and 90 days aligns with the existing P1 contact window. The notebook still reports the cumulative timing of first contact among older batches so this boundary remains visible.
+The prediction is made from the inference-date feature snapshot, before the pricing email. The estimand is the probability of contact within a fixed number of days after the email, conditional on receiving the planned price increase. The primary prediction horizon is 90 days after email. The notebook also reports the cumulative timing of first contact among older batches.
 
 ### Population, label, and features
 
-The training population reads `test_results_zone.ss_test_P3_usages_features` and keeps one row per subscription with `is_two_payment_cycle_ago = 1`, the canonical `start_price_group = '5. <=19.99'`, and complete follow-up for the configured contact horizon. The notebook uses the `start_price_group` field from P3 for training and from unfiltered P2 for the audit. Maturity establishes batch age. The fixed label horizon gives every training row the same opportunity to become a positive case.
+The training population reads staging `ss_test_P3_usages_features` and keeps one row per subscription with `is_two_payment_cycle_ago = 1`, the canonical `start_price_group = '5. <=19.99'`, and complete follow-up for the configured contact horizon. The notebook uses the `start_price_group` field from staging P3 for training and staging unfiltered P2 for the audit. Maturity establishes batch age. The fixed label horizon gives every training row the same opportunity to become a positive case.
 
 The label is 1 when first call-center or online-cancel contact occurs from the email date through the configured horizon and 0 otherwise. A contact after the horizon remains 0 for that fixed-horizon target.
 
@@ -277,27 +273,38 @@ Contact propensity is a screening tool, not a pricing-policy effect estimate. It
 
 If stronger predictors identify a useful candidate segment, a prospective randomized test can compare standard pricing with a no-price, delayed-price, or reduced-price policy in that segment. Measure contact rate, voluntary churn, retained revenue, offer cost, and service cost over a predeclared horizon to estimate whether withholding the increase improves net retained revenue.
 
-## 7. `experiment_event_time_analysis.ipynb`
+## 7. Post-contact reporting specification
 
-### Population and follow-up
+### Population and cutoff
 
-Set `ANALYSIS_CUTOFF_DATE` to the last complete day for consumer events and paid invoices, covered by the prepared P2 snapshot. `experiment_event_time_panel.sql` reads filtered P2 and left-joins P3 usage and market attributes. Subscriptions with missing enrichment remain in the overall population. The email view uses the same subscriptions at every elapsed day and defaults to batches with 180 days of complete follow-up. The post-contact view defaults to 90 days and holds the set of first contacts fixed across that curve. It includes contacts occurring within the email horizon with sufficient follow-up after contact. The two-payment maturity flag continues to define the separate mature snapshot.
+Use the screened staging facts for qualifying contacts that occurred by the latest complete cutoff. Set `ANALYSIS_CUTOFF_DATE` to the last day jointly covered by the prepared contact, stop, restart, and invoice facts. Take the first qualifying contact as day zero. Keep the existing source-quality and involuntary-stop exclusions. A qualifying contact can occur before pricing takes effect.
 
-The audit query reads unfiltered P2 and reports the source-quality exclusions for the identical email batches by cohort and treatment. The panel uses that screen from the prepared P2 snapshot at every landmark. Later source evidence can therefore affect which subscriptions appear at early landmarks. These estimates describe the screened population. The volume of excluded records and any concentration by batch or arm belong alongside the results.
+Split Regular Users and Gamers using the final P2 labels from the latest complete staging snapshot. Use that classification for the latest snapshot and every landmark in the run. A subscription classified as a Gamer on the strength of day-75 evidence belongs to the Gamer group in the day-30 view, and its day-30 metrics use dated outcomes through day 30. Later evidence can change the classification in subsequent runs. Recent contacts have had less time to show Gamer behavior, so report these groups descriptively.
 
-### Event and revenue definitions
+### Latest snapshot and fixed follow-up
 
-- Day zero is the P2 email date or the first qualifying contact date, depending on the clock. The panel reconstructs contact dates from P1's call and digital online-cancel sources, counting contacts from the email date through the original subscription's permanent-stop day, inclusive. It uses P1's `perm_stop_date` for stop outcomes and preserves `perm_stop_sys_date` for the qualifying invoice cutoff. The original P2 quality rules and the chronological event rules serve different purposes. For example, a contact recorded only after a stop can satisfy P2's coverage rule and is outside the panel's contact window.
-- Voluntary-stop incidence uses all screened subscriptions. Nonconflicting involuntary stops remain in the population and end the opportunity for a future first contact or voluntary stop on the original subscription. Weekly rates use the population at risk at each week's start. The email-day events enter the cumulative curve on day zero. The 80%, 90%, and 95% event milestones describe the timing of events observed through the selected maximum horizon.
-- A contacted subscription without a stop through the landmark is classified as retained through that day. For time after contact, all entrants have equal post-contact follow-up and the scorecard shows voluntary stops, retention, offer seeking and CNRC. First-contact timing groups describe observed associations.
-- Repeat contact starts with a second distinct contact, including two channels. A lower payment starts with the first qualifying invoice below the offer price. A repeat restarter keeps the 90-day contact and stop windows after notice and the 90-day restart window after stop, and is observed when the restart has occurred. A rejoin can remove someone from the repeat-stop-save state. The mutually exclusive summary gives priority to a qualifying restart, then a lower payment, then a repeat contact without a rejoin by that landmark.
-- Original-subscription CNRC accumulates the P2-standardized invoice values by dated payment and divides by subscriptions contacted through the landmark. The corresponding raw measure uses recorded qualifying paid invoice amounts. Restart contract and stop-save rate profiles are based on qualifying dated restart invoices observed by the landmark. The first paid restart contract follows payment order. The P3 repeat-restart revenue scenario remains a separate analysis.
+| View | Eligible contacts | Outcome endpoint |
+| --- | --- | --- |
+| Latest snapshot | All qualifying contacts through the cutoff, with varying follow-up. | The common staging cutoff. |
+| Day H, for H = 30, 60, 90, 180 | Contacts whose first contact date plus H calendar days falls on or before the cutoff. Exactly H days qualifies. | First contact date plus H days for each subscription. |
 
-### Outputs and interpretation
+Report all five views together by cohort and treatment for Regular Users, with Gamer outcomes reported separately. For each view, show volume, voluntary stops, save rate, eligible revenue, and CNRC. Volume is the count of eligible contacted subscriptions in the group. Save rate is the share retained through the endpoint, and CNRC divides eligible standardized revenue through that endpoint by the same volume. Eligibility depends on observable calendar follow-up, so subscriptions that stop early or have zero qualifying payments remain in the denominator for windows they reach. Show the four landmark counts alongside the latest snapshot counts in the readout's data-volume slide.
 
-The notebook writes aggregate CSVs and charts under `src/notebooks/tables/experiment_event_time/` and `src/notebooks/charts/experiment_event_time/`, in a folder labeled with the environment, cutoff and horizons. It includes cohort-by-treatment curves, weekly denominators, landmark scorecards by price, risk, market, channel and offer-seeking status, post-contact results by first-contact timing, and inference-date feature profiles of users in each landmark state. The profiles track changes in population composition. Measuring changes in engagement itself would require dated post-email usage.
+Use the snapshot for the broadest current view and label its measures “to date.” Use treatment comparisons within each landmark to compare equal follow-up, with the per-arm counts visible. Read the horizons together. Shorter horizons cover more recent contacts, and longer horizons show durability for contacts old enough to qualify. A difference across horizons can reflect both additional outcomes and a change in which subscriptions are eligible.
 
-This is a read-only analysis of existing BigQuery inputs. It can use prepared staging tables or read production, and it adds no weekly materialization stage.
+### Event and revenue boundaries
+
+- Count voluntary stops from the first contact date through the endpoint, inclusive, using `perm_stop_date`. A same-date contact and stop is a day-zero stop under the prepared data's date-level convention.
+- Include qualifying original-subscription payments strictly after first contact and on or after the price-effective date, through the endpoint. Keep the P2 rule that payment must precede `perm_stop_sys_date` when that date exists. A contact before the effective date still enters the denominator once it qualifies for the view.
+- Preserve P2 raw and standardized paid amounts. Standardized CNRC uses `payment_history.paid_amount_standardized`, which floors each qualifying invoice at the assigned offer. Raw revenue per contact uses `paid_amount_raw`. Report P3 restart invoices and the restart revenue scenario with Gamer outcomes.
+- Count dated repeat contacts, repeat restarts, and below-offer payments through the same endpoint when examining offer-seeking behavior. These indicators can overlap. They describe behavior in the window, while the final P2 labels define the reporting groups.
+- Audit P2 exclusions and coverage by email batch, cohort, and treatment to explain the screened population. Email and price-effective dates remain useful for describing when customers chose to contact.
+
+### Current implementation and saved outputs
+
+The existing `experiment_event_time_analysis.ipynb` and `src/sql/experiment_event_time_panel.sql` use a pricing-based eligibility filter. The saved 180-day scoring population reached 180 days since price effectiveness, and its cutoff snapshot uses that same population. The post-contact view requires 90 complete days after contact for all its landmarks and inherits the pricing-based filter. The existing treatment scorecards pool Regular Users and Gamers. The current readout and the saved `d_price_effective` tables reflect those rules. They require a staging rerun after the analytical changes to match the approved definitions above.
+
+The notebook uses dated P2 payments and event dates for cumulative outcomes. For restart contract and rate evidence it uses P3's matched invoices through the landmark. P3 uses the service start date as the evidence date for a posted free restart invoice without a payment date. Its revenue scenario uses the full prepared history.
 
 ## 8. Working rules for future analysis
 
@@ -305,9 +312,9 @@ This is a read-only analysis of existing BigQuery inputs. It can use prepared st
 - Use `src/run_prepare_data.py`; do not execute the six workflow SQL files directly for a refresh.
 - Default to staging. Production writes require explicit approval and the production confirmation flags.
 - Treat `revenue_single_saved` as a standardized scenario metric and `revenue_raw`/P3 paid-invoice value as closer to observed paid value; name the chosen measure in every result.
-- Always state whether the denominator is all assigned subscriptions, Contacted subscriptions, or Contacted Regular Users.
-- Always state whether the population is mature and remember that maturity is a batch-age cutoff, not an individual retention or two-payment requirement. Maturity establishes a minimum batch age but does not give every mature batch the same observation window; use a fixed outcome horizon when equal follow-up is required for a predictive target.
+- State the denominator and cutoff. Post-contact outcome reporting uses the latest snapshot and the 30-, 60-, 90-, and 180-day landmarks in Section 7. The legacy batch-age flag remains available for existing consumers, including the workbook export.
+- Keep Regular User and Gamer outcome reporting separate. Apply the final P2 classification consistently within a run and show the eligible volumes at each horizon.
 - Keep treatment comparisons separate by cohort unless there is a justified pooling strategy; Tiered does not exist in the Two-Offer Cohort.
 - Do not interpret Gamer, channel, or contact-timing comparisons causally.
-- Regenerate tables and charts after the relevant production refresh; existing notebook outputs are evidence of the last execution, not a live result.
+- Regenerate readout tables and charts from verified staging facts. Saved output records the cutoff and definitions of its last run.
 - If experiment assignment mechanics, offer definitions, or randomization details are needed, obtain the external design artifact rather than inferring them from treatment labels.
