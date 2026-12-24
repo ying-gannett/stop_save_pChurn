@@ -53,52 +53,31 @@ classified_invoices AS (
     DATE_ADD(
       SAFE.PARSE_DATE('%Y%m%d', CAST(p.service_end_date AS STRING)),
       INTERVAL 1 DAY
-    ) AS service_end_exclusive,
-    CASE
-      WHEN p.id_payment_date IS NOT NULL AND p.id_decline_date IS NULL THEN 'Paid'
-      WHEN p.id_payment_date IS NOT NULL
-        AND p.id_decline_date IS NOT NULL
-        AND p.id_payment_date >= p.id_decline_date THEN 'Paid'
-      WHEN p.id_payment_date IS NULL
-        AND p.id_decline_date IS NULL
-        AND p.amount = 0
-        AND p.status = 'Posted' THEN 'Paid'
-      WHEN p.id_payment_date IS NULL AND p.id_decline_date IS NOT NULL THEN 'Not Paid'
-      WHEN p.id_payment_date IS NOT NULL
-        AND p.id_decline_date IS NOT NULL
-        AND p.id_payment_date < p.id_decline_date THEN 'Not Paid'
-      WHEN p.id_payment_date IS NULL AND p.id_decline_date IS NULL THEN 'Not Paid'
-      ELSE 'Other'
-    END AS payment_status
+    ) AS service_end_exclusive
   FROM restart_pairs r
   JOIN `gannett-enterprise-data.consumers_curated_zone_assets.subscriptions_invoice_payment` p
     ON p.id_subscrip = r.restart_id_subscrip
-  WHERE balance >= 0
+  WHERE {{qualifying_paid_invoice_sql}}
 ),
 restart_paid_invoices AS (   -- 588 restarters paid 812 invoice
   SELECT 
     *,
     CAST(DATE_DIFF(service_end_exclusive, service_start, DAY) AS NUMERIC) as service_period
   FROM classified_invoices
-  WHERE payment_status = 'Paid'
-  AND service_start < service_end_exclusive
-  and service_start >= restart_date
+  WHERE service_start < service_end_exclusive
+    AND service_start >= restart_date
 ),
 labelled_rate_plan AS (
   SELECT
-    p.* except(payment_status),
+    p.*,
     case
       when service_period > 40 then 'Longer Contract'
       else 'Monthly Contract'
     end as service_period_type,
-    r.effective_date, r.end_date, 
-    m.description,
-    COUNTIF(
-      REGEXP_CONTAINS(
-        UPPER(COALESCE(m.description, '')), 
-        r'STOP[ -]?SAVE'
-      )
-    ) over (partition by p.restart_id_subscrip) > 0 AS had_restart_stop_save
+    -- A free posted invoice without payment uses service start as its evidence date.
+    COALESCE(DATE(id_payment_date), service_start) AS observed_date,
+    REGEXP_CONTAINS(UPPER(COALESCE(m.description, '')), r'STOP[ -]?SAVE')
+      AS had_restart_stop_save
   FROM restart_paid_invoices p
   JOIN `gannett-enterprise-data.consumers_curated_zone_assets.subscriptions_rate_new` r
     ON r.id_subscrip = p.restart_id_subscrip
@@ -106,23 +85,25 @@ labelled_rate_plan AS (
     ON LOWER(TRIM(r.rate_key_system)) = LOWER(TRIM(m.rate_key_system))
     AND r.rate_key_value = m.rate_key_value
   where p.service_end_exclusive between r.effective_date and r.end_date
-  order by restart_id_subscrip, service_start, effective_date
 ),
 metric as (
-  select distinct 
+  select
     origin_id_subscrip,
-    COUNT(DISTINCT id_invoice) OVER (PARTITION BY origin_id_subscrip) AS actual_paid_invoice_cnt,
-    COALESCE(SUM(paid_invoice_value) OVER (PARTITION BY origin_id_subscrip), 0) AS actual_paid_invoice_value,
-    FIRST_VALUE(service_period) OVER (
-      PARTITION BY origin_id_subscrip ORDER BY service_start ASC
-      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
-    ) AS first_service_period,     
-    FIRST_VALUE(service_period_type) OVER (
-      PARTITION BY origin_id_subscrip ORDER BY service_start ASC
-      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
-    ) AS first_service_period_type, 
-    any_value(had_restart_stop_save) OVER (PARTITION BY origin_id_subscrip) as had_restart_stop_save
+    COUNT(DISTINCT id_invoice) AS actual_paid_invoice_cnt,
+    SUM(paid_invoice_value) AS actual_paid_invoice_value,
+    ARRAY_AGG(
+      STRUCT(observed_date, service_period, service_period_type, had_restart_stop_save)
+      ORDER BY service_start, service_end_exclusive, restart_id_subscrip, id_invoice
+    ) AS restart_invoice_history,
+    LOGICAL_OR(had_restart_stop_save) AS had_restart_stop_save
   from labelled_rate_plan
+  group by origin_id_subscrip
+),
+snapshot as (
+  select *,
+    restart_invoice_history[safe_offset(0)].service_period as first_service_period,
+    restart_invoice_history[safe_offset(0)].service_period_type as first_service_period_type
+  from metric
 )
 select
   h.*,
@@ -140,9 +121,10 @@ select
     else 9999
   end as service_period_months,
   COALESCE(i.first_service_period_type, 'No Payment') as service_period_type,
-  COALESCE(i.had_restart_stop_save, false) as had_restart_stop_save
+  COALESCE(i.had_restart_stop_save, false) as had_restart_stop_save,
+  i.restart_invoice_history
 from origins h
-left join metric i on 
+left join snapshot i on
   h.origin_id_subscrip = i.origin_id_subscrip
 ;
 

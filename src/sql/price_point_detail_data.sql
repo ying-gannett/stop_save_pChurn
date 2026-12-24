@@ -33,6 +33,6 @@ SELECT
   END AS gamer_type,
   CAST(revenue_single_saved AS FLOAT64) AS revenue_single_saved,
   cnt_payments
-FROM `gannett-datascience.test_results_zone.ss_test_P3_usages_features`
+FROM `gannett-datascience.stop_save_refactor_staging.ss_test_P3_usages_features`
 WHERE is_two_payment_cycle_ago = 1
   AND (churn_code IS NULL OR churn_code != 2)

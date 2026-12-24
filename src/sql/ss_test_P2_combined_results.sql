@@ -98,76 +98,51 @@ p1 as (
     b.inference_date = zf.inference_date
     and b.id_subscrip = zf.id_subscrip
 ),
-pays as ( 
-  select 
-    *
-  from (
-    SELECT 
-      lower(trim(p.account)) as billing_account,  p.id_subscrip,
-      invoice_number,
-      amount_without_tax+balance as billing_amount,   -- known issue: 0.9% null payment amount (263/28182)
-      balance,
-      id_payment_date,
-      case
-        WHEN id_payment_date is not null and id_decline_date is null then 'Paid' -- Normal payment
-        WHEN id_payment_date is not null and id_decline_date is not null and id_payment_date>=id_decline_date then 'Paid' -- Payment Date is after Decline
-        WHEN id_payment_date is null and id_decline_date is null and amount=0 and status='Posted' then 'Paid' -- First Invoice Free
-        WHEN id_payment_date is null and id_decline_date is not null then 'Not Paid' -- Normal decline
-        WHEN id_payment_date is not null and id_decline_date is not null and id_payment_date<id_decline_date then 'Not Paid' -- Payment reverse
-        WHEN id_payment_date is null and id_decline_date is null then 'Not Paid'
-        ELSE 'Other'
-      END AS payment_status,
-    FROM `gannett-enterprise-data.consumers_curated_zone_assets.subscriptions_invoice_payment` p
-    where id_payment_date >= '2026-04-03'
-  )
-  where payment_status = 'Paid' 
-  and balance >= 0
+pays as (
+  select
+    lower(trim(p.account)) as billing_account, p.id_subscrip,
+    p.amount_without_tax + p.balance as billing_amount,
+    p.id_payment_date
+  from `gannett-enterprise-data.consumers_curated_zone_assets.subscriptions_invoice_payment` p
+  where p.id_payment_date >= '2026-04-03'
+    and {{qualifying_paid_invoice_sql}}
 ),
-paid as (
-  select    
+paid_by_date as (
+  select
+    p1.billing_account, p1.id_subscrip, p.id_payment_date as payment_date,
+    sum(p.billing_amount) as paid_amount_raw,
+    sum(if(p.billing_amount < p1.stop_save_price, p1.stop_save_price, p.billing_amount))
+      as paid_amount_standardized,
+    countif(p.billing_amount < p1.stop_save_price) > 0 as paid_lower,
+    countif(p.billing_amount = p1.step_up_price) > 0 as paid_target
+  from p1
+  join pays p on p1.billing_account = p.billing_account and p1.id_subscrip = p.id_subscrip
+    and p.id_payment_date > p1.earliest_contact_date
+    and p.id_payment_date >= p1.pricing_effective_date
+  where p1.perm_stop_sys_date is null or p.id_payment_date < p1.perm_stop_sys_date
+  group by p1.billing_account, p1.id_subscrip, p.id_payment_date
+),
+paid as ( -- payments after contact + payments on/after pricing effective date. retained users' and churned users' payments before stop was created
+  select
     billing_account, id_subscrip,
-    sum(bill_amount_raw) as tt_paid_raw,
-    sum(bill_amount_fix_gamer) as tt_paid_single_saved,
-    if(sum(lower_than_ss_tag)>0, 1, 0) as paid_lower_than_ss,  
-    if(sum(same_as_target_tag)>0, 1, 0) as paid_target,         
-    count(distinct id_payment_date) as cnt_payments,
-    if(count(distinct id_payment_date)>1, 1, 0) as at_least_paid_twice
-  from (
-    select
-      p1.billing_account, p1.id_subscrip, p1.stop_save_price, p1.step_up_price,
-      p.billing_amount as bill_amount_raw,
-      if(p.billing_amount < p1.stop_save_price, p1.stop_save_price, p.billing_amount) as bill_amount_fix_gamer, -- as if lower than stop-save is banned
-      if(p.billing_amount < p1.stop_save_price, 1, 0) as lower_than_ss_tag,
-      if(p.billing_amount = p1.step_up_price, 1, 0) as same_as_target_tag,  -- if they contacted, why pay target
-      p.id_payment_date, 
-      -- p1.email_date, p1.pricing_effective_date, p1.earliest_contact_date, p1.contact_channels, p1.contact_timing, p1.perm_stop_sys_date, p1.perm_stop_date, p1.churn_code, p1.conflict_tag
-    from p1
-    join pays p on
-      p1.billing_account = p.billing_account
-      and p1.id_subscrip = p.id_subscrip
-      and p.id_payment_date > p1.earliest_contact_date   -- payments after contact
-      and p.id_payment_date >= p1.pricing_effective_date   -- payments on or after effective date
-    where p1.perm_stop_sys_date is null   -- retained users' payments 
-    or p.id_payment_date < p1.perm_stop_sys_date    --  churned users' payments before stop was created
-  )  
-  group by 1, 2 
-)
-select 
-  * except(paid_lower_than_ss, Repeat_StopSaves),
-  case 
-    when paid_lower_than_ss=0 and Repeat_StopSaves='not repeat stop-saves' then 'not repeat stop-saves'
-    when paid_lower_than_ss=0 and Repeat_StopSaves!='not repeat stop-saves' then concat(Repeat_StopSaves, ', not pay lower than ss')
-    when paid_lower_than_ss=1 and Repeat_StopSaves='not repeat stop-saves' then
-      if(contains_substr(contact_groups, '|'), 'seek offer both channels, pay lower than ss', 'seek offer 2+, pay lower than ss')
-    else concat(Repeat_StopSaves, ', pay lower than ss')
-  end as Repeat_StopSaves, 
-  if(email_date <= max(case when at_least_paid_twice=1 then email_date end) over(), 1, 0) as is_two_payment_cycle_ago
-from (
+    sum(paid_amount_raw) as tt_paid_raw,
+    sum(paid_amount_standardized) as tt_paid_single_saved,
+    min(if(paid_lower, payment_date, null)) as first_lower_payment_date,
+    if(logical_or(paid_target), 1, 0) as paid_target,
+    count(*) as cnt_payments,
+    if(count(*) > 1, 1, 0) as at_least_paid_twice,
+    array_agg(struct(payment_date, paid_amount_raw, paid_amount_standardized) order by payment_date)
+      as payment_history
+  from paid_by_date
+  group by billing_account, id_subscrip
+),
+subscription_payments as (
   select distinct
-    p1.*, 
+    p1.*,
     coalesce(p.tt_paid_raw, 0) as revenue_raw,
     coalesce(p.tt_paid_single_saved, 0) as revenue_single_saved,
-    coalesce(p.paid_lower_than_ss, 0) as paid_lower_than_ss,
+    p.payment_history,
+    date(p.first_lower_payment_date) as first_lower_payment_date,
     coalesce(p.paid_target, 0) as paid_target,
     coalesce(p.cnt_payments, 0) as cnt_payments,
     coalesce(p.at_least_paid_twice, 0) as at_least_paid_twice   
@@ -175,7 +150,20 @@ from (
   left join paid p on
     p1.billing_account = p.billing_account
     and p1.id_subscrip = p.id_subscrip   
-);
+)
+select
+  * except(Repeat_StopSaves),
+  case
+    when first_lower_payment_date is null and Repeat_StopSaves = 'not repeat stop-saves'
+      then Repeat_StopSaves
+    when first_lower_payment_date is null then concat(Repeat_StopSaves, ', not pay lower than ss')
+    when Repeat_StopSaves = 'not repeat stop-saves' then
+      if(contains_substr(contact_groups, '|'),
+         'seek offer both channels, pay lower than ss', 'seek offer 2+, pay lower than ss')
+    else concat(Repeat_StopSaves, ', pay lower than ss')
+  end as Repeat_StopSaves,
+  if(email_date <= max(if(at_least_paid_twice=1, email_date, null)) over(), 1, 0) as is_two_payment_cycle_ago
+from subscription_payments;
 
 
 create or replace table `{{p2_combined_table}}`

@@ -215,12 +215,17 @@ def load_and_render_sql(
         raise FileNotFoundError(f"SQL file not found: {path}")
     values = tables.template_values()
     values["intervention_inference_date_sql"] = intervention_inference_date_sql()
+    template = path.read_text()
+    if "{{qualifying_paid_invoice_sql}}" in template:
+        values["qualifying_paid_invoice_sql"] = (
+            Path(__file__).with_name("sql") / "qualifying_paid_invoice.sql"
+        ).read_text().strip()
     if extra_values:
         overlap = values.keys() & extra_values.keys()
         if overlap:
             raise ValueError(f"Template values cannot override: {', '.join(sorted(overlap))}")
         values.update(extra_values)
-    return render_sql_template(path.read_text(), values)
+    return render_sql_template(template, values)
 
 
 def execute_sql_script(
