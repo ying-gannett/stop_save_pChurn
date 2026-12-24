@@ -1,0 +1,26 @@
+cohort,treatment,day,view,contacts,voluntary_stops,retained,revenue,save_rate,cnrc,revenue_per_retained,eligible_group
+Three-Offer Cohort,Control,30.0,Day 30,2771,1465,1306,7976.08,0.47130999639119453,2.878412125586431,6.107258805513017,contacts with 30+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Control,60.0,Day 60,2359,1246,1113,16057.28,0.47181008902077154,6.806816447647308,14.427026055705301,contacts with 60+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Control,90.0,Day 90,1834,881,953,21794.82,0.5196292257360959,11.883762268266086,22.86969569779643,contacts with 90+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Control,180.0,Day 180,691,274,417,21213.56,0.6034732272069464,30.699797395079596,50.87184652278178,contacts with 180+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Control,,Latest snapshot,3141,1690,1451,49356.020000000004,0.4619547914676855,15.71347341610952,34.01517574086837,"all contacts, outcomes to cutoff"
+Three-Offer Cohort,Midpoint,30.0,Day 30,2840,2135,705,5082.8,0.2482394366197183,1.789718309859155,7.209645390070922,contacts with 30+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Midpoint,60.0,Day 60,2306,1785,521,9820.98,0.2259323503902862,4.258881179531657,18.85024952015355,contacts with 60+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Midpoint,90.0,Day 90,1758,1315,443,13484.17,0.25199089874857794,7.6701763367463025,30.438306997742664,contacts with 90+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Midpoint,180.0,Day 180,583,416,167,11361.58,0.2864493996569468,19.488130360205833,68.03341317365269,contacts with 180+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Midpoint,,Latest snapshot,3257,2418,839,29540.06,0.2575990175007676,9.069714461160578,35.208653158522054,"all contacts, outcomes to cutoff"
+Three-Offer Cohort,Tiered,30.0,Day 30,2755,2270,485,2851.79,0.17604355716878403,1.0351324863883848,5.879979381443299,contacts with 30+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Tiered,60.0,Day 60,2222,1903,319,5650.63,0.14356435643564355,2.5430378037803782,17.7135736677116,contacts with 60+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Tiered,90.0,Day 90,1658,1398,260,7596.26,0.15681544028950542,4.581580217129071,29.216384615384616,contacts with 90+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Tiered,180.0,Day 180,545,447,98,7110.88,0.1798165137614679,13.04748623853211,72.56,contacts with 180+ days of follow-up (a different group at each day)
+Three-Offer Cohort,Tiered,,Latest snapshot,3179,2570,609,17223.02,0.19156967599874175,5.417747719408619,28.280821018062397,"all contacts, outcomes to cutoff"
+Two-Offer Cohort,Control,30.0,Day 30,3248,2087,1161,7312.81,0.35745073891625617,2.2514809113300496,6.2987166236003445,contacts with 30+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Control,60.0,Day 60,2687,1735,952,14212.29,0.35429847413472276,5.289278005210272,14.928876050420168,contacts with 60+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Control,90.0,Day 90,2073,1278,795,18307.489999999998,0.3835021707670043,8.83139893873613,23.0282893081761,contacts with 90+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Control,180.0,Day 180,710,347,363,18576.44,0.5112676056338028,26.163999999999998,51.17476584022038,contacts with 180+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Control,,Latest snapshot,3745,2390,1355,42037.12,0.36181575433911883,11.224865153538051,31.023704797047973,"all contacts, outcomes to cutoff"
+Two-Offer Cohort,Midpoint,30.0,Day 30,3097,2496,601,3900.69,0.19405876654827253,1.259505973522764,6.490332778702163,contacts with 30+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Midpoint,60.0,Day 60,2576,2157,419,7437.77,0.1626552795031056,2.887333074534162,17.751241050119333,contacts with 60+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Midpoint,90.0,Day 90,1952,1601,351,10029.61,0.17981557377049182,5.1381198770491805,28.574387464387467,contacts with 90+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Midpoint,180.0,Day 180,633,481,152,10315.64,0.2401263823064771,16.296429699842022,67.86605263157894,contacts with 180+ days of follow-up (a different group at each day)
+Two-Offer Cohort,Midpoint,,Latest snapshot,3691,2892,799,22403.33,0.2164725006773232,6.069718233541046,28.039211514392992,"all contacts, outcomes to cutoff"

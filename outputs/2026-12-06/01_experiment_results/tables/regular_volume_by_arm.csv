@@ -1,0 +1,6 @@
+cohort,treatment,Latest snapshot,Day 30,Day 60,Day 90,Day 180
+Three-Offer Cohort,Control,3141,2771,2359,1834,691
+Three-Offer Cohort,Midpoint,3257,2840,2306,1758,583
+Three-Offer Cohort,Tiered,3179,2755,2222,1658,545
+Two-Offer Cohort,Control,3745,3248,2687,2073,710
+Two-Offer Cohort,Midpoint,3691,3097,2576,1952,633

@@ -1,0 +1,71 @@
+cohort,treatment,first_contact_channel,day,contacts,voluntary_stops,retained,revenue,save_rate,cnrc,revenue_per_retained,eligible_group
+Three-Offer Cohort,Control,Call center,0,426,4,422,0.0,0.9906103286384976,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,30,426,104,322,2287.92,0.755868544600939,5.370704225352113,7.105341614906832,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,60,426,112,314,4876.33,0.7370892018779343,11.446784037558686,15.529713375796177,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,90,426,113,313,7438.79,0.7347417840375586,17.46194835680751,23.766102236421727,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,120,426,114,312,9978.57,0.7323943661971831,23.42387323943662,31.982596153846153,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,150,426,114,312,12926.09,0.7323943661971831,30.34293427230047,41.42977564102564,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Call center,180,426,114,312,16032.59,0.7323943661971831,37.63518779342723,51.38650641025641,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,0,265,10,255,0.0,0.9622641509433962,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,30,265,154,111,529.22,0.4188679245283019,1.997056603773585,4.767747747747748,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,60,265,159,106,1412.02,0.4,5.328377358490566,13.320943396226415,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,90,265,159,106,2264.85,0.4,8.546603773584906,21.366509433962264,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,120,265,159,106,3147.65,0.4,11.877924528301888,29.694811320754717,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,150,265,160,105,4122.35,0.39622641509433965,15.556037735849058,39.2604761904762,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Control,Online,180,265,160,105,5180.97,0.39622641509433965,19.550830188679246,49.34257142857143,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,0,377,4,373,0.0,0.9893899204244032,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,30,377,207,170,1439.81,0.4509283819628647,3.819124668435013,8.469470588235295,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,60,377,223,154,3140.42,0.40848806366047746,8.330026525198939,20.392337662337663,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,90,377,223,154,4832.0199999999995,0.40848806366047746,12.817029177718831,31.376753246753243,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,120,377,223,154,6521.61,0.40848806366047746,17.298700265251988,42.34811688311688,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,150,377,223,154,8457.0,0.40848806366047746,22.43236074270557,54.91558441558441,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Call center,180,377,223,154,10477.33,0.40848806366047746,27.79132625994695,68.03461038961039,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,0,206,10,196,0.0,0.9514563106796117,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,30,206,186,20,98.91,0.0970873786407767,0.48014563106796115,4.9455,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,60,206,193,13,252.78,0.06310679611650485,1.2270873786407768,19.444615384615386,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,90,206,193,13,406.65,0.06310679611650485,1.974029126213592,31.28076923076923,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,120,206,193,13,560.52,0.06310679611650485,2.7209708737864076,43.11692307692307,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,150,206,193,13,714.39,0.06310679611650485,3.4679126213592233,54.95307692307692,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Midpoint,Online,180,206,193,13,884.25,0.06310679611650485,4.29247572815534,68.01923076923077,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,0,332,3,329,0.0,0.9909638554216867,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,30,332,231,101,923.3299999999999,0.3042168674698795,2.781114457831325,9.141881188118811,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,60,332,238,94,2004.54,0.28313253012048195,6.037771084337349,21.324893617021278,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,90,332,238,94,3069.77,0.28313253012048195,9.24629518072289,32.65712765957447,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,120,332,238,94,4177.97,0.28313253012048195,12.584246987951808,44.44648936170213,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,150,332,238,94,5441.09,0.28313253012048195,16.388825301204818,57.88393617021277,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Call center,180,332,238,94,6823.099999999999,0.28313253012048195,20.551506024096383,72.58617021276595,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,0,213,11,202,0.0,0.9483568075117371,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,30,213,199,14,27.98,0.06572769953051644,0.13136150234741784,1.9985714285714287,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,60,213,209,4,79.94,0.018779342723004695,0.3753051643192488,19.985,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,90,213,209,4,131.9,0.018779342723004695,0.6192488262910798,32.975,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,120,213,209,4,183.86,0.018779342723004695,0.8631924882629108,45.965,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,150,213,209,4,235.82,0.018779342723004695,1.1071361502347417,58.955,same contacts at every day: Regular Users with 180+ days of follow-up
+Three-Offer Cohort,Tiered,Online,180,213,209,4,287.78,0.018779342723004695,1.3510798122065726,71.945,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,0,406,1,405,0.0,0.9975369458128078,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,30,406,126,280,2107.63,0.6896551724137931,5.191206896551725,7.52725,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,60,406,131,275,4429.25,0.6773399014778325,10.90948275862069,16.106363636363636,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,90,406,132,274,6728.91,0.6748768472906403,16.573669950738918,24.558065693430656,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,120,406,132,274,9040.55,0.6748768472906403,22.267364532019702,32.99470802919708,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,150,406,132,274,11711.79,0.6748768472906403,28.84677339901478,42.743759124087596,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Call center,180,406,132,274,14453.96,0.6748768472906403,35.600886699507384,52.75167883211679,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,0,304,3,301,0.0,0.9901315789473685,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,30,304,204,100,562.74,0.32894736842105265,1.8511184210526317,5.6274,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,60,304,214,90,1246.34,0.29605263157894735,4.099802631578947,13.84822222222222,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,90,304,215,89,1838.31,0.29276315789473684,6.047072368421053,20.655168539325842,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,120,304,215,89,2489.95,0.29276315789473684,8.190624999999999,27.97696629213483,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,150,304,215,89,3236.19,0.29276315789473684,10.645361842105263,36.361685393258426,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Control,Online,180,304,215,89,4122.48,0.29276315789473684,13.56078947368421,46.31999999999999,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,0,356,3,353,0.0,0.9915730337078652,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,30,356,223,133,1282.98,0.37359550561797755,3.603876404494382,9.646466165413534,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,60,356,231,125,2614.92,0.351123595505618,7.345280898876405,20.91936,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,90,356,231,125,4005.81,0.351123595505618,11.252275280898877,32.04648,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,120,356,231,125,5353.73,0.351123595505618,15.038567415730336,42.82984,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,150,356,231,125,6890.5,0.351123595505618,19.355337078651687,55.124,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Call center,180,356,231,125,8474.24,0.351123595505618,23.804044943820223,67.79392,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,0,277,6,271,0.0,0.9783393501805054,0.0,0.0,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,30,277,241,36,262.76,0.1299638989169675,0.9485920577617328,7.2988888888888885,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,60,277,249,28,584.49,0.10108303249097472,2.110072202166065,20.874642857142856,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,90,277,250,27,834.28,0.09747292418772563,3.011841155234657,30.899259259259257,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,120,277,250,27,1133.02,0.09747292418772563,4.0903249097472925,41.9637037037037,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,150,277,250,27,1476.72,0.09747292418772563,5.331119133574007,54.693333333333335,same contacts at every day: Regular Users with 180+ days of follow-up
+Two-Offer Cohort,Midpoint,Online,180,277,250,27,1841.3999999999999,0.09747292418772563,6.6476534296028875,68.19999999999999,same contacts at every day: Regular Users with 180+ days of follow-up
