@@ -1,7 +1,0 @@
-Treatment,contact_timing,users,minimum,p25,median,p75,p90,p95,maximum
-Control,Contact Before Pricing,2575,-37,-31,-27.0,-16.5,-6.0,-3,-1
-Control,Contact On/After Pricing,3274,0,8,31.0,62.0,98.0,123,187
-Midpoint,Contact Before Pricing,2334,-37,-31,-27.0,-15.0,-5.0,-3,-1
-Midpoint,Contact On/After Pricing,3393,0,6,29.0,60.0,94.0,123,192
-Tiered,Contact Before Pricing,1090,-37,-31,-27.0,-14.0,-4.899999999999977,-2,-1
-Tiered,Contact On/After Pricing,1592,0,6,30.0,57.0,92.0,124,209
