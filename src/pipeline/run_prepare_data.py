@@ -29,7 +29,7 @@ try:
         require_production_confirmation,
         resolve_workflow_tables,
     )
-except ImportError:  # Supports `python src/run_prepare_data.py`.
+except ImportError:  # Supports `python src/pipeline/run_prepare_data.py`.
     from data_assessment import log_run, run_assessment
     from data_processing import (
         execute_sql_script,
@@ -49,12 +49,12 @@ except ImportError:  # Supports `python src/run_prepare_data.py`.
         resolve_workflow_tables,
     )
 
-STOP_SAVE_SQL = Path("src/sql/stop_save_source.sql")
-GA_PLATFORM_SQL = Path("src/sql/ss_test_P1_raw_ga_platform.sql")
-P1_SQL = Path("src/sql/ss_test_P1_gcp_events.sql")
-P2_SQL = Path("src/sql/ss_test_P2_combined_results.sql")
-FEATURE_SQL = Path("src/sql/ss_test_P3_usages_features.sql")
-REVENUE_SQL = Path("src/sql/ss_test_P3_revenue_analysis.sql")
+STOP_SAVE_SQL = Path("src/pipeline/sql/stop_save_source.sql")
+GA_PLATFORM_SQL = Path("src/pipeline/sql/ss_test_P1_raw_ga_platform.sql")
+P1_SQL = Path("src/pipeline/sql/ss_test_P1_gcp_events.sql")
+P2_SQL = Path("src/pipeline/sql/ss_test_P2_combined_results.sql")
+FEATURE_SQL = Path("src/pipeline/sql/ss_test_P3_usages_features.sql")
+REVENUE_SQL = Path("src/pipeline/sql/ss_test_P3_revenue_analysis.sql")
 
 PCHURN_GUARDRAIL = "gannett-enterprise-data.models_sz.pchurn_do_risk_tiers"
 GA_EARLIEST_DATE = datetime.date(2025, 12, 29)

@@ -7,9 +7,9 @@ from unittest.mock import Mock, call, patch
 
 import pandas as pd
 
-from src import data_assessment, run_prepare_data
-from src.data_processing import load_and_render_sql, render_sql_template
-from src.run_prepare_data import (
+from src.pipeline import data_assessment, run_prepare_data
+from src.pipeline.data_processing import load_and_render_sql, render_sql_template
+from src.pipeline.run_prepare_data import (
     GA_EARLIEST_DATE,
     determine_ga_target_dates,
     report_output_comparison,
@@ -20,7 +20,7 @@ from src.run_prepare_data import (
     run_source_stage,
     run_workflow,
 )
-from src.workflow_config import (
+from src.pipeline.workflow_config import (
     require_production_confirmation,
     resolve_workflow_tables,
 )
@@ -79,9 +79,9 @@ class WorkflowConfigurationTests(unittest.TestCase):
     def test_self_materializing_queries_render_for_staging(self):
         tables = resolve_workflow_tables("staging")
         sql_files = (
-            "src/sql/ss_test_P1_gcp_events.sql",
-            "src/sql/ss_test_P2_combined_results.sql",
-            "src/sql/ss_test_P3_usages_features.sql",
+            "src/pipeline/sql/ss_test_P1_gcp_events.sql",
+            "src/pipeline/sql/ss_test_P2_combined_results.sql",
+            "src/pipeline/sql/ss_test_P3_usages_features.sql",
         )
 
         for sql_file in sql_files:
@@ -95,7 +95,7 @@ class WorkflowConfigurationTests(unittest.TestCase):
         self.assertIn(tables.p1_event_table, p2_sql)
 
         revenue_sql = load_and_render_sql(
-            "src/sql/ss_test_P3_revenue_analysis.sql",
+            "src/pipeline/sql/ss_test_P3_revenue_analysis.sql",
             tables,
         )
         self.assertIn(tables.p2_combined_table, revenue_sql)
@@ -213,7 +213,7 @@ class DataAssessmentTests(unittest.TestCase):
                 passed = data_assessment.run_assessment(
                     dataframe=pd.read_csv(data_file),
                     run_date="2026-09-06",
-                    sql_file="src/sql/stop_save_source.sql",
+                    sql_file="src/pipeline/sql/stop_save_source.sql",
                     target_table="project.staging.stop_save_test_Bart",
                     history_target_table="project.production.stop_save_test_Bart",
                 )
@@ -335,12 +335,12 @@ class WorkflowOrchestrationTests(unittest.TestCase):
             [
                 call(
                     run_date="2026-09-05",
-                    sql_file="src/sql/ss_test_P1_raw_ga_platform.sql",
+                    sql_file="src/pipeline/sql/ss_test_P1_raw_ga_platform.sql",
                     target_table=self.tables.ga_platform_table,
                 ),
                 call(
                     run_date="2026-09-06",
-                    sql_file="src/sql/ss_test_P1_raw_ga_platform.sql",
+                    sql_file="src/pipeline/sql/ss_test_P1_raw_ga_platform.sql",
                     target_table=self.tables.ga_platform_table,
                 ),
             ],

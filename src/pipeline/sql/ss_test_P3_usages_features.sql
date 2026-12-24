@@ -1,4 +1,4 @@
--- Workflow table tokens are rendered by src/run_prepare_data.py.
+-- Workflow table tokens are rendered by src/pipeline/run_prepare_data.py.
 create or replace table `{{usage_analysis_table}}`
 as
 with src as (

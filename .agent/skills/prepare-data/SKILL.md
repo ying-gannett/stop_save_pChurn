@@ -5,7 +5,7 @@ description: Run and validate the Stop & Save weekly BigQuery preparation workfl
 
 # Prepare Stop & Save Data
 
-Run preparation from the repository root through `src/run_prepare_data.py`. This one entry point applies environment mapping, production safeguards, stage validation, and execution order to both partitioned and self-materializing queries.
+Run preparation from the repository root through `src/pipeline/run_prepare_data.py`. This one entry point applies environment mapping, production safeguards, stage validation, and execution order to both partitioned and self-materializing queries.
 
 ## Full weekly workflow
 
@@ -21,7 +21,7 @@ The workflow runs these stages in order and stops after any failure or assessmen
 Run it in staging:
 
 ```bash
-uv run python src/run_prepare_data.py --run-date YYYY-MM-DD
+uv run python src/pipeline/run_prepare_data.py --run-date YYYY-MM-DD
 ```
 
 `--run-date` may be any date in the target week and resolves to that week's Sunday. `--ga-end-date` defaults to the same Sunday. If the GA table has no baseline, provide an inclusive `--ga-start-date`; never use a date before `2025-12-29`.
@@ -35,7 +35,7 @@ The default destination is `gannett-datascience.stop_save_refactor_staging`. Use
 Production writes require explicit user approval and both flags:
 
 ```bash
-uv run python src/run_prepare_data.py \
+uv run python src/pipeline/run_prepare_data.py \
   --run-date YYYY-MM-DD \
   --environment production \
   --confirm-production
@@ -48,7 +48,7 @@ Never infer production approval from a request to inspect, test, validate, or pr
 Use `--stage source`, `--stage ga`, `--stage p1`, `--stage p2`, `--stage revenue`, or `--stage features`:
 
 ```bash
-uv run python src/run_prepare_data.py \
+uv run python src/pipeline/run_prepare_data.py \
   --run-date YYYY-MM-DD \
   --stage source
 ```
@@ -56,7 +56,7 @@ uv run python src/run_prepare_data.py \
 For GA catch-up, set `--ga-end-date` only when it should extend beyond the resolved Sunday:
 
 ```bash
-uv run python src/run_prepare_data.py \
+uv run python src/pipeline/run_prepare_data.py \
   --run-date YYYY-MM-DD \
   --stage ga \
   --ga-end-date YYYY-MM-DD
@@ -67,14 +67,14 @@ GA catch-up fills dates after the current maximum without rewriting a current fi
 Run revenue independently only after P2 is current:
 
 ```bash
-uv run python src/run_prepare_data.py \
+uv run python src/pipeline/run_prepare_data.py \
   --run-date YYYY-MM-DD \
   --stage revenue
 ```
 
 The revenue table has one row per original subscription labeled as a repeat restarter via intro or winback. `actual_paid_invoice_value` is the total value of valid paid restart invoices. `expected_fixed_revenue` is the original monthly stop-save price multiplied by the number of paid restart invoices. The output also labels the first paid invoice as monthly or longer-contract service and flags whether a restart stop-save rate was applied.
 
-`src/sql/ss_test_P3_revenue_analysis.sql` is the current repeat-restarter revenue analysis. The former development revenue queries have been removed.
+`src/pipeline/sql/ss_test_P3_revenue_analysis.sql` is the current repeat-restarter revenue analysis. The former development revenue queries have been removed.
 
 ## Failure rules
 

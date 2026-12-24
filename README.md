@@ -42,12 +42,14 @@ stop_save_pChurn/
 ├── data/                           # Local cache of BigQuery query results (Parquet)
 ├── notebooks/                      # Jupyter notebooks for analysis and experimentation
 ├── src/
-│   ├── sql/                        # BQ scripts
-│   │   └── ss_test_P3_revenue_analysis.sql  # Repeat-restarter revenue comparison
-│   ├── data_processing.py          # SQL execution
-│   ├── data_assessment.py          # Data quality assessment and logging
-│   ├── run_prepare_data.py         # Ordered, staging-first weekly workflow
-│   └── workflow_config.py          # Staging and production table mappings
+│   ├── pipeline/                   # Weekly BigQuery preparation (run by the prepare-data skill)
+│   │   ├── sql/                    # stop_save_source, P1 GA/events, P2 results, P3 revenue + usage features
+│   │   ├── run_prepare_data.py     # Ordered, staging-first weekly workflow
+│   │   ├── workflow_config.py      # Staging and production table mappings
+│   │   ├── data_processing.py      # SQL rendering and execution
+│   │   └── data_assessment.py      # Data quality assessment and logging
+│   ├── sql/                        # Analysis queries (being reorganized)
+│   └── notebooks/                  # Analysis notebooks
 ├── pyproject.toml            # Project configuration and dependencies
 ├── prepare-data.skill        # Packaged agent skill for distribution
 └── README.md                 # Project documentation
@@ -69,7 +71,7 @@ The full runner defaults to the isolated
 `gannett-datascience.stop_save_refactor_staging` dataset:
 
 ```bash
-uv run python src/run_prepare_data.py --run-date 2026-09-30
+uv run python src/pipeline/run_prepare_data.py --run-date 2026-09-30
 ```
 
 The run date may be any day in the target week and resolves to that week's Sunday.
@@ -82,7 +84,7 @@ so intentional query changes can be reviewed.
 Production execution is opt-in and should follow a successful staging comparison:
 
 ```bash
-uv run python src/run_prepare_data.py \
+uv run python src/pipeline/run_prepare_data.py \
   --run-date 2026-09-30 \
   --environment production \
   --confirm-production
@@ -91,10 +93,10 @@ uv run python src/run_prepare_data.py \
 Run one stage through the same guarded entry point with `--stage source`, `--stage ga`,
 `--stage p1`, `--stage p2`, `--stage revenue`, or `--stage features`. Individual stages
 assume their upstream tables are ready. All preparation commands use
-`src/run_prepare_data.py`.
+`src/pipeline/run_prepare_data.py`.
 
 The current repeat-restarter revenue analysis is implemented only in
-`src/sql/ss_test_P3_revenue_analysis.sql`; the former development queries have been removed.
+`src/pipeline/sql/ss_test_P3_revenue_analysis.sql`; the former development queries have been removed.
 
 The packaged agent instructions are in `prepare-data.skill`. After installing or updating
 the package, reload skills before invoking the workflow through an agent.

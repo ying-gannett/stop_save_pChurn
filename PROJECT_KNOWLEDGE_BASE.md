@@ -32,7 +32,7 @@ The assignment itself is created outside this repository and read from `gannett-
 | Two-Offer Cohort | `modeltype != 'PCHURN'`, labeled `Two-Offer Cohort`; Control and Midpoint are assigned 1:1. |
 | Three-Offer Cohort | `modeltype = 'PCHURN'`, labeled `Three-Offer Cohort`; Control, Midpoint, and Tiered are assigned 1:1:1. The Tiered arm preserves the pChurn risk-tier 1-5 distribution. |
 | Treatment labels | `CONTROL` becomes `Control`, `MIDPOINT` becomes `Midpoint`, and every other group type becomes `Tiered`. |
-| Weekly assignment date | The external file date is normally truncated to Sunday. Five known file dates are explicitly remapped in `src/workflow_config.py`. |
+| Weekly assignment date | The external file date is normally truncated to Sunday. Five known file dates are explicitly remapped in `src/pipeline/workflow_config.py`. |
 | Email date | Defined in P2 as `inference_date + 5 days`, normally Friday. |
 | Price fields | `currentrate` is the starting monthly price, `newrate` is the step-up/target price, and `stopsave` is the offered stop-save price. |
 | Result primary key | `billing_account` and `id_subscrip` have a one-to-one relationship. This account/subscription identity is the unique identifier and primary key of the resulting data. |
@@ -83,12 +83,12 @@ Most implemented analyses are descriptive; the contact-propensity notebook is pr
 
 ### What the skill does
 
-The repository-local skill at `.agent/skills/prepare-data/SKILL.md` is an operating procedure for an agent; the actual work is performed by `src/run_prepare_data.py`. The skill ensures that preparation uses one guarded entry point, runs stages in dependency order, defaults to an isolated staging dataset, stops after a validation failure, and requires explicit approval plus `--environment production --confirm-production` for production writes.
+The repository-local skill at `.agent/skills/prepare-data/SKILL.md` is an operating procedure for an agent; the actual work is performed by `src/pipeline/run_prepare_data.py`. The skill ensures that preparation uses one guarded entry point, runs stages in dependency order, defaults to an isolated staging dataset, stops after a validation failure, and requires explicit approval plus `--environment production --confirm-production` for production writes.
 
 Run a full staging refresh with any date in the target week:
 
 ```bash
-uv run python src/run_prepare_data.py --run-date YYYY-MM-DD
+uv run python src/pipeline/run_prepare_data.py --run-date YYYY-MM-DD
 ```
 
 The runner resolves the date to that week's Sunday. A single stage can be run with `--stage source`, `ga`, `p1`, `p2`, `revenue`, or `features`, but an individual stage assumes all upstream tables are already current.
@@ -105,12 +105,12 @@ daily GA platform sessions ─────────────────�
 
 | Stage | Query | Main output in production | Grain and purpose |
 | --- | --- | --- | --- |
-| 1. Weekly source | `src/sql/stop_save_source.sql` | `test_activation_zone.stop_save_test_Bart` | Sunday-partitioned pChurn population: inference date, billing account, subscription, risk tier, and publication/market for the participating-market allowlist. |
-| 2. GA platform | `src/sql/ss_test_P1_raw_ga_platform.sql` | `test_activation_zone.ss_test_P1_raw_ga_platform` | Daily engaged-session counts by event date, anonymous ID, site code, and platform. Used for the trailing 90-day platform/session features. |
-| 3. P1 events | `src/sql/ss_test_P1_gcp_events.sql` | `test_results_zone.ss_test_P1_gcp_events` | Intermediate record per targeted subscription/account. Supplies dated notice, contact, stop, and restart facts, contact-based Repeat Stop-Save labels, and Repeat Restarter labels for P2. |
-| 4. P2 combined result | `src/sql/ss_test_P2_combined_results.sql` | `ss_test_P2_combined_results_unfiltered` and filtered `ss_test_P2_combined_results` | Joins assignments to P1, weekly pChurn, features, and paid invoices. Keeps qualifying original-subscription payments by payment date and finalizes the Repeat Stop-Save label using below-offer payment evidence to reconcile missing contact events. The filtered table applies the source-quality screen. |
-| 5. Repeat-restart revenue | `src/sql/ss_test_P3_revenue_analysis.sql` | `test_results_zone.ss_test_P3_revenue_analysis` | One row per original Repeat restarter. The same restart invoices and matched rates supply the revenue scenario, service period, stop-save rate flag, and dated restart contract and rate evidence. |
-| 6. Usage features | `src/sql/ss_test_P3_usages_features.sql` | `test_results_zone.ss_test_P3_usages_features` | P2 result enriched with market metadata, RFV model score/bin, favorite platform(s), and average engaged sessions per day in the trailing 90 days. This is the main input to the four primary analysis notebooks. |
+| 1. Weekly source | `src/pipeline/sql/stop_save_source.sql` | `test_activation_zone.stop_save_test_Bart` | Sunday-partitioned pChurn population: inference date, billing account, subscription, risk tier, and publication/market for the participating-market allowlist. |
+| 2. GA platform | `src/pipeline/sql/ss_test_P1_raw_ga_platform.sql` | `test_activation_zone.ss_test_P1_raw_ga_platform` | Daily engaged-session counts by event date, anonymous ID, site code, and platform. Used for the trailing 90-day platform/session features. |
+| 3. P1 events | `src/pipeline/sql/ss_test_P1_gcp_events.sql` | `test_results_zone.ss_test_P1_gcp_events` | Intermediate record per targeted subscription/account. Supplies dated notice, contact, stop, and restart facts, contact-based Repeat Stop-Save labels, and Repeat Restarter labels for P2. |
+| 4. P2 combined result | `src/pipeline/sql/ss_test_P2_combined_results.sql` | `ss_test_P2_combined_results_unfiltered` and filtered `ss_test_P2_combined_results` | Joins assignments to P1, weekly pChurn, features, and paid invoices. Keeps qualifying original-subscription payments by payment date and finalizes the Repeat Stop-Save label using below-offer payment evidence to reconcile missing contact events. The filtered table applies the source-quality screen. |
+| 5. Repeat-restart revenue | `src/pipeline/sql/ss_test_P3_revenue_analysis.sql` | `test_results_zone.ss_test_P3_revenue_analysis` | One row per original Repeat restarter. The same restart invoices and matched rates supply the revenue scenario, service period, stop-save rate flag, and dated restart contract and rate evidence. |
+| 6. Usage features | `src/pipeline/sql/ss_test_P3_usages_features.sql` | `test_results_zone.ss_test_P3_usages_features` | P2 result enriched with market metadata, RFV model score/bin, favorite platform(s), and average engaged sessions per day in the trailing 90 days. This is the main input to the four primary analysis notebooks. |
 
 In staging, all mutable outputs above are redirected to `gannett-datascience.stop_save_refactor_staging`. The external intervention table and selected-market reference remain read-only production inputs in both environments.
 
@@ -134,7 +134,7 @@ Important workflow guardrails:
 - the weekly source row count and average null percentage are compared with history, with a greater-than-10% deviation treated as a failure;
 - staging row counts and schemas are compared with production after a full run.
 
-GA catch-up appends dates after the current maximum through the requested end date. It does not repair an older internal gap automatically. Repeat-restarter revenue is prepared by `src/sql/ss_test_P3_revenue_analysis.sql`.
+GA catch-up appends dates after the current maximum through the requested end date. It does not repair an older internal gap automatically. Repeat-restarter revenue is prepared by `src/pipeline/sql/ss_test_P3_revenue_analysis.sql`.
 
 The standalone query `src/sql/ga_unique_pageviews.sql` summarizes GA4 page views, screen views, and video play clicks over an inclusive date window. It returns one row per anonymous ID and recorded site code with eligible activity and preserves null site codes. `unique_pageviews` counts distinct cleaned page paths. `content_share_of_pageviews` is the fraction of those paths with a valid Presto ID on at least one page view. All distinct content counts exclude blank IDs and the observed `'0'` placeholder.
 
@@ -315,7 +315,7 @@ Slide 13 uses the established post-contact snapshot. It counts subscriptions wit
 ## 8. Working rules for future analysis
 
 - Inspect the upstream SQL population and filters before changing a notebook result.
-- Use `src/run_prepare_data.py`; do not execute the six workflow SQL files directly for a refresh.
+- Use `src/pipeline/run_prepare_data.py`; do not execute the six workflow SQL files directly for a refresh.
 - Default to staging. Production writes require explicit approval and the production confirmation flags.
 - Use standardized revenue for post-contact reporting. CNRC is standardized revenue per eligible contact.
 - State the denominator and cutoff. Post-contact outcome reporting uses the latest snapshot and the 30-, 60-, 90-, and 180-day landmarks in Section 7. The legacy batch-age flag remains available for existing consumers, including the workbook export.

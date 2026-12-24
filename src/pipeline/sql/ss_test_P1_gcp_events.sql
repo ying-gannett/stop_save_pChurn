@@ -1,5 +1,5 @@
 -- todo: Repeat restarts vs winbacks = 180 days vs 90 days
--- Destination tokens are rendered by src/run_prepare_data.py.
+-- Destination tokens are rendered by src/pipeline/run_prepare_data.py.
 
 -- Part 1. Sourcing from GCP consumer_events
   declare launch_date Date default '2026-04-03';  -- first batch of pricing email in the stop-save test was sent

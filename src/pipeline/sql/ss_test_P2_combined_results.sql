@@ -1,5 +1,5 @@
 -- Experiment config result: test_results_zone.stop_save_test_applied_Bart
--- Workflow table tokens are rendered by src/run_prepare_data.py.
+-- Workflow table tokens are rendered by src/pipeline/run_prepare_data.py.
   -- balanced by site and price level, 
   -- quarterly/annuals are excluded
   -- Two-Offer Cohort: modeltype=MIDPOINT
