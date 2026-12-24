@@ -1,0 +1,21 @@
+cohort,treatment,user_group,first_contact_channel,contacts
+Three-Offer Cohort,Control,Gamer,Call center,1302
+Three-Offer Cohort,Control,Gamer,Online,140
+Three-Offer Cohort,Control,Regular User,Call center,1602
+Three-Offer Cohort,Control,Regular User,Online,1539
+Three-Offer Cohort,Midpoint,Gamer,Call center,1071
+Three-Offer Cohort,Midpoint,Gamer,Online,235
+Three-Offer Cohort,Midpoint,Regular User,Call center,1778
+Three-Offer Cohort,Midpoint,Regular User,Online,1479
+Three-Offer Cohort,Tiered,Gamer,Call center,1054
+Three-Offer Cohort,Tiered,Gamer,Online,248
+Three-Offer Cohort,Tiered,Regular User,Call center,1754
+Three-Offer Cohort,Tiered,Regular User,Online,1425
+Two-Offer Cohort,Control,Gamer,Call center,1049
+Two-Offer Cohort,Control,Gamer,Online,149
+Two-Offer Cohort,Control,Regular User,Call center,1765
+Two-Offer Cohort,Control,Regular User,Online,1980
+Two-Offer Cohort,Midpoint,Gamer,Call center,848
+Two-Offer Cohort,Midpoint,Gamer,Online,204
+Two-Offer Cohort,Midpoint,Regular User,Call center,1846
+Two-Offer Cohort,Midpoint,Regular User,Online,1845

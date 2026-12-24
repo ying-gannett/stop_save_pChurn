@@ -1,0 +1,18 @@
+cohort,treatment,day,eligible_group,contacts,voluntary_stops,retained,revenue,save_rate,cnrc,revenue_per_retained
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,63,50,13,84.92,0.20634920634920634,1.347936507936508,6.532307692307692
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,26,19,7,139.88,0.2692307692307692,5.38,19.982857142857142
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,1,0,1,20.97,1.0,20.97,20.97
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",126,77,49,171.83,0.3888888888888889,1.363730158730159,3.506734693877551
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,68,57,11,69.95,0.16176470588235295,1.0286764705882354,6.359090909090909
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,17,14,3,33.96,0.17647058823529413,1.9976470588235296,11.32
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",131,84,47,125.9,0.35877862595419846,0.9610687022900763,2.678723404255319
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,79,67,12,77.96,0.1518987341772152,0.9868354430379747,6.496666666666666
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,22,18,4,155.92,0.18181818181818182,7.087272727272727,38.98
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",134,87,47,173.91,0.35074626865671643,1.2978358208955223,3.700212765957447
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,98,85,13,64.91,0.1326530612244898,0.6623469387755102,4.993076923076923
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,36,27,9,114.85,0.25,3.1902777777777778,12.761111111111111
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,1,0,1,0.0,1.0,0.0,0.0
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",192,116,76,149.81,0.3958333333333333,0.7802604166666667,1.9711842105263158
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,79,73,6,41.96,0.0759493670886076,0.5311392405063291,6.993333333333333
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,30,26,4,69.94,0.13333333333333333,2.3313333333333333,17.485
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",174,112,62,90.91,0.3563218390804598,0.5224712643678161,1.4662903225806452

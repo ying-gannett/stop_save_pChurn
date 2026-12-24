@@ -1,0 +1,101 @@
+cohort,treatment,day,eligible_group,first_contact_channel,contact_period,contacts,voluntary_stops,retained,revenue,save_rate,cnrc,revenue_per_retained
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Call center,Before step-up,706,264,442,2772.7000000000003,0.6260623229461756,3.9273371104815866,6.273076923076924
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Call center,On/after step-up,746,404,342,2219.19,0.4584450402144772,2.9747855227882036,6.488859649122807
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Online,Before step-up,675,384,291,1488.88,0.4311111111111111,2.2057481481481482,5.116426116838488
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Online,On/after step-up,644,413,231,1495.31,0.358695652173913,2.321909937888199,6.473203463203463
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Call center,Before step-up,686,264,422,6139.29,0.6151603498542274,8.949402332361515,14.54808056872038
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Call center,On/after step-up,577,297,280,4156.62,0.4852686308492201,7.203847487001733,14.845071428571428
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Online,Before step-up,645,391,254,3549.2400000000002,0.3937984496124031,5.502697674418605,13.973385826771654
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Online,On/after step-up,451,294,157,2212.13,0.34811529933481156,4.904944567627495,14.09
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Call center,Before step-up,600,196,404,9227.96,0.6733333333333333,15.379933333333332,22.84148514851485
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Call center,On/after step-up,414,177,237,5711.41,0.572463768115942,13.795676328502415,24.098776371308016
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Online,Before step-up,537,328,209,4576.35,0.3891992551210428,8.522067039106146,21.89641148325359
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Online,On/after step-up,283,180,103,2279.1,0.36395759717314485,8.053356890459364,22.12718446601942
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Call center,Before step-up,342,95,247,12620.35,0.7222222222222222,36.90160818713451,51.09453441295547
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Call center,On/after step-up,84,19,65,3412.24,0.7738095238095238,40.62190476190476,52.495999999999995
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Online,Before step-up,243,145,98,4741.38,0.40329218106995884,19.51185185185185,48.38142857142857
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Online,On/after step-up,22,15,7,439.59,0.3181818181818182,19.981363636363636,62.79857142857143
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Call center,Before step-up,716,287,429,21622.98,0.5991620111731844,30.199692737430166,50.403216783216784
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Call center,On/after step-up,886,482,404,12053.55,0.45598194130925507,13.604458239277651,29.835519801980197
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Online,Before step-up,695,418,277,10481.32,0.3985611510791367,15.081035971223022,37.83870036101083
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Online,On/after step-up,844,503,341,5198.17,0.4040284360189573,6.158969194312796,15.243900293255132
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Call center,Before step-up,686,451,235,1753.51,0.3425655976676385,2.556137026239067,7.461744680851064
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Call center,On/after step-up,885,616,269,2050.51,0.303954802259887,2.316960451977401,7.622713754646841
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Online,Before step-up,600,518,82,564.4300000000001,0.13666666666666666,0.9407166666666668,6.88329268292683
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Online,On/after step-up,669,550,119,714.35,0.17787742899850523,1.0677877428998506,6.002941176470588
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Call center,Before step-up,652,437,215,3862.7400000000002,0.32975460122699385,5.9244478527607365,17.966232558139534
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Call center,On/after step-up,660,456,204,3953.14,0.3090909090909091,5.989606060606061,19.37813725490196
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Online,Before step-up,557,498,59,1122.92,0.1059245960502693,2.0160143626570917,19.032542372881355
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Online,On/after step-up,437,394,43,882.18,0.09839816933638444,2.0187185354691075,20.515813953488372
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Call center,Before step-up,562,360,202,5817.05,0.3594306049822064,10.350622775800712,28.797277227722773
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Call center,On/after step-up,469,295,174,5589.99,0.37100213219616207,11.918955223880596,32.126379310344824
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Online,Before step-up,445,401,44,1306.79,0.09887640449438202,2.9366067415730335,29.699772727272727
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Online,On/after step-up,282,259,23,770.3399999999999,0.08156028368794327,2.7317021276595743,33.493043478260866
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Call center,Before step-up,288,180,108,7161.0199999999995,0.375,24.864652777777778,66.30574074074073
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Call center,On/after step-up,89,43,46,3316.31,0.5168539325842697,37.26191011235955,72.0936956521739
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Online,Before step-up,187,174,13,884.25,0.06951871657754011,4.728609625668449,68.01923076923077
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Online,On/after step-up,19,19,0,0.0,0.0,0.0,
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Call center,Before step-up,700,476,224,13281.82,0.32,18.974028571428573,59.293839285714284
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Call center,On/after step-up,1078,733,345,11550.62,0.3200371057513915,10.714860853432283,33.480057971014496
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Online,Before step-up,618,547,71,2677.46,0.11488673139158576,4.332459546925566,37.71070422535211
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Online,On/after step-up,861,662,199,2030.16,0.2311265969802555,2.357909407665505,10.201809045226131
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,Call center,Before step-up,669,519,150,1080.14,0.2242152466367713,1.6145590433482813,7.200933333333334
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,Call center,On/after step-up,872,668,204,1236.1499999999999,0.23394495412844038,1.417603211009174,6.059558823529411
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,Online,Before step-up,543,488,55,210.79,0.10128913443830571,0.388195211786372,3.8325454545454543
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,Online,On/after step-up,671,595,76,324.71,0.11326378539493294,0.4839195230998509,4.2725
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,Call center,Before step-up,634,505,129,2397.11,0.20347003154574134,3.780930599369085,18.582248062015505
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,Call center,On/after step-up,632,491,141,2366.39,0.2231012658227848,3.744287974683544,16.78290780141844
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,Online,Before step-up,506,480,26,468.53,0.05138339920948617,0.9259486166007904,18.020384615384614
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,Online,On/after step-up,450,427,23,418.6,0.051111111111111114,0.9302222222222223,18.2
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,Call center,Before step-up,539,418,121,3641.13,0.22448979591836735,6.755343228200371,30.091983471074382
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,Call center,On/after step-up,418,314,104,2983.04,0.24880382775119617,7.13645933014354,28.68307692307692
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,Online,Before step-up,417,398,19,560.48,0.045563549160671464,1.3440767386091128,29.498947368421053
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,Online,On/after step-up,284,268,16,411.61,0.056338028169014086,1.449330985915493,25.725625
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,Call center,Before step-up,265,193,72,5026.21,0.27169811320754716,18.966830188679246,69.80847222222222
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,Call center,On/after step-up,67,45,22,1796.8899999999999,0.3283582089552239,26.81925373134328,81.67681818181818
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,Online,Before step-up,182,178,4,287.78,0.02197802197802198,1.581208791208791,71.945
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,Online,On/after step-up,31,31,0,0.0,0.0,0.0,
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",Call center,Before step-up,685,545,140,8623.32,0.20437956204379562,12.588788321167883,61.595142857142854
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",Call center,On/after step-up,1069,775,294,6548.65,0.27502338634237605,6.125958840037418,22.274319727891154
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",Online,Before step-up,562,529,33,1107.93,0.05871886120996441,1.971405693950178,33.57363636363637
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",Online,On/after step-up,863,721,142,943.12,0.1645422943221321,1.0928389339513325,6.64169014084507
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Call center,Before step-up,721,370,351,2325.64,0.4868238557558946,3.2255755894590843,6.625754985754986
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Call center,On/after step-up,840,521,319,2025.7,0.37976190476190474,2.411547619047619,6.350156739811912
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Online,Before step-up,767,509,258,1384.71,0.3363754889178618,1.8053585397653196,5.367093023255814
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Online,On/after step-up,920,687,233,1576.76,0.2532608695652174,1.7138695652173912,6.767210300429184
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Call center,Before step-up,683,348,335,5086.65,0.4904831625183016,7.4475109809663245,15.184029850746267
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Call center,On/after step-up,640,381,259,3887.09,0.4046875,6.073578125,15.0080694980695
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Online,Before step-up,712,504,208,2804.0,0.29213483146067415,3.938202247191011,13.48076923076923
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Online,On/after step-up,652,502,150,2434.55,0.23006134969325154,3.7339723926380373,16.230333333333334
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Call center,Before step-up,599,274,325,7695.83,0.5425709515859767,12.84779632721202,23.679476923076923
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Call center,On/after step-up,460,256,204,4794.349999999999,0.4434782608695652,10.4225,23.50171568627451
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Online,Before step-up,588,418,170,3464.42,0.2891156462585034,5.89187074829932,20.37894117647059
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Online,On/after step-up,426,330,96,2352.89,0.22535211267605634,5.523215962441315,24.509270833333332
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Call center,Before step-up,323,110,213,11120.56,0.6594427244582043,34.42897832817337,52.20920187793427
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Call center,On/after step-up,83,22,61,3333.4,0.7349397590361446,40.16144578313253,54.64590163934427
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Online,Before step-up,249,173,76,3480.25,0.30522088353413657,13.976907630522089,45.79276315789474
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Online,On/after step-up,55,42,13,642.23,0.23636363636363636,11.676909090909092,49.402307692307694
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Call center,Before step-up,733,388,345,17762.1,0.47066848567530695,24.232060027285126,51.48434782608695
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Call center,On/after step-up,1032,631,401,10567.31,0.38856589147286824,10.239641472868216,26.35239401496259
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Online,Before step-up,790,551,239,8206.1,0.30253164556962026,10.38746835443038,34.335146443514645
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Online,On/after step-up,1190,820,370,5501.61,0.31092436974789917,4.623201680672269,14.869216216216214
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Call center,Before step-up,664,491,173,1236.97,0.2605421686746988,1.8629066265060241,7.150115606936416
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Call center,On/after step-up,923,687,236,1702.68,0.25568797399783316,1.844723726977248,7.214745762711865
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Online,Before step-up,711,622,89,407.56,0.12517580872011252,0.5732208157524613,4.57932584269663
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Online,On/after step-up,799,696,103,553.48,0.12891113892365458,0.6927158948685858,5.373592233009709
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Call center,Before step-up,609,457,152,2659.77,0.24958949096880131,4.3674384236453205,17.49848684210526
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Call center,On/after step-up,724,545,179,3154.54,0.2472375690607735,4.3570994475138125,17.62312849162011
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Online,Before step-up,663,611,52,895.1,0.0784313725490196,1.3500754147812972,17.213461538461537
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Online,On/after step-up,580,544,36,728.36,0.06206896551724138,1.2557931034482759,20.232222222222223
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Call center,Before step-up,518,375,143,4037.63,0.27606177606177607,7.79465250965251,28.235174825174827
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Call center,On/after step-up,500,356,144,4195.69,0.288,8.39138,29.13673611111111
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Online,Before step-up,527,488,39,975.98,0.07400379506641366,1.8519544592030361,25.025128205128205
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Online,On/after step-up,407,382,25,820.31,0.06142506142506143,2.015503685503685,32.8124
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Call center,Before step-up,265,181,84,5568.47,0.3169811320754717,21.013094339622644,66.29130952380953
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Call center,On/after step-up,91,50,41,2905.77,0.45054945054945056,31.931538461538462,70.87243902439025
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Online,Before step-up,227,209,18,1163.93,0.07929515418502203,5.127444933920705,64.66277777777778
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Online,On/after step-up,50,41,9,677.47,0.18,13.5494,75.27444444444444
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Call center,Before step-up,682,517,165,9018.49,0.24193548387096775,13.223592375366568,54.65751515151515
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Call center,On/after step-up,1164,831,333,8850.08,0.2860824742268041,7.603161512027492,26.576816816816816
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Online,Before step-up,734,668,66,2476.58,0.08991825613079019,3.3740871934604906,37.52393939393939
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Online,On/after step-up,1111,876,235,2058.18,0.21152115211521152,1.8525472547254724,8.758212765957445

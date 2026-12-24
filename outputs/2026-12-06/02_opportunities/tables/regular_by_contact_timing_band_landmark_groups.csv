@@ -1,0 +1,153 @@
+cohort,treatment,day,eligible_group,timing_band,contacts,voluntary_stops,retained,revenue,save_rate,cnrc,revenue_per_retained
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Before step-up,1381,648,733,4261.58,0.5307748008689356,3.0858653149891384,5.813888130968622
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,0–30,787,383,404,2630.92,0.5133418043202033,3.3429733163913595,6.512178217821782
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,31–60,276,188,88,626.83,0.3188405797101449,2.2711231884057974,7.123068181818183
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,61–90,180,133,47,281.92,0.2611111111111111,1.5662222222222224,5.998297872340426
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,91–120,87,65,22,89.91,0.25287356321839083,1.0334482758620689,4.086818181818182
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,121–150,47,38,9,69.94,0.19148936170212766,1.4880851063829788,7.771111111111111
+Three-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,151–180,13,10,3,14.98,0.23076923076923078,1.1523076923076923,4.993333333333333
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Before step-up,1331,655,676,9688.53,0.5078888054094666,7.279135987978964,14.332144970414202
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,0–30,604,288,316,4578.4800000000005,0.5231788079470199,7.580264900662252,14.488860759493672
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,31–60,215,145,70,1058.91,0.32558139534883723,4.925162790697675,15.127285714285716
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,61–90,123,93,30,446.0,0.24390243902439024,3.6260162601626016,14.866666666666667
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,91–120,60,46,14,145.48000000000002,0.23333333333333334,2.424666666666667,10.391428571428573
+Three-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,121–150,26,19,7,139.88,0.2692307692307692,5.38,19.982857142857142
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Before step-up,1137,524,613,13804.31,0.5391380826737028,12.140993843447669,22.51926590538336
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,0–30,430,171,259,6012.19,0.6023255813953489,13.981837209302325,23.2130888030888
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,31–60,154,98,56,1451.03,0.36363636363636365,9.422272727272727,25.91125
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,61–90,85,67,18,399.52,0.21176470588235294,4.700235294117647,22.195555555555554
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,91–120,27,21,6,106.8,0.2222222222222222,3.9555555555555553,17.8
+Three-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,121–150,1,0,1,20.97,1.0,20.97,20.97
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Before step-up,585,240,345,17361.73,0.5897435897435898,29.67817094017094,50.323855072463765
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,0–30,105,34,71,3791.89,0.6761904761904762,36.113238095238096,53.4069014084507
+Three-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,31–60,1,0,1,59.94,1.0,59.94,59.94
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Before step-up,1411,705,706,32104.3,0.5003543586109143,22.752870304748406,45.473512747875354
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",0–30,860,457,403,13128.39,0.4686046511627907,15.26556976744186,32.57665012406948
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",31–60,375,220,155,2801.13,0.41333333333333333,7.46968,18.071806451612904
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",61–90,252,157,95,893.72,0.376984126984127,3.5465079365079366,9.407578947368421
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",91–120,122,77,45,256.65,0.36885245901639346,2.1036885245901638,5.703333333333333
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",121–150,71,52,19,146.87,0.2676056338028169,2.0685915492957747,7.73
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",151–180,39,19,20,24.96,0.5128205128205128,0.64,1.248
+Three-Offer Cohort,Control,,"all contacts, outcomes to cutoff",181+,11,3,8,0.0,0.7272727272727273,0.0,0.0
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Before step-up,1286,969,317,2317.94,0.24650077760497668,1.8024416796267497,7.31211356466877
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,0–30,901,633,268,2003.48,0.2974472807991121,2.2236182019977804,7.4756716417910445
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,31–60,337,270,67,520.57,0.19881305637982197,1.5447181008902078,7.7697014925373145
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,61–90,162,129,33,144.88,0.2037037037037037,0.894320987654321,4.390303030303031
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,91–120,88,77,11,62.96,0.125,0.7154545454545455,5.723636363636364
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,121–150,54,45,9,32.97,0.16666666666666666,0.6105555555555555,3.663333333333333
+Three-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,151–180,12,12,0,0.0,0.0,0.0,
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Before step-up,1209,935,274,4985.66,0.22663358147229115,4.123788254755997,18.195839416058394
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,0–30,660,489,171,3584.32,0.2590909090909091,5.430787878787879,20.96093567251462
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,31–60,242,191,51,918.28,0.21074380165289255,3.7945454545454544,18.00549019607843
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,61–90,115,96,19,276.78000000000003,0.16521739130434782,2.4067826086956523,14.567368421052633
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,91–120,63,60,3,21.98,0.047619047619047616,0.3488888888888889,7.326666666666667
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,121–150,16,13,3,33.96,0.1875,2.1225,11.32
+Three-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,151–180,1,1,0,0.0,0.0,0.0,
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Before step-up,1007,761,246,7123.84,0.2442899702085402,7.074319761668322,28.958699186991872
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,0–30,461,322,139,4759.55,0.30151843817787416,10.324403470715836,34.24136690647482
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,31–60,187,141,46,1339.96,0.24598930481283424,7.165561497326204,29.129565217391306
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,61–90,76,66,10,227.85,0.13157894736842105,2.9980263157894735,22.785
+Three-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,91–120,27,25,2,32.97,0.07407407407407407,1.221111111111111,16.485
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Before step-up,475,354,121,8045.2699999999995,0.25473684210526315,16.937410526315787,66.48983471074379
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,0–30,105,61,44,3184.43,0.41904761904761906,30.32790476190476,72.37340909090909
+Three-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,31–60,3,1,2,131.88,0.6666666666666666,43.96,65.94
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Before step-up,1318,1023,295,15959.28,0.22382397572078908,12.108710166919575,54.099254237288136
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",0–30,994,751,243,10531.2,0.24446680080482897,10.594768611670021,43.33827160493828
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",31–60,451,309,142,2354.11,0.3148558758314856,5.219756097560976,16.578239436619718
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",61–90,233,157,76,506.62,0.3261802575107296,2.174334763948498,6.666052631578947
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",91–120,134,94,40,99.93,0.29850746268656714,0.7457462686567164,2.49825
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",121–150,81,60,21,72.93,0.25925925925925924,0.9003703703703705,3.4728571428571433
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",151–180,38,22,16,0.0,0.42105263157894735,0.0,0.0
+Three-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",181+,8,2,6,15.99,0.75,1.99875,2.665
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,Before step-up,1212,1007,205,1290.93,0.16914191419141913,1.0651237623762377,6.297219512195122
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,0–30,868,692,176,959.3299999999999,0.20276497695852536,1.1052188940092165,5.450738636363636
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,31–60,360,305,55,405.68,0.1527777777777778,1.1268888888888888,7.376
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,61–90,171,143,28,55.94,0.16374269005847952,0.3271345029239766,1.9978571428571428
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,91–120,66,56,10,61.95,0.15151515151515152,0.9386363636363637,6.195
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,121–150,62,54,8,77.96,0.12903225806451613,1.2574193548387096,9.745
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,151–180,15,12,3,0.0,0.2,0.0,0.0
+Three-Offer Cohort,Tiered,30.0,contacts with 30+ days of follow-up,181+,1,1,0,0.0,0.0,0.0,
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,Before step-up,1140,985,155,2865.64,0.13596491228070176,2.513719298245614,18.488
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,0–30,633,538,95,1719.8,0.1500789889415482,2.7169036334913113,18.103157894736842
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,31–60,259,219,40,642.51,0.15444015444015444,2.480733590733591,16.06275
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,61–90,124,108,16,111.88,0.12903225806451613,0.902258064516129,6.9925
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,91–120,44,35,9,154.88,0.20454545454545456,3.52,17.20888888888889
+Three-Offer Cohort,Tiered,60.0,contacts with 60+ days of follow-up,121–150,22,18,4,155.92,0.18181818181818182,7.087272727272727,38.98
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,Before step-up,956,816,140,4201.61,0.14644351464435146,4.394989539748954,30.011499999999998
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,0–30,406,327,79,2341.41,0.19458128078817735,5.767019704433497,29.638101265822783
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,31–60,201,169,32,891.3299999999999,0.15920398009950248,4.434477611940298,27.854062499999998
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,61–90,82,76,6,38.97,0.07317073170731707,0.47524390243902437,6.495
+Three-Offer Cohort,Tiered,90.0,contacts with 90+ days of follow-up,91–120,13,10,3,122.94,0.23076923076923078,9.456923076923077,40.98
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,Before step-up,447,371,76,5313.99,0.17002237136465326,11.888120805369127,69.92092105263157
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,0–30,91,71,20,1641.01,0.21978021978021978,18.033076923076923,82.0505
+Three-Offer Cohort,Tiered,180.0,contacts with 180+ days of follow-up,31–60,7,5,2,155.88,0.2857142857142857,22.268571428571427,77.94
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",Before step-up,1247,1074,173,9731.25,0.13873295910184444,7.803728949478749,56.25
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",0–30,975,823,152,5150.53,0.1558974358974359,5.282594871794871,33.885065789473686
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",31–60,471,347,124,1787.6499999999999,0.2632696390658174,3.7954352441613586,14.416532258064516
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",61–90,254,174,80,146.84,0.31496062992125984,0.5781102362204724,1.8355000000000001
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",91–120,100,66,34,232.84,0.34,2.3284000000000002,6.848235294117647
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",121–150,88,66,22,173.91,0.25,1.97625,7.905
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",151–180,32,18,14,0.0,0.4375,0.0,0.0
+Three-Offer Cohort,Tiered,,"all contacts, outcomes to cutoff",181+,12,2,10,0.0,0.8333333333333334,0.0,0.0
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,Before step-up,1488,879,609,3710.35,0.4092741935483871,2.4935147849462367,6.092528735632183
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,0–30,916,552,364,2453.16,0.39737991266375544,2.678122270742358,6.739450549450549
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,31–60,392,285,107,670.23,0.2729591836734694,1.7097704081632654,6.263831775700935
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,61–90,228,181,47,241.35,0.20614035087719298,1.0585526315789473,5.135106382978723
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,91–120,129,107,22,182.79,0.17054263565891473,1.4169767441860464,8.308636363636364
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,121–150,64,52,12,54.93,0.1875,0.85828125,4.5775
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,151–180,29,29,0,0.0,0.0,0.0,
+Two-Offer Cohort,Control,30.0,contacts with 30+ days of follow-up,181+,2,2,0,0.0,0.0,0.0,
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,Before step-up,1395,852,543,7890.650000000001,0.38924731182795697,5.656379928315412,14.531583793738491
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,0–30,714,439,275,4347.65,0.3851540616246499,6.089145658263305,15.809636363636363
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,31–60,268,194,74,1060.78,0.27611940298507465,3.958134328358209,14.334864864864864
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,61–90,180,148,32,460.73,0.17777777777777778,2.5596111111111113,14.3978125
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,91–120,95,75,20,352.6,0.21052631578947367,3.7115789473684213,17.630000000000003
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,121–150,33,25,8,99.88,0.24242424242424243,3.0266666666666664,12.485
+Two-Offer Cohort,Control,60.0,contacts with 60+ days of follow-up,151–180,2,2,0,0.0,0.0,0.0,
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,Before step-up,1187,692,495,11160.25,0.41701769165964614,9.402064026958719,22.545959595959594
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,0–30,522,303,219,5332.01,0.41954022988505746,10.214578544061304,24.347077625570776
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,31–60,220,158,62,1399.37,0.2818181818181818,6.360772727272726,22.570483870967742
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,61–90,109,95,14,316.95,0.12844036697247707,2.9077981651376144,22.639285714285712
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,91–120,34,30,4,98.91,0.11764705882352941,2.9091176470588236,24.7275
+Two-Offer Cohort,Control,90.0,contacts with 90+ days of follow-up,121–150,1,0,1,0.0,1.0,0.0,0.0
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,Before step-up,572,283,289,14600.81,0.5052447552447552,25.525891608391607,50.5218339100346
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,0–30,134,61,73,3933.69,0.5447761194029851,29.35589552238806,53.88616438356164
+Two-Offer Cohort,Control,180.0,contacts with 180+ days of follow-up,31–60,4,3,1,41.94,0.25,10.485,41.94
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",Before step-up,1523,939,584,25968.2,0.3834537097833224,17.05068942875903,44.46609589041096
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",0–30,1053,680,373,11935.52,0.35422602089268757,11.334776828110162,31.998713136729222
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",31–60,502,329,173,2667.96,0.34462151394422313,5.314661354581673,15.421734104046243
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",61–90,313,211,102,860.11,0.3258785942492013,2.747955271565495,8.432450980392156
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",91–120,169,117,52,470.49,0.3076923076923077,2.78396449704142,9.047884615384616
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",121–150,102,65,37,119.85,0.3627450980392157,1.175,3.239189189189189
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",151–180,62,45,17,14.99,0.27419354838709675,0.2417741935483871,0.881764705882353
+Two-Offer Cohort,Control,,"all contacts, outcomes to cutoff",181+,21,4,17,0.0,0.8095238095238095,0.0,0.0
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,Before step-up,1375,1113,262,1644.53,0.19054545454545455,1.196021818181818,6.276832061068702
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,0–30,956,710,246,1707.65,0.25732217573221755,1.786244769874477,6.941666666666667
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,31–60,374,327,47,325.72,0.12566844919786097,0.870909090909091,6.930212765957448
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,61–90,196,167,29,84.92,0.14795918367346939,0.433265306122449,2.9282758620689657
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,91–120,120,109,11,95.91,0.09166666666666666,0.79925,8.719090909090909
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,121–150,56,51,5,41.96,0.08928571428571429,0.7492857142857143,8.392
+Two-Offer Cohort,Midpoint,30.0,contacts with 30+ days of follow-up,151–180,20,19,1,0.0,0.05,0.0,0.0
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,Before step-up,1272,1068,204,3554.87,0.16037735849056603,2.794709119496855,17.425833333333333
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,0–30,785,625,160,2983.64,0.20382165605095542,3.8008152866242035,18.64775
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,31–60,275,242,33,564.55,0.12,2.0529090909090906,17.107575757575756
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,61–90,143,131,12,141.88,0.08391608391608392,0.9921678321678321,11.823333333333332
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,91–120,73,67,6,122.89,0.0821917808219178,1.6834246575342466,20.481666666666666
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,121–150,27,23,4,69.94,0.14814814814814814,2.5903703703703704,17.485
+Two-Offer Cohort,Midpoint,60.0,contacts with 60+ days of follow-up,151–180,1,1,0,0.0,0.0,0.0,
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,Before step-up,1045,863,182,5013.61,0.17416267942583732,4.797712918660287,27.54730769230769
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,0–30,557,425,132,4136.71,0.236983842010772,7.426768402154399,31.338712121212122
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,31–60,219,190,29,798.35,0.1324200913242009,3.645433789954338,27.529310344827586
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,61–90,103,96,7,44.97,0.06796116504854369,0.43660194174757283,6.424285714285714
+Two-Offer Cohort,Midpoint,90.0,contacts with 90+ days of follow-up,91–120,28,27,1,35.97,0.03571428571428571,1.2846428571428572,35.97
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,Before step-up,492,390,102,6732.4,0.2073170731707317,13.683739837398374,66.00392156862745
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,0–30,140,90,50,3583.24,0.35714285714285715,25.594571428571427,71.6648
+Two-Offer Cohort,Midpoint,180.0,contacts with 180+ days of follow-up,31–60,1,1,0,0.0,0.0,0.0,
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",Before step-up,1416,1185,231,11495.07,0.163135593220339,8.117987288135593,49.76220779220779
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",0–30,1153,887,266,8953.9,0.23070251517779705,7.765741543798786,33.66127819548872
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",31–60,502,369,133,1466.81,0.2649402390438247,2.9219322709163347,11.028646616541353
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",61–90,293,220,73,216.81,0.24914675767918087,0.7399658703071672,2.97
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",91–120,160,122,38,179.83,0.2375,1.1239375,4.732368421052632
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",121–150,86,69,17,90.91,0.19767441860465115,1.057093023255814,5.347647058823529
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",151–180,66,35,31,0.0,0.4696969696969697,0.0,0.0
+Two-Offer Cohort,Midpoint,,"all contacts, outcomes to cutoff",181+,15,5,10,0.0,0.6666666666666666,0.0,0.0
