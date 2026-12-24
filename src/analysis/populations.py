@@ -43,3 +43,25 @@ def qualifying_contacts(subscriptions: pd.DataFrame, cutoff) -> pd.DataFrame:
 def regular_users(contacts: pd.DataFrame) -> pd.DataFrame:
     """Contacts with no repeat stop-save and no repeat restart (P2 final labels)."""
     return contacts.loc[contacts["user_group"].eq("Regular User")]
+
+
+# Price-path groups used for the projection and trend slides (start price range, step-up price range).
+PRICE_PATH_GROUPS = {
+    "all_paths": "every price path",
+    "group5_to_2499": "start above $16.99 up to $19.99 (group 5. <=19.99), step-up $24.99",
+    "b_start10_1699_to_max1999": "start $10.00–$16.99, step-up up to $19.99",
+    "a_start10_1499_to_max1699": "start $10.00–$14.99, step-up up to $16.99",
+}
+_PATH_RULES = {
+    "all_paths": (-1.0, 1e9, -1.0, 1e9),
+    "group5_to_2499": (16.99, 19.99, 24.99, 24.99),
+    "b_start10_1699_to_max1999": (9.999, 16.99, 0.0, 19.99),
+    "a_start10_1499_to_max1699": (9.999, 14.99, 0.0, 16.99),
+}
+
+
+def in_price_path_group(rows: pd.DataFrame, group: str) -> pd.Series:
+    """True where start price is in (low, high] and step-up price in [low, high] for the group."""
+    start_gt, start_le, step_ge, step_le = _PATH_RULES[group]
+    return (rows["start_price"].gt(start_gt) & rows["start_price"].le(start_le)
+            & rows["step_up_price"].ge(step_ge) & rows["step_up_price"].le(step_le))
