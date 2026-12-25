@@ -9,7 +9,7 @@ from matplotlib.colors import to_rgba
 import numpy as np
 import pandas as pd
 
-from src import eda_helpers
+from src.analysis import eda_helpers
 
 
 class EdaHelpersTests(unittest.TestCase):
