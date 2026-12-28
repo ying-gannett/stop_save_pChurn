@@ -1,0 +1,6 @@
+Cohort · channel,Price path,pChurn tier,Arm,Contacts (arm / Control),Projected CNRC (arm vs Control),% of Control,Lead per contact,95% interval of the lead,q-value,Share projected (arm / Control),Projection check
+Three-Offer · Call center,$10–$14.99 → $16.99,All tiers,Midpoint,81 / 97,$12.75 vs $7.70,166%,+$5.06,−$2.43 to +$12.55,0.22,69% / 36%,directional
+Three-Offer · Call center,$17–$19.99 → $24.99,Low,Midpoint,64 / 59,$43.95 vs $40.43,109%,+$3.52,−$16.46 to +$23.50,0.77,37% / 30%,pooled check only
+Three-Offer · Call center,$10–$14.99 → $19.99,Medium,Midpoint,37 / 39,$12.52 vs $9.10,138%,+$3.43,−$9.16 to +$16.01,0.65,20% / 29%,pooled check only
+Three-Offer · Call center,$17–$19.99 → $24.99,Med-Low,Tiered,83 / 75,$17.97 vs $15.78,114%,+$2.20,−$9.68 to +$14.07,0.77,68% / 51%,pooled check only
+Three-Offer · Online,$17–$19.99 → $24.99,Medium,Tiered,98 / 101,$2.74 vs $1.05,262%,+$1.70,−$2.60 to +$6.00,0.51,10% / 24%,pooled check only

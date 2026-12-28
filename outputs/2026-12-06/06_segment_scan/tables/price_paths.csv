@@ -1,0 +1,59 @@
+cohort,first_contact_channel,path,Control,Midpoint,Tiered,smallest_arm,path_grouping
+Three-Offer Cohort,Call center,$10–$14.99 → $14.99,4,5,1,1,original
+Three-Offer Cohort,Call center,$10–$14.99 → $16.99,97,81,87,81,original
+Three-Offer Cohort,Call center,$10–$14.99 → $19.99,147,150,151,147,original
+Three-Offer Cohort,Call center,$10–$14.99 → $24.99,56,70,54,54,original
+Three-Offer Cohort,Call center,$15–$16.99 → $24.99,0,1,0,0,original
+Three-Offer Cohort,Call center,$17–$19.99 → $24.99,279,269,312,269,original
+Three-Offer Cohort,Call center,$5–$9.99 → $14.99,162,170,156,156,original
+Three-Offer Cohort,Call center,$5–$9.99 → $19.99,434,536,473,434,original
+Three-Offer Cohort,Call center,≤$4.99 → $9.99,273,289,307,273,original
+Three-Offer Cohort,Online,$10–$14.99 → $14.99,5,3,8,3,original
+Three-Offer Cohort,Online,$10–$14.99 → $16.99,98,86,77,77,original
+Three-Offer Cohort,Online,$10–$14.99 → $19.99,125,136,147,125,original
+Three-Offer Cohort,Online,$10–$14.99 → $24.99,84,82,72,72,original
+Three-Offer Cohort,Online,$15–$16.99 → $24.99,1,0,0,0,original
+Three-Offer Cohort,Online,$17–$19.99 → $24.99,303,314,270,270,original
+Three-Offer Cohort,Online,$5–$9.99 → $14.99,109,124,109,109,original
+Three-Offer Cohort,Online,$5–$9.99 → $19.99,316,259,290,259,original
+Three-Offer Cohort,Online,≤$4.99 → $9.99,278,265,241,241,original
+Two-Offer Cohort,Call center,$10–$14.99 → $14.99,7,7,0,7,original
+Two-Offer Cohort,Call center,$10–$14.99 → $16.99,209,194,0,194,original
+Two-Offer Cohort,Call center,$10–$14.99 → $19.99,226,216,0,216,original
+Two-Offer Cohort,Call center,$10–$14.99 → $24.99,46,50,0,46,original
+Two-Offer Cohort,Call center,$17–$19.99 → $24.99,130,154,0,130,original
+Two-Offer Cohort,Call center,$5–$9.99 → $14.99,413,437,0,413,original
+Two-Offer Cohort,Call center,$5–$9.99 → $19.99,343,308,0,308,original
+Two-Offer Cohort,Call center,≤$4.99 → $9.99,187,221,0,187,original
+Two-Offer Cohort,Online,$10–$14.99 → $14.99,7,9,0,7,original
+Two-Offer Cohort,Online,$10–$14.99 → $16.99,196,186,0,186,original
+Two-Offer Cohort,Online,$10–$14.99 → $19.99,239,214,0,214,original
+Two-Offer Cohort,Online,$10–$14.99 → $24.99,46,51,0,46,original
+Two-Offer Cohort,Online,$17–$19.99 → $24.99,186,167,0,167,original
+Two-Offer Cohort,Online,$5–$9.99 → $14.99,535,471,0,471,original
+Two-Offer Cohort,Online,$5–$9.99 → $19.99,215,202,0,202,original
+Two-Offer Cohort,Online,≤$4.99 → $9.99,263,210,0,210,original
+Three-Offer Cohort,Call center,$10–$16.99 → $24.99,56,71,54,54,v2
+Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,248,236,239,236,v2
+Three-Offer Cohort,Call center,$17–$19.99 → $24.99,279,269,312,269,v2
+Three-Offer Cohort,Call center,$5–$9.99 → $14.99,162,170,156,156,v2
+Three-Offer Cohort,Call center,$5–$9.99 → $19.99,434,536,473,434,v2
+Three-Offer Cohort,Call center,≤$4.99 → $9.99,273,289,307,273,v2
+Three-Offer Cohort,Online,$10–$16.99 → $24.99,85,82,72,72,v2
+Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,228,225,232,225,v2
+Three-Offer Cohort,Online,$17–$19.99 → $24.99,303,314,270,270,v2
+Three-Offer Cohort,Online,$5–$9.99 → $14.99,109,124,109,109,v2
+Three-Offer Cohort,Online,$5–$9.99 → $19.99,316,259,290,259,v2
+Three-Offer Cohort,Online,≤$4.99 → $9.99,278,265,241,241,v2
+Two-Offer Cohort,Call center,$10–$16.99 → $24.99,46,50,0,46,v2
+Two-Offer Cohort,Call center,$10–$16.99 → up to $19.99,442,417,0,417,v2
+Two-Offer Cohort,Call center,$17–$19.99 → $24.99,130,154,0,130,v2
+Two-Offer Cohort,Call center,$5–$9.99 → $14.99,413,437,0,413,v2
+Two-Offer Cohort,Call center,$5–$9.99 → $19.99,343,308,0,308,v2
+Two-Offer Cohort,Call center,≤$4.99 → $9.99,187,221,0,187,v2
+Two-Offer Cohort,Online,$10–$16.99 → $24.99,46,51,0,46,v2
+Two-Offer Cohort,Online,$10–$16.99 → up to $19.99,442,409,0,409,v2
+Two-Offer Cohort,Online,$17–$19.99 → $24.99,186,167,0,167,v2
+Two-Offer Cohort,Online,$5–$9.99 → $14.99,535,471,0,471,v2
+Two-Offer Cohort,Online,$5–$9.99 → $19.99,215,202,0,202,v2
+Two-Offer Cohort,Online,≤$4.99 → $9.99,263,210,0,210,v2
