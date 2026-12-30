@@ -1,4 +1,4 @@
-"""Readout populations built from the analysis extracts (src/extract.py)."""
+"""Readout populations built from the analysis extracts (src/extract/)."""
 
 from pathlib import Path
 

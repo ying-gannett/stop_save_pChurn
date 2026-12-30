@@ -30,7 +30,7 @@ TOTAL_COLUMNS = ("Record Count", "Total Paid")
 SCRIPT_DIR = Path(__file__).resolve().parent
 WORKBOOK_DIR = SCRIPT_DIR / "workbooks"
 DEFAULT_CSV = WORKBOOK_DIR / "price_point_raw_data.csv"
-DEFAULT_SQL = SCRIPT_DIR / "sql" / "price_point_raw_data.sql"
+DEFAULT_SQL = SCRIPT_DIR / "extract" / "sql" / "price_point_raw_data.sql"
 
 
 def fetch_bigquery(sql_path: Path, project: str) -> pd.DataFrame:

@@ -21,8 +21,8 @@ BigQuery access to `gannett-datascience` is required for the pipeline and the ex
 ## Workflow
 
 ```text
-prepare-data skill ──> staging tables ──> src/extract.py ──> data/extracts/<cutoff>/*.parquet
- (src/pipeline/)        (P1, P2, P3)       (src/sql/)                   │
+prepare-data skill ──> staging tables ──> src/extract/ ────> data/extracts/<cutoff>/*.parquet
+ (src/pipeline/)        (P1, P2, P3)       (sql/ + pull)                │
                                                                          v
                      deliverables/ <── outputs/<cutoff>/<notebook>/ <── src/notebooks/ (+ src/analysis/)
 ```
@@ -62,8 +62,9 @@ stop_save_pChurn/
 │   │   ├── workflow_config.py      # Staging and production table mappings
 │   │   ├── data_processing.py      # SQL rendering and execution
 │   │   └── data_assessment.py      # Data quality assessment and logging
-│   ├── sql/                        # Analysis extracts: subscriptions, payments, repeat_restart_invoices, voluntary_stops
-│   ├── extract.py                  # Pulls the extracts for a cutoff into data/extracts/<cutoff>/
+│   ├── extract/                    # Analysis extracts (`python -m src.extract`)
+│   │   ├── sql/                    # subscriptions, payments, repeat_restart_invoices, voluntary_stops (+ legacy price-point queries)
+│   │   └── __main__.py             # Pulls the extracts for a cutoff into data/extracts/<cutoff>/
 │   ├── analysis/                   # Shared definitions: populations, day-H metrics, projection, EDA helpers
 │   ├── notebooks/
 │   │   ├── 01_experiment_results.ipynb

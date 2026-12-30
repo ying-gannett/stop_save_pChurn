@@ -1,5 +1,7 @@
 """Pull the analysis extracts for one cutoff date into data/extracts/<cutoff>/.
 
+The queries are in src/extract/sql/.
+
 Each query in EXTRACTS returns one row per unit (subscription, payment, invoice, stop),
 with no aggregation.
 Notebooks read the parquet files; nothing downstream queries BigQuery.
@@ -23,8 +25,8 @@ from google.cloud import bigquery
 from src.pipeline.data_processing import load_and_render_sql
 from src.pipeline.workflow_config import DEFAULT_PROJECT, resolve_workflow_tables
 
-ROOT = Path(__file__).resolve().parents[1]
-SQL_DIR = ROOT / "src" / "sql"
+ROOT = Path(__file__).resolve().parents[2]
+SQL_DIR = Path(__file__).resolve().parent / "sql"
 EXTRACTS = ("subscriptions", "payments", "repeat_restart_invoices", "voluntary_stops")
 MAX_BYTES = 1024**4  # stop before any single query scans more than 1 TB
 

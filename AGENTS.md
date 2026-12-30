@@ -7,7 +7,7 @@ This is a project-specific data-science analytics repository. Work as a pragmati
 ## Repository workflow
 
 - Weekly preparation runs only through `src/pipeline/run_prepare_data.py` (the prepare-data skill), staging by default.
-- Queries in `src/sql/` are analysis extracts: one row per unit (subscription, payment, invoice, stop), no aggregation, parameterized by `@analysis_cutoff_date`. Pull them with `uv run python -m src.extract --cutoff YYYY-MM-DD`. When an analysis needs a field that is missing, add a column to an extract rather than writing a query that answers one question.
+- Queries in `src/extract/sql/` are analysis extracts: one row per unit (subscription, payment, invoice, stop), no aggregation, parameterized by `@analysis_cutoff_date`. Pull them with `uv run python -m src.extract --cutoff YYYY-MM-DD`. When an analysis needs a field that is missing, add a column to an extract rather than writing a query that answers one question.
 - Notebooks read `data/extracts/<cutoff>/` through `src/analysis/` and do not query BigQuery. Set `CUTOFF` at the top and write tables and charts to `outputs/<cutoff>/<notebook>/`.
 - Shared readout definitions live in `src/analysis/` (populations, day-H metrics, projection). Reuse them instead of re-deriving populations or revenue windows in a notebook.
 - Dry-run BigQuery queries and stop if a query would scan more than 1 TB.

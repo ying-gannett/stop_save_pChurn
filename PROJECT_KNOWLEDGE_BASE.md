@@ -114,7 +114,7 @@ daily GA platform sessions ─────────────────�
 
 In staging, all mutable outputs above are redirected to `gannett-datascience.stop_save_refactor_staging`. The external intervention table and selected-market reference remain read-only production inputs in both environments.
 
-The price-point Excel workbooks in `src/workbooks/` were fed by a query that rebuilt the Looker Studio "Price point distribution" export (no longer in `src/sql/`; recoverable from git history), refreshed with `src/refresh_price_point_raw_data.py`. That export pools Gamers with Regular Users, keeps every "Contacted both ways" contact rather than call-center-first contacts, and sums revenue over no fixed window, so its numbers do not match the readout definitions. Rebuilding the workbook on the analysis extracts is planned (Section 8).
+The price-point Excel workbooks in `src/workbooks/` were fed by a query that rebuilt the Looker Studio "Price point distribution" export (`src/extract/sql/price_point_raw_data.sql`, kept for the legacy chain), refreshed with `src/refresh_price_point_raw_data.py`. That export pools Gamers with Regular Users, keeps every "Contacted both ways" contact rather than call-center-first contacts, and sums revenue over no fixed window, so its numbers do not match the readout definitions. The workbook has since been rebuilt on the analysis extracts as `segment_scan_pivots.xlsx` (Section 8).
 
 For a downstream-only staging refresh, the staging `stop_save_test_Bart` and `ss_test_P1_raw_ga_platform` objects can be views over the existing production inputs, with weekly source and GA coverage verified first. This setup uses the individual `p1`, `p2`, `revenue`, and `features` stages in order.
 
@@ -157,7 +157,9 @@ Story and gallery shares divide the distinct IDs observed with each type by the 
 4. Each notebook writes tables and charts to `outputs/<cutoff>/<notebook>/{tables,charts}/` (committed). `deliverables/readout_map.md` maps readout slides to notebook sections and output files.
 5. After `06_segment_scan`, rebuild the pivot workbook: `uv run python src/workbooks/build_segment_pivots.py --cutoff YYYY-MM-DD` (Section 8).
 
-### Analysis extracts (`src/sql/`)
+### Analysis extracts (`src/extract/`)
+
+The queries are in `src/extract/sql/`; `src/extract/__main__.py` pulls them (`uv run python -m src.extract`).
 
 Each query returns one row per unit with no aggregation, takes `@analysis_cutoff_date`, and is rendered with the workflow table tokens (`src/pipeline/data_processing.load_and_render_sql`).
 
@@ -168,7 +170,7 @@ Each query returns one row per unit with no aggregation, takes `@analysis_cutoff
 | `repeat_restart_invoices.sql` | repeat restarter × paid restart invoice | P3 revenue table | Origin-level columns repeat on every invoice row; an origin with no paid invoice has one row with `invoice_order` null. Invoices observed after the cutoff are dropped. |
 | `voluntary_stops.sql` | voluntary stop after the pricing notice, through the cutoff | P2 unfiltered + consumer events + invoices | Includes stoppers without a qualifying contact. Restart = first new subscription for the same consumer and site within 90 days; `first_term_days` = service period of the first paid restart bill (365–366 = annual). |
 
-Pipeline draft queries that no notebook runs (`contact_propensity_prior_price_response_features.sql`, `ga_unique_pageviews.sql`) live in `src/pipeline/sql/`. `src/sql/price_point_detail_data.sql` remains only for the legacy `examine_result.ipynb` (Section 5).
+Pipeline draft queries that no notebook runs (`contact_propensity_prior_price_response_features.sql`, `ga_unique_pageviews.sql`) live in `src/pipeline/sql/`. `src/extract/sql/price_point_detail_data.sql` (for `examine_result.ipynb`) and `price_point_raw_data.sql` (for `src/refresh_price_point_raw_data.py`) remain only for the legacy workbook chain (Section 5); `src.extract` does not pull them.
 
 ### Shared definitions (`src/analysis/`)
 
@@ -270,7 +272,7 @@ Feature enrichment is prioritized by expected incremental contact signal relativ
 
 ### Legacy: `examine_result.ipynb` and the price-point workbooks
 
-`examine_result.ipynb` runs `src/sql/price_point_detail_data.sql` (staging P3, legacy batch-age flag, No Action and contacted, Regular Users and Gamers pooled) and computes overall and segment scorecards with `src/examine_result_helpers.py`. Together with `price point analysis*.xlsx` in `src/workbooks/` and `src/refresh_price_point_raw_data.py` (whose source query is no longer in `src/sql/`), it forms the old workbook chain. It is not on the readout definitions. Its scanning role is taken over by `06_segment_scan` and `segment_scan_pivots.xlsx` (Section 8); the old chain is kept for reference only.
+`examine_result.ipynb` runs `src/extract/sql/price_point_detail_data.sql` (staging P3, legacy batch-age flag, No Action and contacted, Regular Users and Gamers pooled) and computes overall and segment scorecards with `src/examine_result_helpers.py`. Together with `price point analysis*.xlsx` in `src/workbooks/` and `src/refresh_price_point_raw_data.py` (which runs `src/extract/sql/price_point_raw_data.sql`), it forms the old workbook chain. It is not on the readout definitions. Its scanning role is taken over by `06_segment_scan` and `segment_scan_pivots.xlsx` (Section 8); the old chain is kept for reference only.
 
 ## 6. December 18, 2026 readout
 
