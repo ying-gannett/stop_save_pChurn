@@ -1,111 +1,181 @@
-treatment,contacts,contacts_fully_observed,avg_observed_days,cnrc_observed,cnrc_projected,share_projected,cnrc_actual,path_grouping,cohort,first_contact_channel,path,src_risk_tier,arm,day
-Control,97,97,30.0,0.8859793814432989,0.8859793814432989,0.0,0.8859793814432989,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,30
-Midpoint,81,81,30.0,0.7896296296296297,0.7896296296296297,0.0,0.7896296296296297,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,30
-Control,97,76,56.422680412371136,1.9264948453608248,2.038183209829714,0.05479800045954686,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,60
-Midpoint,81,68,56.7037037037037,1.5792592592592594,1.9035158417287195,0.17034614336331422,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,60
-Control,97,55,76.49484536082474,2.8330927835051547,3.315383448257176,0.14547055333993153,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,90
-Midpoint,81,56,78.90123456790124,2.368888888888889,3.7242814036112324,0.36393396949223367,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,90
-Control,97,25,113.74226804123711,4.934742268041237,7.695249497008515,0.35872874947594735,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,180
-Midpoint,81,14,114.34567901234568,3.948148148148148,12.754956928018691,0.6904616636160261,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,180
-Control,97,0,119.02061855670104,5.22319587628866,12.092485277109926,0.5680626639938328,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,247
-Midpoint,81,0,117.60493827160494,3.948148148148148,21.010529517691147,0.8120871658744366,,original,Three-Offer Cohort,Call center,$10–$14.99 → $16.99,All tiers,Midpoint,247
-Control,59,59,30.0,3.3881355932203387,3.3881355932203387,0.0,3.3881355932203387,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,30
-Midpoint,64,64,30.0,4.810312499999999,4.810312499999999,0.0,4.810312499999999,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,30
-Control,59,50,57.94915254237288,9.147966101694916,9.771276197688143,0.06379003964095309,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,60
-Midpoint,64,47,55.734375,10.307812499999999,10.951204213206307,0.05875077303648735,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,60
-Control,59,36,79.20338983050847,14.907796610169491,17.200687320430298,0.13330227260961858,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,90
-Midpoint,64,28,73.109375,15.8053125,18.593343257227332,0.14994779145722548,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,90
-Control,59,10,113.91525423728814,28.460338983050846,40.42691762765808,0.2960052199582067,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,180
-Midpoint,64,8,98.40625,27.831093749999997,43.949749301905385,0.366751933923013,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,180
-Control,59,0,117.64406779661017,29.815593220338982,56.37346398471104,0.4711058871878936,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,247
-Midpoint,64,0,101.953125,30.23625,63.78291967805519,0.5259506753121725,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,247
-Control,39,39,30.0,0.9864102564102564,0.9864102564102564,0.0,0.9864102564102564,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,30
-Midpoint,37,37,30.0,1.8097297297297295,1.8097297297297295,0.0,1.8097297297297295,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,30
-Control,39,32,56.76923076923077,2.2802564102564102,2.2802564102564102,0.0,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,60
-Midpoint,37,35,59.08108108108108,3.619459459459459,3.619459459459459,0.0,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,60
-Control,39,22,77.28205128205128,3.5741025641025637,3.712997068634388,0.03740765262249679,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,90
-Midpoint,37,30,85.35135135135135,5.429189189189189,5.556963810064993,0.02299360320547228,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,90
-Control,39,8,109.71794871794872,6.482051282051282,9.0981350449813,0.28754066080532603,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,180
-Midpoint,37,8,134.2972972972973,9.967027027027026,12.523433959583762,0.20412986891669627,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,180
-Control,39,0,113.56410256410257,6.482051282051282,13.394986353987669,0.5160837711401187,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,247
-Midpoint,37,0,137.45945945945945,9.967027027027026,18.438481727456757,0.4594442658375111,,original,Three-Offer Cohort,Call center,$10–$14.99 → $19.99,3. Medium,Midpoint,247
-Control,75,75,30.0,1.3326666666666664,1.3326666666666664,0.0,1.3326666666666664,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,30
-Tiered,83,83,30.0,0.8309638554216867,0.8309638554216867,0.0,0.8309638554216867,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,30
-Control,75,58,56.52,2.665333333333333,3.0768664038545768,0.13375071143995443,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,60
-Tiered,83,60,55.75903614457831,2.2159036144578312,2.6981756724664754,0.17874005126129777,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,60
-Control,75,39,75.72,4.264533333333333,5.805593342093736,0.2654440154440154,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,90
-Tiered,83,41,72.74698795180723,3.600843373493976,5.584528442284249,0.3552108453366356,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,90
-Control,75,12,101.48,7.729466666666665,15.776251598773543,0.510056833318533,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,180
-Tiered,83,10,95.90361445783132,5.816746987951807,17.97364263888669,0.6763735039792633,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,180
-Control,75,0,105.93333333333334,8.529066666666665,23.423061410424875,0.6358688338292686,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,247
-Tiered,83,0,98.12048192771084,5.816746987951807,28.21054953057961,0.7938095115216887,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,247
-Control,101,101,30.0,0.0,0.0,,0.0,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,30
-Tiered,98,98,30.0,0.4487755102040816,0.4487755102040816,0.0,0.4487755102040816,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,30
-Control,101,84,57.32673267326733,0.1979207920792079,0.1979207920792079,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,60
-Tiered,98,75,56.775510204081634,0.8975510204081631,0.8975510204081631,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,60
-Control,101,58,77.89108910891089,0.3958415841584158,0.3958415841584158,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,90
-Tiered,98,50,75.89795918367346,1.346326530612245,1.346326530612245,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,90
-Control,101,11,103.12871287128714,0.7916831683168316,1.045261055671927,0.2425976611097288,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,180
-Tiered,98,6,98.05102040816327,2.468265306122449,2.7410099493148112,0.09950516351118766,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,180
-Control,101,0,105.39603960396039,0.7916831683168316,1.474392865042089,0.46304462868230734,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,246
-Tiered,98,0,99.86734693877551,2.69265306122449,3.709916865563571,0.27420123986647593,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,246
-Control,69,69,30.0,0.7457971014492754,0.7457971014492754,0.0,0.7457971014492754,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,30
-Midpoint,67,67,30.0,0.9994029850746268,0.9994029850746268,0.0,0.9994029850746268,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,30
-Control,69,53,55.971014492753625,1.6653623188405797,1.8223734978765544,0.08615751887246259,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,60
-Midpoint,67,60,58.014925373134325,1.9988059701492535,2.328095789122717,0.1414416969061003,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,60
-Control,69,39,75.65217391304348,2.396666666666667,2.839152716677141,0.15585144378156124,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,90
-Midpoint,67,47,81.80597014925372,2.9982089552238804,4.174244022986251,0.28173606077802704,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,90
-Control,69,16,110.01449275362319,4.040289855072464,7.914499880606548,0.4895078759211724,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,180
-Midpoint,67,12,118.82089552238806,5.504179104477611,12.176723086276894,0.5479753406989444,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,180
-Control,69,0,114.79710144927536,4.040289855072464,12.150943138685383,0.6674916663703863,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,247
-Midpoint,67,0,121.65671641791045,5.504179104477611,18.595015984466627,0.7039970759328449,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,3. Medium,Midpoint,247
-Control,44,44,30.0,0.9311363636363637,0.9311363636363637,0.0,0.9311363636363637,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,30
-Tiered,41,41,30.0,1.4380487804878048,1.4380487804878048,0.0,1.4380487804878048,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,30
-Control,44,38,56.72727272727273,1.8622727272727273,2.3813788675188152,0.21798553238483642,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,60
-Tiered,41,32,55.853658536585364,2.8273170731707316,3.439869555462966,0.1780743346268524,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,60
-Control,44,26,79.0909090909091,2.793409090909091,4.311238501971091,0.35206342919048683,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,90
-Tiered,41,24,76.60975609756098,4.606585365853658,6.063093170090703,0.2402252057451485,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,90
-Control,44,8,113.97727272727273,4.950909090909091,11.74006958547366,0.5782896298131828,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,180
-Tiered,41,8,111.58536585365853,9.94439024390244,15.290757347520914,0.34964697837450665,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,180
-Control,44,0,117.3409090909091,4.950909090909091,17.153468522279297,0.7113756273561384,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,247
-Tiered,41,0,116.53658536585365,10.31,21.25651613730329,0.5149722591696544,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,247
-Control,59,59,30.0,3.3881355932203387,3.3881355932203387,0.0,3.3881355932203387,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,30
-Midpoint,64,64,30.0,4.810312499999999,4.810312499999999,0.0,4.810312499999999,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,30
-Control,59,50,57.94915254237288,9.147966101694916,9.771276197688143,0.06379003964095309,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,60
-Midpoint,64,47,55.734375,10.307812499999999,10.951204213206307,0.05875077303648735,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,60
-Control,59,36,79.20338983050847,14.907796610169491,17.200687320430298,0.13330227260961858,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,90
-Midpoint,64,28,73.109375,15.8053125,18.593343257227332,0.14994779145722548,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,90
-Control,59,10,113.91525423728814,28.460338983050846,40.42691762765808,0.2960052199582067,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,180
-Midpoint,64,8,98.40625,27.831093749999997,43.949749301905385,0.366751933923013,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,180
-Control,59,0,117.64406779661017,29.815593220338982,56.37346398471104,0.4711058871878936,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,247
-Midpoint,64,0,101.953125,30.23625,63.78291967805519,0.5259506753121725,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,247
-Control,35,35,30.0,0.37114285714285716,0.37114285714285716,0.0,0.37114285714285716,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,30
-Tiered,35,35,30.0,1.1705714285714286,1.1705714285714286,0.0,1.1705714285714286,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,30
-Control,35,32,58.57142857142857,1.1134285714285714,1.1134285714285714,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,60
-Tiered,35,30,57.51428571428571,2.341142857142857,2.3884152431011825,0.019792364872427193,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,60
-Control,35,23,81.05714285714286,1.8557142857142859,1.8557142857142859,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,90
-Tiered,35,26,80.65714285714286,2.7122857142857146,3.1141009949314813,0.12903090853500332,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,90
-Control,35,9,118.28571428571429,4.453714285714286,4.453714285714286,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,180
-Tiered,35,7,118.37142857142857,3.112,6.715899005068518,0.536621977541449,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,180
-Control,35,0,123.94285714285714,4.453714285714286,5.965597146611601,0.25343361674296927,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,246
-Tiered,35,0,123.82857142857142,3.112,9.16726562793317,0.6605312722129963,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,246
-Control,75,75,30.0,1.3326666666666664,1.3326666666666664,0.0,1.3326666666666664,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,30
-Tiered,83,83,30.0,0.8309638554216867,0.8309638554216867,0.0,0.8309638554216867,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,30
-Control,75,58,56.52,2.665333333333333,3.0768664038545768,0.13375071143995443,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,60
-Tiered,83,60,55.75903614457831,2.2159036144578312,2.6981756724664754,0.17874005126129777,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,60
-Control,75,39,75.72,4.264533333333333,5.805593342093736,0.2654440154440154,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,90
-Tiered,83,41,72.74698795180723,3.600843373493976,5.584528442284249,0.3552108453366356,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,90
-Control,75,12,101.48,7.729466666666665,15.776251598773543,0.510056833318533,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,180
-Tiered,83,10,95.90361445783132,5.816746987951807,17.97364263888669,0.6763735039792633,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,180
-Control,75,0,105.93333333333334,8.529066666666665,23.423061410424875,0.6358688338292686,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,247
-Tiered,83,0,98.12048192771084,5.816746987951807,28.21054953057961,0.7938095115216887,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,247
-Control,101,101,30.0,0.0,0.0,,0.0,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,30
-Tiered,98,98,30.0,0.4487755102040816,0.4487755102040816,0.0,0.4487755102040816,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,30
-Control,101,84,57.32673267326733,0.1979207920792079,0.1979207920792079,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,60
-Tiered,98,75,56.775510204081634,0.8975510204081631,0.8975510204081631,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,60
-Control,101,58,77.89108910891089,0.3958415841584158,0.3958415841584158,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,90
-Tiered,98,50,75.89795918367346,1.346326530612245,1.346326530612245,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,90
-Control,101,11,103.12871287128714,0.7916831683168316,1.045261055671927,0.2425976611097288,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,180
-Tiered,98,6,98.05102040816327,2.468265306122449,2.7410099493148112,0.09950516351118766,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,180
-Control,101,0,105.39603960396039,0.7916831683168316,1.474392865042089,0.46304462868230734,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,246
-Tiered,98,0,99.86734693877551,2.69265306122449,3.709916865563571,0.27420123986647593,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,3. Medium,Tiered,246
+treatment,contacts,contacts_fully_observed,avg_observed_days,cnrc_observed,cnrc_projected,share_projected,cnrc_actual,path_grouping,cohort,first_contact_channel,path,src_risk_tier,lead_treatment,selection,day
+Control,46,46,30.0,2.3865217391304347,2.3865217391304347,0.0,2.3865217391304347,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,30
+Tiered,44,44,30.0,3.5395454545454546,3.5395454545454546,0.0,3.5395454545454546,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,30
+Control,46,42,58.73913043478261,4.99,5.036327772381878,0.009198720670232863,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,60
+Tiered,44,41,58.88636363636363,7.215227272727273,7.247427726675427,0.004443018290425149,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,60
+Control,46,35,84.28260869565217,7.810434782608696,8.234512083642805,0.05149999134453931,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,90
+Tiered,44,31,83.20454545454545,10.210227272727273,10.913270517261976,0.06442094910253249,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,90
+Control,46,12,130.82608695652175,12.800434782608697,17.1759214242518,0.2547453806737302,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,180
+Tiered,44,13,128.8409090909091,16.06409090909091,22.858386692151473,0.2972342656795379,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,180
+Control,46,0,137.17391304347825,13.234347826086957,23.781362778510207,0.4434991825596285,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,247
+Tiered,44,0,136.63636363636363,17.153181818181817,31.69034509019233,0.45872530673418066,,original,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,247
+Control,66,66,30.0,0.1968181818181818,0.1968181818181818,0.0,0.1968181818181818,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,30
+Midpoint,57,57,30.0,0.0,0.0,,0.0,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,30
+Control,66,47,54.65151515151515,0.3936363636363636,0.557784414446701,0.29428583258850183,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,60
+Midpoint,57,49,56.92982456140351,0.0,0.38705996265301884,1.0,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,60
+Control,66,39,73.77272727272727,0.3936363636363636,0.7741613905148729,0.49153190993603124,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,90
+Midpoint,57,36,79.45614035087719,0.0,1.2994155889065633,1.0,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,90
+Control,66,14,106.57575757575758,0.3936363636363636,2.432573253509522,0.8381810853718561,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,180
+Midpoint,57,9,108.7719298245614,0.0,6.183743689051801,1.0,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,180
+Control,66,0,112.36363636363636,0.3936363636363636,3.9226759700002147,0.8996510630378828,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,247
+Midpoint,57,0,110.54385964912281,0.0,9.888460474444983,1.0,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,3. Medium,Midpoint,pooled lead,247
+Control,195,195,30.0,0.5175897435897436,0.5175897435897436,0.0,0.5175897435897436,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,30
+Midpoint,167,167,30.0,0.38299401197604793,0.38299401197604793,0.0,0.38299401197604793,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,30
+Control,195,158,56.764102564102565,1.188923076923077,1.2444808787358066,0.04464335512263351,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,60
+Midpoint,167,137,56.70059880239521,0.7659880239520959,0.9232621747306963,0.17034614336331422,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,60
+Control,195,117,77.2102564102564,1.7936410256410256,2.0739553893325247,0.13515930242921692,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,90
+Midpoint,167,110,78.32934131736526,1.1489820359281437,1.8063879861826935,0.36393396949223367,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,90
+Control,195,45,113.61538461538461,2.915948717948718,4.714513450159823,0.38149530194894943,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,180
+Midpoint,167,30,111.23353293413173,1.9149700598802395,6.18653599502703,0.6904616636160261,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,180
+Control,195,0,119.07179487179488,3.0594358974358977,7.231348698905675,0.5769204300853472,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,247
+Midpoint,167,0,115.06586826347305,1.9149700598802395,10.190735873850198,0.8120871658744366,,original,Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,All tiers,Midpoint,pooled lead,247
+Control,56,56,30.0,1.0348214285714286,1.0348214285714286,0.0,1.0348214285714286,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,30
+Midpoint,58,58,30.0,1.636551724137931,1.636551724137931,0.0,1.636551724137931,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,30
+Control,56,48,57.92857142857143,2.069642857142857,2.0989452318378072,0.01396052371947476,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,60
+Midpoint,58,46,56.741379310344826,2.8768965517241383,3.1445759511834095,0.0851241641527325,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,60
+Control,56,40,81.19642857142857,3.1044642857142857,3.475590131369944,0.10678067080060871,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,90
+Midpoint,58,34,77.03448275862068,3.9105172413793103,4.972189345537481,0.21352205846927708,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,90
+Control,56,14,123.17857142857143,5.852142857142858,8.270152276681925,0.29237785939646554,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,180
+Midpoint,58,18,117.70689655172414,6.597931034482759,10.489800474270092,0.371014629814314,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,180
+Control,56,0,129.57142857142858,5.995,12.048550219491416,0.5024297620221849,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,247
+Midpoint,58,0,124.36206896551724,7.011379310344828,14.441532088751943,0.5144989280046144,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,247
+Control,32,32,30.0,2.27875,2.27875,0.0,2.27875,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,30
+Midpoint,49,49,30.0,2.3653061224489798,2.3653061224489798,0.0,2.3653061224489798,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,30
+Control,32,26,57.25,4.7759375,4.7759375,0.0,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,60
+Midpoint,49,45,59.04081632653061,4.4859183673469385,4.680183655591015,0.04150804808952391,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,60
+Control,32,21,79.40625,7.0859375,7.0859375,0.0,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,90
+Midpoint,49,37,83.87755102040816,6.606530612244898,7.242916901320318,0.08786325975373455,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,90
+Control,32,8,119.625,12.860624999999999,14.811327201051247,0.13170340338661857,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,180
+Midpoint,49,15,128.3469387755102,12.25469387755102,15.270468189904083,0.1974906253592742,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,180
+Control,32,0,125.09375,13.1728125,20.217984948820803,0.34846066344666593,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,247
+Midpoint,49,0,135.69387755102042,12.499387755102042,20.550515433505858,0.39177254237025816,,original,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,2. Med-Low,Midpoint,pooled lead,247
+Control,59,59,30.0,3.3881355932203387,3.3881355932203387,0.0,3.3881355932203387,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Midpoint,64,64,30.0,4.810312499999999,4.810312499999999,0.0,4.810312499999999,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Control,59,50,57.94915254237288,9.147966101694916,9.771276197688143,0.06379003964095309,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Midpoint,64,47,55.734375,10.307812499999999,10.951204213206307,0.05875077303648735,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Control,59,36,79.20338983050847,14.907796610169491,17.200687320430298,0.13330227260961858,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Midpoint,64,28,73.109375,15.8053125,18.593343257227332,0.14994779145722548,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Control,59,10,113.91525423728814,28.460338983050846,40.42691762765808,0.2960052199582067,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Midpoint,64,8,98.40625,27.831093749999997,43.949749301905385,0.366751933923013,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Control,59,0,117.64406779661017,29.815593220338982,56.37346398471104,0.4711058871878936,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,247
+Midpoint,64,0,101.953125,30.23625,63.78291967805519,0.5259506753121725,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,247
+Control,63,63,30.0,2.813333333333333,2.813333333333333,0.0,2.813333333333333,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Midpoint,67,67,30.0,0.9846268656716418,0.9846268656716418,0.0,0.9846268656716418,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Control,63,57,58.333333333333336,6.303333333333333,6.303333333333333,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Midpoint,67,46,54.97014925373134,1.9692537313432836,1.9692537313432836,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Control,63,41,82.04761904761905,10.385714285714284,10.608072085601652,0.020961188620614135,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Midpoint,67,38,73.46268656716418,2.9538805970149253,2.9538805970149253,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Control,63,10,113.55555555555556,15.462063492063491,22.511815280645767,0.31315785513943895,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Midpoint,67,7,96.55223880597015,4.266716417910448,5.711525879145665,0.252963829947897,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Control,63,0,116.57142857142857,16.413809523809523,31.845958116930518,0.4845873544284002,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,246
+Midpoint,67,0,98.94029850746269,4.266716417910448,7.781700629572244,0.4516987197251011,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,246
+Control,75,75,30.0,1.3326666666666664,1.3326666666666664,0.0,1.3326666666666664,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Tiered,83,83,30.0,0.8309638554216867,0.8309638554216867,0.0,0.8309638554216867,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Control,75,58,56.52,2.665333333333333,3.0768664038545768,0.13375071143995443,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Tiered,83,60,55.75903614457831,2.2159036144578312,2.6981756724664754,0.17874005126129777,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Control,75,39,75.72,4.264533333333333,5.805593342093736,0.2654440154440154,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Tiered,83,41,72.74698795180723,3.600843373493976,5.584528442284249,0.3552108453366356,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Control,75,12,101.48,7.729466666666665,15.776251598773543,0.510056833318533,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Tiered,83,10,95.90361445783132,5.816746987951807,17.97364263888669,0.6763735039792633,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Control,75,0,105.93333333333334,8.529066666666665,23.423061410424875,0.6358688338292686,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,247
+Tiered,83,0,98.12048192771084,5.816746987951807,28.21054953057961,0.7938095115216887,,original,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,247
+Control,92,92,30.0,0.8691304347826087,0.8691304347826087,0.0,0.8691304347826087,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Tiered,86,86,30.0,0.26732558139534884,0.26732558139534884,0.0,0.26732558139534884,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Control,92,79,57.93478260869565,2.5856521739130436,2.671308918471119,0.03206545823502138,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Tiered,86,68,57.16279069767442,0.26732558139534884,0.26732558139534884,0.0,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Control,92,57,80.23913043478261,3.867608695652174,4.460067845512198,0.13283635370169689,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Tiered,86,52,78.51162790697674,0.5346511627906977,0.5697793600831219,0.06165228113440202,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Control,92,10,107.98913043478261,5.584130434782609,9.809875006389882,0.4307643643629241,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Tiered,86,7,101.82558139534883,0.5346511627906977,1.3601637991626685,0.6069214876033058,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Control,92,1,110.06521739130434,5.584130434782609,13.38711063817631,0.5828726163763654,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,246
+Tiered,86,0,104.24418604651163,0.5346511627906977,1.9397790544876692,0.7243752263672583,,original,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,246
+Control,44,44,30.0,0.9311363636363637,0.9311363636363637,0.0,0.9311363636363637,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Tiered,41,41,30.0,1.4380487804878048,1.4380487804878048,0.0,1.4380487804878048,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Control,44,38,56.72727272727273,1.8622727272727273,2.3813788675188152,0.21798553238483642,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Tiered,41,32,55.853658536585364,2.8273170731707316,3.439869555462966,0.1780743346268524,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Control,44,26,79.0909090909091,2.793409090909091,4.311238501971091,0.35206342919048683,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Tiered,41,24,76.60975609756098,4.606585365853658,6.063093170090703,0.2402252057451485,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Control,44,8,113.97727272727273,4.950909090909091,11.74006958547366,0.5782896298131828,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Tiered,41,8,111.58536585365853,9.94439024390244,15.290757347520914,0.34964697837450665,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Control,44,0,117.3409090909091,4.950909090909091,17.153468522279297,0.7113756273561384,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,247
+Tiered,41,0,116.53658536585365,10.31,21.25651613730329,0.5149722591696544,,v2,Three-Offer Cohort,Call center,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,247
+Control,35,35,30.0,0.37114285714285716,0.37114285714285716,0.0,0.37114285714285716,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Tiered,35,35,30.0,1.1705714285714286,1.1705714285714286,0.0,1.1705714285714286,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Control,35,32,58.57142857142857,1.1134285714285714,1.1134285714285714,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Tiered,35,30,57.51428571428571,2.341142857142857,2.3884152431011825,0.019792364872427193,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Control,35,23,81.05714285714286,1.8557142857142859,1.8557142857142859,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Tiered,35,26,80.65714285714286,2.7122857142857146,3.1141009949314813,0.12903090853500332,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Control,35,9,118.28571428571429,4.453714285714286,4.453714285714286,0.0,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Tiered,35,7,118.37142857142857,3.112,6.715899005068518,0.536621977541449,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Control,35,0,123.94285714285714,4.453714285714286,5.965597146611601,0.25343361674296927,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,246
+Tiered,35,0,123.82857142857142,3.112,9.16726562793317,0.6605312722129963,,v2,Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,246
+Control,79,79,30.0,0.6830379746835443,0.6830379746835443,0.0,0.6830379746835443,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Tiered,76,76,30.0,1.3148684210526316,1.3148684210526316,0.0,1.3148684210526316,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,30
+Control,79,70,57.54430379746835,1.530506329113924,1.8196287363395929,0.1588908778211946,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Tiered,76,62,56.61842105263158,2.603421052631579,2.9556471747700392,0.11917055768534512,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,60
+Control,79,49,79.9620253164557,2.3779746835443034,3.223348026414278,0.2622656120103748,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Tiered,76,50,78.47368421052632,3.7342105263157896,4.7050046683726405,0.20633223779406518,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,90
+Control,79,17,115.88607594936708,4.730632911392405,8.511937490643557,0.44423547322893475,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Tiered,76,15,114.71052631578948,6.797894736842105,11.341809426654677,0.40063401868962834,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,180
+Control,79,0,120.26582278481013,4.730632911392405,12.207620219897205,0.6124852488708696,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,247
+Tiered,76,0,119.89473684210526,6.995131578947368,15.70620297046822,0.5546261822733318,,v2,Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,4. Med-High,Tiered,lead in both channels,247
+Control,46,46,30.0,2.3865217391304347,2.3865217391304347,0.0,2.3865217391304347,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,30
+Tiered,44,44,30.0,3.5395454545454546,3.5395454545454546,0.0,3.5395454545454546,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,30
+Control,46,42,58.73913043478261,4.99,5.036327772381878,0.009198720670232863,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,60
+Tiered,44,41,58.88636363636363,7.215227272727273,7.247427726675427,0.004443018290425149,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,60
+Control,46,35,84.28260869565217,7.810434782608696,8.234512083642805,0.05149999134453931,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,90
+Tiered,44,31,83.20454545454545,10.210227272727273,10.913270517261976,0.06442094910253249,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,90
+Control,46,12,130.82608695652175,12.800434782608697,17.1759214242518,0.2547453806737302,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,180
+Tiered,44,13,128.8409090909091,16.06409090909091,22.858386692151473,0.2972342656795379,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,180
+Control,46,0,137.17391304347825,13.234347826086957,23.781362778510207,0.4434991825596285,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,247
+Tiered,44,0,136.63636363636363,17.153181818181817,31.69034509019233,0.45872530673418066,,v2,Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,4. Med-High,Tiered,pooled lead,247
+Control,56,56,30.0,1.0348214285714286,1.0348214285714286,0.0,1.0348214285714286,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,30
+Midpoint,58,58,30.0,1.636551724137931,1.636551724137931,0.0,1.636551724137931,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,30
+Control,56,48,57.92857142857143,2.069642857142857,2.0989452318378072,0.01396052371947476,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,60
+Midpoint,58,46,56.741379310344826,2.8768965517241383,3.1445759511834095,0.0851241641527325,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,60
+Control,56,40,81.19642857142857,3.1044642857142857,3.475590131369944,0.10678067080060871,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,90
+Midpoint,58,34,77.03448275862068,3.9105172413793103,4.972189345537481,0.21352205846927708,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,90
+Control,56,14,123.17857142857143,5.852142857142858,8.270152276681925,0.29237785939646554,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,180
+Midpoint,58,18,117.70689655172414,6.597931034482759,10.489800474270092,0.371014629814314,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,180
+Control,56,0,129.57142857142858,5.995,12.048550219491416,0.5024297620221849,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,247
+Midpoint,58,0,124.36206896551724,7.011379310344828,14.441532088751943,0.5144989280046144,,v2,Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,3. Medium,Midpoint,pooled lead,247
+Control,59,59,30.0,3.3881355932203387,3.3881355932203387,0.0,3.3881355932203387,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Midpoint,64,64,30.0,4.810312499999999,4.810312499999999,0.0,4.810312499999999,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Control,59,50,57.94915254237288,9.147966101694916,9.771276197688143,0.06379003964095309,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Midpoint,64,47,55.734375,10.307812499999999,10.951204213206307,0.05875077303648735,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Control,59,36,79.20338983050847,14.907796610169491,17.200687320430298,0.13330227260961858,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Midpoint,64,28,73.109375,15.8053125,18.593343257227332,0.14994779145722548,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Control,59,10,113.91525423728814,28.460338983050846,40.42691762765808,0.2960052199582067,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Midpoint,64,8,98.40625,27.831093749999997,43.949749301905385,0.366751933923013,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Control,59,0,117.64406779661017,29.815593220338982,56.37346398471104,0.4711058871878936,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,247
+Midpoint,64,0,101.953125,30.23625,63.78291967805519,0.5259506753121725,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,247
+Control,63,63,30.0,2.813333333333333,2.813333333333333,0.0,2.813333333333333,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Midpoint,67,67,30.0,0.9846268656716418,0.9846268656716418,0.0,0.9846268656716418,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,30
+Control,63,57,58.333333333333336,6.303333333333333,6.303333333333333,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Midpoint,67,46,54.97014925373134,1.9692537313432836,1.9692537313432836,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,60
+Control,63,41,82.04761904761905,10.385714285714284,10.608072085601652,0.020961188620614135,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Midpoint,67,38,73.46268656716418,2.9538805970149253,2.9538805970149253,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,90
+Control,63,10,113.55555555555556,15.462063492063491,22.511815280645767,0.31315785513943895,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Midpoint,67,7,96.55223880597015,4.266716417910448,5.711525879145665,0.252963829947897,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,180
+Control,63,0,116.57142857142857,16.413809523809523,31.845958116930518,0.4845873544284002,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,246
+Midpoint,67,0,98.94029850746269,4.266716417910448,7.781700629572244,0.4516987197251011,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,1. Low,Midpoint,readout lead,246
+Control,75,75,30.0,1.3326666666666664,1.3326666666666664,0.0,1.3326666666666664,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Tiered,83,83,30.0,0.8309638554216867,0.8309638554216867,0.0,0.8309638554216867,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Control,75,58,56.52,2.665333333333333,3.0768664038545768,0.13375071143995443,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Tiered,83,60,55.75903614457831,2.2159036144578312,2.6981756724664754,0.17874005126129777,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Control,75,39,75.72,4.264533333333333,5.805593342093736,0.2654440154440154,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Tiered,83,41,72.74698795180723,3.600843373493976,5.584528442284249,0.3552108453366356,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Control,75,12,101.48,7.729466666666665,15.776251598773543,0.510056833318533,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Tiered,83,10,95.90361445783132,5.816746987951807,17.97364263888669,0.6763735039792633,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Control,75,0,105.93333333333334,8.529066666666665,23.423061410424875,0.6358688338292686,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,247
+Tiered,83,0,98.12048192771084,5.816746987951807,28.21054953057961,0.7938095115216887,,v2,Three-Offer Cohort,Call center,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,247
+Control,92,92,30.0,0.8691304347826087,0.8691304347826087,0.0,0.8691304347826087,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Tiered,86,86,30.0,0.26732558139534884,0.26732558139534884,0.0,0.26732558139534884,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,30
+Control,92,79,57.93478260869565,2.5856521739130436,2.671308918471119,0.03206545823502138,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Tiered,86,68,57.16279069767442,0.26732558139534884,0.26732558139534884,0.0,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,60
+Control,92,57,80.23913043478261,3.867608695652174,4.460067845512198,0.13283635370169689,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Tiered,86,52,78.51162790697674,0.5346511627906977,0.5697793600831219,0.06165228113440202,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,90
+Control,92,10,107.98913043478261,5.584130434782609,9.809875006389882,0.4307643643629241,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Tiered,86,7,101.82558139534883,0.5346511627906977,1.3601637991626685,0.6069214876033058,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,180
+Control,92,1,110.06521739130434,5.584130434782609,13.38711063817631,0.5828726163763654,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,246
+Tiered,86,0,104.24418604651163,0.5346511627906977,1.9397790544876692,0.7243752263672583,,v2,Three-Offer Cohort,Online,$17–$19.99 → $24.99,2. Med-Low,Tiered,readout lead,246

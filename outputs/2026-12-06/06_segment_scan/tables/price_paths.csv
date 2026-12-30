@@ -1,4 +1,4 @@
-cohort,first_contact_channel,path,Control,Midpoint,Tiered,smallest_arm,path_grouping
+cohort,first_contact_channel,path,Control,Midpoint,Tiered,smallest_treatment,path_grouping
 Three-Offer Cohort,Call center,$10–$14.99 → $14.99,4,5,1,1,original
 Three-Offer Cohort,Call center,$10–$14.99 → $16.99,97,81,87,81,original
 Three-Offer Cohort,Call center,$10–$14.99 → $19.99,147,150,151,147,original
@@ -8,6 +8,15 @@ Three-Offer Cohort,Call center,$17–$19.99 → $24.99,279,269,312,269,original
 Three-Offer Cohort,Call center,$5–$9.99 → $14.99,162,170,156,156,original
 Three-Offer Cohort,Call center,$5–$9.99 → $19.99,434,536,473,434,original
 Three-Offer Cohort,Call center,≤$4.99 → $9.99,273,289,307,273,original
+Three-Offer Cohort,Call center + online,$10–$14.99 → $14.99,9,8,9,8,original
+Three-Offer Cohort,Call center + online,$10–$14.99 → $16.99,195,167,164,164,original
+Three-Offer Cohort,Call center + online,$10–$14.99 → $19.99,272,286,298,272,original
+Three-Offer Cohort,Call center + online,$10–$14.99 → $24.99,140,152,126,126,original
+Three-Offer Cohort,Call center + online,$15–$16.99 → $24.99,1,1,0,0,original
+Three-Offer Cohort,Call center + online,$17–$19.99 → $24.99,582,583,582,582,original
+Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,271,294,265,265,original
+Three-Offer Cohort,Call center + online,$5–$9.99 → $19.99,750,795,763,750,original
+Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,551,554,548,548,original
 Three-Offer Cohort,Online,$10–$14.99 → $14.99,5,3,8,3,original
 Three-Offer Cohort,Online,$10–$14.99 → $16.99,98,86,77,77,original
 Three-Offer Cohort,Online,$10–$14.99 → $19.99,125,136,147,125,original
@@ -25,6 +34,14 @@ Two-Offer Cohort,Call center,$17–$19.99 → $24.99,130,154,0,130,original
 Two-Offer Cohort,Call center,$5–$9.99 → $14.99,413,437,0,413,original
 Two-Offer Cohort,Call center,$5–$9.99 → $19.99,343,308,0,308,original
 Two-Offer Cohort,Call center,≤$4.99 → $9.99,187,221,0,187,original
+Two-Offer Cohort,Call center + online,$10–$14.99 → $14.99,14,16,0,14,original
+Two-Offer Cohort,Call center + online,$10–$14.99 → $16.99,405,380,0,380,original
+Two-Offer Cohort,Call center + online,$10–$14.99 → $19.99,465,430,0,430,original
+Two-Offer Cohort,Call center + online,$10–$14.99 → $24.99,92,101,0,92,original
+Two-Offer Cohort,Call center + online,$17–$19.99 → $24.99,316,321,0,316,original
+Two-Offer Cohort,Call center + online,$5–$9.99 → $14.99,948,908,0,908,original
+Two-Offer Cohort,Call center + online,$5–$9.99 → $19.99,558,510,0,510,original
+Two-Offer Cohort,Call center + online,≤$4.99 → $9.99,450,431,0,431,original
 Two-Offer Cohort,Online,$10–$14.99 → $14.99,7,9,0,7,original
 Two-Offer Cohort,Online,$10–$14.99 → $16.99,196,186,0,186,original
 Two-Offer Cohort,Online,$10–$14.99 → $19.99,239,214,0,214,original
@@ -39,6 +56,12 @@ Three-Offer Cohort,Call center,$17–$19.99 → $24.99,279,269,312,269,v2
 Three-Offer Cohort,Call center,$5–$9.99 → $14.99,162,170,156,156,v2
 Three-Offer Cohort,Call center,$5–$9.99 → $19.99,434,536,473,434,v2
 Three-Offer Cohort,Call center,≤$4.99 → $9.99,273,289,307,273,v2
+Three-Offer Cohort,Call center + online,$10–$16.99 → $24.99,141,153,126,126,v2
+Three-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,476,461,471,461,v2
+Three-Offer Cohort,Call center + online,$17–$19.99 → $24.99,582,583,582,582,v2
+Three-Offer Cohort,Call center + online,$5–$9.99 → $14.99,271,294,265,265,v2
+Three-Offer Cohort,Call center + online,$5–$9.99 → $19.99,750,795,763,750,v2
+Three-Offer Cohort,Call center + online,≤$4.99 → $9.99,551,554,548,548,v2
 Three-Offer Cohort,Online,$10–$16.99 → $24.99,85,82,72,72,v2
 Three-Offer Cohort,Online,$10–$16.99 → up to $19.99,228,225,232,225,v2
 Three-Offer Cohort,Online,$17–$19.99 → $24.99,303,314,270,270,v2
@@ -51,6 +74,12 @@ Two-Offer Cohort,Call center,$17–$19.99 → $24.99,130,154,0,130,v2
 Two-Offer Cohort,Call center,$5–$9.99 → $14.99,413,437,0,413,v2
 Two-Offer Cohort,Call center,$5–$9.99 → $19.99,343,308,0,308,v2
 Two-Offer Cohort,Call center,≤$4.99 → $9.99,187,221,0,187,v2
+Two-Offer Cohort,Call center + online,$10–$16.99 → $24.99,92,101,0,92,v2
+Two-Offer Cohort,Call center + online,$10–$16.99 → up to $19.99,884,826,0,826,v2
+Two-Offer Cohort,Call center + online,$17–$19.99 → $24.99,316,321,0,316,v2
+Two-Offer Cohort,Call center + online,$5–$9.99 → $14.99,948,908,0,908,v2
+Two-Offer Cohort,Call center + online,$5–$9.99 → $19.99,558,510,0,510,v2
+Two-Offer Cohort,Call center + online,≤$4.99 → $9.99,450,431,0,431,v2
 Two-Offer Cohort,Online,$10–$16.99 → $24.99,46,51,0,46,v2
 Two-Offer Cohort,Online,$10–$16.99 → up to $19.99,442,409,0,409,v2
 Two-Offer Cohort,Online,$17–$19.99 → $24.99,186,167,0,167,v2

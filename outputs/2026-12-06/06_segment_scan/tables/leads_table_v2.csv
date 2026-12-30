@@ -1,7 +1,11 @@
-Cohort · channel,Price path,pChurn tier,Arm,Contacts (arm / Control),Projected CNRC (arm vs Control),% of Control,Lead per contact,95% interval of the lead,q-value,Share projected (arm / Control),Projection check
-Three-Offer · Call center,$10–$16.99 → up to $19.99,Medium,Midpoint,67 / 69,$12.18 vs $7.91,154%,+$4.26,−$4.10 to +$12.63,0.37,55% / 49%,pooled check only
-Three-Offer · Call center,$10–$16.99 → up to $19.99,Med-High,Tiered,41 / 44,$15.29 vs $11.74,130%,+$3.55,−$8.91 to +$16.01,0.64,35% / 58%,pooled check only
-Three-Offer · Call center,$17–$19.99 → $24.99,Low,Midpoint,64 / 59,$43.95 vs $40.43,109%,+$3.52,−$16.46 to +$23.50,0.77,37% / 30%,pooled check only
-Three-Offer · Online,$10–$16.99 → up to $19.99,Med-High,Tiered,35 / 35,$6.72 vs $4.45,151%,+$2.26,−$7.30 to +$11.82,0.70,54% / 0%,pooled check only
-Three-Offer · Call center,$17–$19.99 → $24.99,Med-Low,Tiered,83 / 75,$17.97 vs $15.78,114%,+$2.20,−$9.68 to +$14.07,0.77,68% / 51%,pooled check only
-Three-Offer · Online,$17–$19.99 → $24.99,Medium,Tiered,98 / 101,$2.74 vs $1.05,262%,+$1.70,−$2.60 to +$6.00,0.50,10% / 24%,pooled check only
+Cohort · channel,Treatment,Price path,pChurn tier,Contacts (treatment / Control),Contacts at day 180 (treatment / Control),Projected CNRC (treatment vs Control),% of Control,Lead per contact,95% interval of the lead,q-value,Share projected (treatment / Control),Projection check
+Three-Offer · Call center,Midpoint,$10–$16.99 → up to $19.99,Medium,67 / 69,12 / 16,$12.18 vs $7.91,154%,+$4.26,−$4.10 to +$12.63,0.37,55% / 49%,pooled check only
+Three-Offer · Call center,Midpoint,$17–$19.99 → $24.99,Low,64 / 59,8 / 10,$43.95 vs $40.43,109%,+$3.52,−$16.46 to +$23.50,0.77,37% / 30%,pooled check only
+Three-Offer · Call center,Tiered,$10–$16.99 → up to $19.99,Med-High,41 / 44,8 / 8,$15.29 vs $11.74,130%,+$3.55,−$8.91 to +$16.01,0.64,35% / 58%,pooled check only
+Three-Offer · Call center,Tiered,$17–$19.99 → $24.99,Med-Low,83 / 75,10 / 12,$17.97 vs $15.78,114%,+$2.20,−$9.68 to +$14.07,0.77,68% / 51%,pooled check only
+Three-Offer · Call center + online,Midpoint,$5–$9.99 → $14.99,Med-Low,49 / 32,15 / 8,$15.27 vs $14.81,103%,+$0.46,−$11.33 to +$12.25,0.95,20% / 13%,pooled check only
+Three-Offer · Call center + online,Midpoint,$5–$9.99 → $14.99,Medium,58 / 56,18 / 14,$10.49 vs $8.27,127%,+$2.22,−$5.93 to +$10.37,0.64,37% / 29%,pooled check only
+Three-Offer · Call center + online,Tiered,$10–$16.99 → up to $19.99,Med-High,76 / 79,15 / 17,$11.34 vs $8.51,133%,+$2.83,−$5.29 to +$10.95,0.54,40% / 44%,pooled check only
+Three-Offer · Call center + online,Tiered,≤$4.99 → $9.99,Med-High,44 / 46,13 / 12,$22.86 vs $17.18,133%,+$5.68,−$0.74 to +$12.10,0.11,30% / 25%,pooled check only
+Three-Offer · Online,Tiered,$10–$16.99 → up to $19.99,Med-High,35 / 35,7 / 9,$6.72 vs $4.45,151%,+$2.26,−$7.30 to +$11.82,0.70,54% / 0%,pooled check only
+Three-Offer · Online,Tiered,$17–$19.99 → $24.99,Medium,98 / 101,6 / 11,$2.74 vs $1.05,262%,+$1.70,−$2.60 to +$6.00,0.50,10% / 24%,pooled check only

@@ -1,8 +1,8 @@
 # pChurn-Assisted Stop & Save Project Knowledge Base
 
-Last reviewed against the repository implementation: 2026-12-24.
+Last reviewed against the repository implementation: 2026-12-28.
 
-This document records the agreed reporting definitions and the current implementation. Section 3 describes the analysis workflow (extracts → notebooks → outputs), Section 4 specifies the post-contact readout definitions, and Section 6 records the December 18, 2026 readout. Use executable SQL and notebook cells to determine how each saved output was produced.
+This document records the agreed reporting definitions and the current implementation. Section 3 describes the analysis workflow (extracts → notebooks → outputs), Section 4 specifies the post-contact readout definitions, Section 6 records the December 18, 2026 readout, and Section 8 describes the segment scan and its pivot workbook. Use executable SQL and notebook cells to determine how each saved output was produced.
 
 ## 1. Experiment overview
 
@@ -155,6 +155,7 @@ Story and gallery shares divide the distinct IDs observed with each type by the 
    The script always dry-runs first and stops if any query would scan more than 1 TB. It reads staging by default (`--environment production` reads production) and writes `data/extracts/<cutoff>/<name>.parquet` plus `manifest.json` (rows, bytes scanned, pull time, query fingerprint). `data/` is not committed. The December 6, 2026 pull scanned about 15 GB, almost all in `voluntary_stops`.
 3. Set `CUTOFF` at the top of each notebook and run all cells. Notebooks read only the parquet files; none query BigQuery.
 4. Each notebook writes tables and charts to `outputs/<cutoff>/<notebook>/{tables,charts}/` (committed). `deliverables/readout_map.md` maps readout slides to notebook sections and output files.
+5. After `06_segment_scan`, rebuild the pivot workbook: `uv run python src/workbooks/build_segment_pivots.py --cutoff YYYY-MM-DD` (Section 8).
 
 ### Analysis extracts (`src/sql/`)
 
@@ -185,6 +186,7 @@ Pipeline draft queries that no notebook runs (`contact_propensity_prior_price_re
 | `03_pchurn_tiers_and_price_paths` | Results by pChurn tier and price path, low-risk caller profile, projected 180-day CNRC by tier with backtests, same-customer tier trends | 9–16, 27–29, 31, 33, 34 |
 | `04_contact_timing` | How first-contact timing relative to email and pricing is associated with the Saved proxy and CNRC (Section 5) | 8 (supporting check) |
 | `05_contact_propensity` | Whether pre-email signals rank contact likelihood in start-price group `5. <=19.99` (Section 5) | — |
+| `06_segment_scan` | Beyond the readout's two price paths, which segments (cohort × channel × price path × pChurn tier) show Midpoint or Tiered ahead of Control, by how much, and how strongly the lead can be called a win (Section 8) | Extends 13–16 |
 | `exploratory/EDA_complete_v3` | Behavioral patterns across No Action, Regular Users and Gamer branches (Section 5) | — |
 
 Each notebook ends with a findings cell generated from its tables, so the stated numbers follow the data when the cutoff changes.
@@ -194,6 +196,7 @@ Each notebook ends with a findings cell generated from its tables, so the stated
 - Tables in which each day H is a different group of contacts end in `_landmark_groups` and carry an `eligible_group` column naming who is in each row. Do not chart them as a trend.
 - Same-customer trends (`*same_customers*`) follow one fixed group across days and are the only over-time charts.
 - Projected values always come with the share of revenue that is projected and a backtest table.
+- Labels with a dollar sign must escape `$` in matplotlib text (`\$`), or text between two `$` is drawn as math.
 
 ## 4. Post-contact reporting specification
 
@@ -267,7 +270,7 @@ Feature enrichment is prioritized by expected incremental contact signal relativ
 
 ### Legacy: `examine_result.ipynb` and the price-point workbooks
 
-`examine_result.ipynb` runs `src/sql/price_point_detail_data.sql` (staging P3, legacy batch-age flag, No Action and contacted, Regular Users and Gamers pooled) and computes overall and segment scorecards with `src/examine_result_helpers.py`. Together with `src/workbooks/` and `src/refresh_price_point_raw_data.py` (whose source query is no longer in `src/sql/`), it forms the workbook chain kept for its value in scanning every price-path combination. It is not on the readout definitions; see Section 8.
+`examine_result.ipynb` runs `src/sql/price_point_detail_data.sql` (staging P3, legacy batch-age flag, No Action and contacted, Regular Users and Gamers pooled) and computes overall and segment scorecards with `src/examine_result_helpers.py`. Together with `price point analysis*.xlsx` in `src/workbooks/` and `src/refresh_price_point_raw_data.py` (whose source query is no longer in `src/sql/`), it forms the old workbook chain. It is not on the readout definitions. Its scanning role is taken over by `06_segment_scan` and `segment_scan_pivots.xlsx` (Section 8); the old chain is kept for reference only.
 
 ## 6. December 18, 2026 readout
 
@@ -290,6 +293,9 @@ Final 180-day readout to Digital Pricing (`deliverables/2026-12-18_Stop Save Tes
 - Gamer status is observed after assignment and its mix differs by arm (Control: repeat callers, mostly saved; alternatives: restarters, stopped). Excluding Gamers from Regular Users probably understates Control's lead.
 - Channel, contact timing and Gamer status are customer-chosen; comparisons across them are associations within randomized arms.
 - pChurn tier and price-path cells are small (often 30–120 contacts per arm); later trend points are mostly projected, and day 247 is projected for everyone.
+- The segment scan (Section 8) found no segment where Midpoint or Tiered reliably beats Control. The tier leads on slides 13–16 (and the follow-up "% of Control" slide) are among the few leads the scan found, and none clears the bar for a win. Present them as leads to recheck, not results.
+- Slide 15's Low-tier Midpoint lead ($43.95 vs $40.43) comes from the few non-$19.99 starting prices in start-price group `5. <=19.99` (about 10 contacts). On $19.99 → $24.99 alone, Midpoint trails Control ($39.96 vs $42.59).
+- "% of Control" views (the alternative's CNRC ÷ Control's CNRC for the same contacts at the same day, Control = 100%) rise over time when the alternative earns more per month after day 30; the alternative is ahead in total only above 100%. The ratio is undefined where Control's CNRC is $0.
 
 ### Deck errata (rounding)
 
@@ -300,7 +306,7 @@ The deck rounded three sizes the wrong way: step-down ladder $70K–$90K a year 
 1. What changed in the call center for contacts from August 2026 on (offer handling, stop dating, payment completeness)?
 2. Do the P2 filters (`paid_target = 1`, `conflict_tag`) exclude records unevenly by cohort × arm? Arm-imbalanced exclusions would bias arm comparisons.
 3. How many contacts move from Regular User to Gamer by contact month and arm, and with what stop/save mix?
-4. Are voluntary stops future-dated (effective at period end)? A stop requested inside a window but dated after it counts as retained.
+4. *Answered (December 6 extract).* Voluntary stops are future-dated. Among qualifying Regular-User contacts, every stop's request date (`perm_stop_sys_date`) is the contact day (±1), and 97% of effective dates (`perm_stop_date`, used for `stop_day`) fall later: median 20 days, at most 61, and 28% on the pricing effective date. So a customer who cancels at contact counts as retained until the effective date. At day 30, 583 contacts (4.0%) had requested a stop that took effect after day 30: Control 3.3%, Midpoint 4.3%, Tiered 4.7% of contacts. Day-30 save rates are therefore overstated by about 3–5 points, slightly more for the alternatives. Day 90 and day 180 are barely affected, because the gap never exceeds 61 days. Whether day-30 metrics should use the request date is still open.
 5. Does standardization change arm rankings for Regular Users, as it did for offer-seekers?
 
 ## 7. Working rules for future analysis
@@ -316,7 +322,111 @@ The deck rounded three sizes the wrong way: step-down ladder $70K–$90K a year 
 - When quoting a number, name the output table it comes from; do not mix sources in one table without saying so.
 - Do not interpret Gamer, channel, or contact-timing comparisons causally.
 - If experiment assignment mechanics, offer definitions, or randomization details are needed, obtain the external design artifact rather than inferring them from treatment labels.
+- When scanning many segments, call a lead a win only if its 95% interval on the gap to Control is above $0 and its q-value is below 0.10; otherwise present it as a lead to recheck. Compare a segment only with 30+ contacts in each arm.
+- Call Control, Midpoint and Tiered **treatments** (not "arms") in new tables, charts, column names and workbooks (e.g. `treatment_contacts`, "Contacts (treatment / Control)"). Notebooks 01–05 and earlier sections of this document still say "arm" in places; it means the same thing.
+- A large "% of Control" on a tiny base (e.g. $2.74 vs $1.05) overstates a lead; always show the dollar amounts next to it.
 
-## 8. Planned work
+## 8. Segment scan and pivot workbook
 
-- **Segment-scan workbook.** Replace the Looker-replica workbook feed with a pivot-ready table built from the extracts: one row per combination of cohort, arm, pChurn tier, start price group, exact start → step-up price, first contact channel, contact timing and Regular/Gamer, holding only counts and sums (eligible contacts, stops, retained and revenue at days 30, 90 and 180, and projected day-180 revenue) so any pivot computes rates and CNRC exactly. Pair it with a ranked list of combinations by gap to Control with sample sizes and intervals, so a pattern found by scanning is treated as a lead to confirm (as the $17–$19.99 → $24.99 path was confirmed with the projection and backtest).
+### Question
+
+Beyond the two price paths in the readout (slides 13–16), do other segments show Midpoint or Tiered ahead of Control, how big is each lead, and how strongly can it be called a win?
+
+### `06_segment_scan` (notebook)
+
+- **Population.** Regular Users with a qualifying first contact and at least 30 days of follow-up. Segment = cohort × first contact channel × price path × pChurn tier, plus an "All tiers" level.
+- **Channels.** Call center and online by first contact ("both channels" contacts are all Gamers), plus the two pooled as "Call center + online". Operations can run only one offer experience for both channels (Joseph), so a lead that exists in only one channel is not usable on its own. A lead in both channels is a candidate for a recheck or follow-up test; leads confined to one channel are evidence to take back to the operations team. Pooled projections keep each contact's own channel curve. Single-channel and pooled comparisons get separate q-values.
+- **Two price groupings.** Each is scanned on its own (`path_grouping` column).
+  - *original*: P2 `start_price_group` → exact step-up price, e.g. "$17–$19.99 → $24.99".
+  - *v2*: start prices ≤$4.99, $5–$9.99, $10–$16.99 (groups 3 and 4 merged), $17–$19.99. Step-ups are exact, except that within $10–$16.99 every step-up up to $19.99 is one group, "$10–$16.99 → up to $19.99" (the group on slide 16). That gives six paths: ≤$4.99 → $9.99; $5–$9.99 → $14.99; $5–$9.99 → $19.99; $10–$16.99 → up to $19.99; $10–$16.99 → $24.99; $17–$19.99 → $24.99.
+- **Measure.** Projected day-180 CNRC (Section 4), with the retention curve built separately for each cohort × channel. Each segment reports the share projected and the actual day-180 CNRC for contacts that reached day 180.
+- **Projection check.** Day-90 → day-180 backtest per segment where 20+ contacts per treatment reached day 180, otherwise pooled across paths (cohort × channel × tier × treatment). Status: *checked*, *pooled check only*, or *directional* (a backtest misses by more than 15%, or mature contacts have no revenue). Pooled backtests at the December 6 cutoff were within 5% for every cohort × channel × treatment.
+- **Comparison with Control.** For each alternative treatment vs Control in a segment, the notebook computes:
+  - the gap per contact, with a Welch 95% interval on contact-level projected revenue (projection uncertainty not included);
+  - a p-value;
+  - a Benjamini–Hochberg q-value across the tested comparisons within the grouping.
+
+  A comparison is tested only with 30+ contacts in each treatment.
+- **How to read the interval and q-value.** Both measure whether a lead could be luck from small samples.
+  - The interval is the range of true gaps consistent with the data. If it includes $0, the treatment could be ahead, level or behind.
+  - The q-value is the expected share of false wins if this lead and every lead with a smaller q were called wins. It is needed because scanning about 100 segments at p < 0.05 produces about 5 false wins by chance.
+  - Neither covers projection error (see the backtest status).
+  - "Not reliable" means the data cannot tell yet; it does not mean there is no difference.
+- **Outputs** (`outputs/<cutoff>/06_segment_scan/`):
+  - Tables:
+    - `price_paths.csv`
+    - `segment_results.csv`
+    - `backtest_pooled_by_tier.csv` and `backtest_by_segment.csv`
+    - `segment_vs_control.csv`: every comparison, with gap, interval, p, q, backtest status and share projected
+    - `where_alternatives_win.csv`: tested leads (`channel_view`: single channel or pooled)
+    - `leads_by_channel.csv` and `leads_by_channel_<grouping>.png`: for every cohort × path × tier × treatment that leads in any view, the alternative as % of Control in the call center, online and pooled (q where it leads; contacts where a treatment has fewer than 30, untested), and whether it leads in both channels
+    - `leads_table_<grouping>.csv/.png`: slide-ready
+    - `top_lead_trends.csv`
+    - `segment_cube.csv`: feeds the workbook
+  - Charts:
+    - `heatmap_<cohort>_offer[_v2].png`: alternative as % of Control by path × tier, one column each for call center, online and pooled. White below 100%; green from 100% to 200%+; grey where a treatment has fewer than 30 contacts; "Control $0" where Control earns nothing.
+    - `top_lead_trends[_v2].png`: the same customers at day 30, 60, 90, 180 and the longest follow-up, for every lead. Legends show the share projected and titles show q and the projection check. Through day 180 the trend uses the segment table's curve, so day 180 matches the leads table.
+
+### Findings at the December 6, 2026 cutoff
+
+| | Original grouping | v2 grouping |
+| --- | --- | --- |
+| Single-channel comparisons tested | 106 | 103 |
+| Alternative ahead of Control | 5 | 6 |
+| Pooled (call center + online) comparisons tested | 78 | 68 |
+| Alternative ahead of Control | 7 | 4 |
+| Interval above $0 / q < 0.10 (any view) | 0 / 0 | 0 / 0 |
+
+Single-channel leads (all Three-Offer; every interval includes $0):
+
+| Segment | Treatment | n (treatment / Control) | Projected CNRC | % of Control | q | Grouping |
+| --- | --- | --- | --- | --- | --- | --- |
+| Call center · $10–$14.99 → $16.99 · all tiers | Midpoint | 81 / 97 | $12.75 vs $7.70 | 166% | 0.22 (directional) | original |
+| Call center · $17–$19.99 → $24.99 · Low | Midpoint | 64 / 59 | $43.95 vs $40.43 | 109% | 0.77 | both |
+| Call center · $10–$14.99 → $19.99 · Medium | Midpoint | 37 / 39 | $12.52 vs $9.10 | 138% | 0.65 | original |
+| Call center · $17–$19.99 → $24.99 · Med-Low | Tiered | 83 / 75 | $17.97 vs $15.78 | 114% | 0.77 | both |
+| Online · $17–$19.99 → $24.99 · Medium | Tiered | 98 / 101 | $2.74 vs $1.05 | 262% | 0.50 | both |
+| Call center · $10–$16.99 → up to $19.99 · Medium | Midpoint | 67 / 69 | $12.18 vs $7.91 | 154% | 0.37 | v2 |
+| Call center · $10–$16.99 → up to $19.99 · Med-High | Tiered | 41 / 44 | $15.29 vs $11.74 | 130% | 0.64 | v2 |
+| Online · $10–$16.99 → up to $19.99 · Med-High | Tiered | 35 / 35 | $6.72 vs $4.45 | 151% | 0.70 | v2 |
+
+- About as many leads as chance alone would produce, and none is reliable.
+- **Both channels.** Only one lead holds in the call center and online: v2 $10–$16.99 → up to $19.99 · Med-High · Tiered (call center 130%, q 0.64; online 151%, q 0.70; pooled 133%, q 0.54; n 41/44 and 35/35). It is the only candidate for a recheck or follow-up test. Every other single-channel lead is behind Control in the other channel (e.g. slide 15's Low Midpoint and Med-Low Tiered leads are 25% and 14% of Control online, 78% and 76% pooled), which supports going back to the operations team.
+- **Pooled-only leads** come from cells too small to test per channel. The nearest to the bar is ≤$4.99 → $9.99 · Med-High · Tiered: pooled 133% (q 0.11, interval −$0.74 to +$12.10); call center 183% (n 20/23) and online 102% (n 24/23), both untested. Others are flat or point opposite ways by channel.
+- In $10–$14.99 → $16.99 · Med-High, Control earns $0 in both channels (42 contacts pooled), so % of Control is undefined there; online, every treatment on that path earns about $0. Checked against the stop records: all 42 Control contacts and 37 of 38 Midpoint contacts cancelled on the day of contact (stops effective a median 17–19 days later), so none paid; Tiered's pooled "lead" there is one customer ($104.93). The whole path has a high stop rate (Control 92% vs 56% across Three-Offer Control); its most common stop code is 9DE, while 9CA is most common for Control overall.
+- Two-Offer Midpoint is behind Control in every tested segment, and online Midpoint is never ahead.
+- The v2 grouping reproduces slide 16's day-180 numbers (e.g. Med-Low Midpoint $21.67 vs Control $22.92, 95%, n 68/62). That segment is behind Control, so it is not a lead.
+
+Suggested story order: the question and scan coverage → heat maps (leads are rare) → leads table (size and strength) → trend lines for the leads → takeaway (no segment beats Control reliably; recheck as more contacts reach day 180). Keep the pivot workbook as backup for drill-down.
+
+### `segment_scan_pivots.xlsx` (workbook)
+
+Built by `src/workbooks/build_segment_pivots.py` from `segment_cube.csv`. Written to `outputs/<cutoff>/06_segment_scan/segment_scan_pivots.xlsx` and rebuilt from scratch on each run, so edits made in Excel are lost when it is rebuilt.
+
+- **Data sheet `segment cube`** (Excel table `segment_cube`). The script adds three things to the notebook's cube:
+  - a row for every treatment of the cohort in each segment (zeros where a treatment has no contacts there);
+  - `ctrl_projection_contacts` and `ctrl_projection_revenue_day_180`, Control's values for the same segment repeated on every treatment's row;
+  - the v2 columns `start_price_group_v2`, `step_up_group_v2` and `path_v2`.
+- **Sheets.**
+  - `By treatment`
+  - `Path by treatment`
+  - `Path x tier by treatment`
+  - `Price x tier by treatment`: start-price group and step-up on rows, treatment (Tiered, Midpoint, Control) × tier on columns, Two-Offer hidden.
+  - `Path v2 by treatment`
+  - `Path v2 x tier by treatment`
+
+  Each sheet holds two pivots side by side over the same rows and columns. On the left: Contacts at day 180 and Save rate, day 180. On the right: Projected contacts, Projected CNRC (day 180), Projected CNRC as % of Control, and Share projected. The pivots' filters are not linked; each opens filtered to Regular Users. Paths are sorted by start price, then step-up.
+- **Measures.** Ratios are pivot calculated fields over summed columns, so they are correct at any grouping.
+  - Save rate = retained ÷ contacts at day 180.
+  - Projected CNRC = projected revenue ÷ projected contacts (Regular Users with 30+ days, standardized revenue). Its denominator is usually much larger than Contacts at day 180, which is why Projected contacts is shown next to it.
+  - Share projected = 1 − observed ÷ projected.
+  - % of Control = (projected revenue ÷ projected contacts) ÷ (ctrl projected revenue ÷ ctrl projected contacts). It shows #DIV/0! where Control's Projected CNRC is $0 or the treatment has no projected contacts. The other ratios show 0 where their denominator is 0.
+  - Excel's "Show Values As → % Of" is not used. With a calculated field and a $0 base, it returned the raw value (e.g. 946%) in treatment-total cells instead of an error.
+- **Color scale.** On % of Control: white below 100%, green from 100% to 200%+. It is a pivot-scoped conditional format (`pivot="1"` on the sheet rule plus `conditionalFormats` in the pivot definition). A plain sheet-range rule was wiped when Excel rebuilt the pivots on open.
+- **How the file is built.** The pivots are written directly as pivot XML (cache definition with records, `refreshOnLoad="1"`, calculated fields, page fields, item hiding and sorting), because openpyxl cannot create pivots. Excel recomputes the layout on open; LibreOffice drops calculated fields, so check those in Excel. The script needs only pandas and openpyxl.
+- **Pivot totals that pool the treatments** (the grand total column or row) have no meaningful % of Control.
+
+### Possible next steps
+
+- Recheck the leads at each new cutoff as more contacts reach day 180 (rerun `src.extract`, notebook 06, then the workbook script).
+- If a lead holds, confirm it with a targeted test rather than the scan.

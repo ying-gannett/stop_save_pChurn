@@ -42,6 +42,14 @@ prepare-data skill ──> staging tables ──> src/extract.py ──> data/ex
 3. **Analyze**: set `CUTOFF` at the top of each notebook and run all cells. Tables and charts are written to
    `outputs/<cutoff>/<notebook>/`.
 
+4. **Pivot workbook** (after `06_segment_scan`):
+
+   ```bash
+   uv run python src/workbooks/build_segment_pivots.py --cutoff YYYY-MM-DD
+   ```
+
+   Writes `outputs/<cutoff>/06_segment_scan/segment_scan_pivots.xlsx`.
+
 ## Project structure
 
 ```text
@@ -63,8 +71,9 @@ stop_save_pChurn/
 │   │   ├── 03_pchurn_tiers_and_price_paths.ipynb
 │   │   ├── 04_contact_timing.ipynb
 │   │   ├── 05_contact_propensity.ipynb
+│   │   ├── 06_segment_scan.ipynb
 │   │   └── exploratory/EDA_complete_v3.ipynb
-│   └── workbooks/                  # Price-point Excel workbooks (legacy feed; rebuild planned)
+│   └── workbooks/                  # build_segment_pivots.py (segment-scan pivot workbook); legacy price-point workbooks
 ├── data/extracts/<cutoff>/         # Parquet extracts (not committed)
 ├── outputs/<cutoff>/<notebook>/    # Notebook tables and charts
 ├── deliverables/                   # Readout deck and readout_map.md (slide -> notebook -> output)
@@ -81,6 +90,7 @@ stop_save_pChurn/
 | `03_pchurn_tiers_and_price_paths` | Results by pChurn tier and price path, projected 180-day CNRC with backtests, same-customer tier trends |
 | `04_contact_timing` | How first-contact timing relative to email and pricing relates to saves and CNRC |
 | `05_contact_propensity` | Whether pre-email signals rank who will contact after the increase |
+| `06_segment_scan` | Which segments (channel × price path × pChurn tier) show Midpoint or Tiered ahead of Control, how big the lead is and whether it can be called a win; feeds the pivot workbook |
 | `exploratory/EDA_complete_v3` | Behavioral patterns across No Action, Regular Users and Gamers |
 
 ## Tests

@@ -1,0 +1,20 @@
+path_grouping,cohort,path,src_risk_tier,treatment,Call center % of Control,Online % of Control,Call center + online % of Control,lead_call_center,lead_online,lead_pooled,lead_in_both_channels
+original,Three-Offer Cohort,$10–$14.99 → $16.99,All tiers,Midpoint,166% · q 0.22,0%,131% · q 0.52,True,False,True,False
+original,Three-Offer Cohort,$10–$14.99 → $19.99,3. Medium,Midpoint,138% · q 0.65,"0% (n 27/34, not tested)",61%,True,False,False,False
+original,Three-Offer Cohort,$17–$19.99 → $24.99,1. Low,Midpoint,109% · q 0.77,25%,78%,True,False,False,False
+original,Three-Offer Cohort,$17–$19.99 → $24.99,2. Med-Low,Tiered,114% · q 0.77,14%,76%,True,False,False,False
+original,Three-Offer Cohort,$10–$14.99 → $16.99,3. Medium,Midpoint,"220% (n 29/29, not tested)","n/a (Control $0) (n 28/37, not tested)",254% · q 0.24,False,False,True,False
+original,Three-Offer Cohort,$10–$14.99 → $16.99,4. Med-High,Midpoint,"n/a (Control $0) (n 15/23, not tested)","n/a (Control $0) (n 23/19, not tested)",n/a (Control $0) · q 0.38,False,False,True,False
+original,Three-Offer Cohort,$10–$14.99 → $16.99,4. Med-High,Tiered,"n/a (Control $0) (n 19/23, not tested)","n/a (Control $0) (n 18/19, not tested)",n/a (Control $0) · q 0.11,False,False,True,False
+original,Three-Offer Cohort,$5–$9.99 → $14.99,2. Med-Low,Midpoint,"106% (n 27/18, not tested)","98% (n 22/14, not tested)",103% · q 0.95,False,False,True,False
+original,Three-Offer Cohort,$5–$9.99 → $14.99,3. Medium,Midpoint,"69% (n 26/27, not tested)","556% (n 32/29, not tested)",127% · q 0.63,False,False,True,False
+original,Three-Offer Cohort,≤$4.99 → $9.99,4. Med-High,Tiered,"183% (n 20/23, not tested)","102% (n 24/23, not tested)",133% · q 0.12,False,False,True,False
+original,Three-Offer Cohort,$17–$19.99 → $24.99,3. Medium,Tiered,43%,262% · q 0.51,58%,False,True,False,False
+v2,Three-Offer Cohort,$10–$16.99 → up to $19.99,3. Medium,Midpoint,154% · q 0.37,0%,88%,True,False,False,False
+v2,Three-Offer Cohort,$10–$16.99 → up to $19.99,4. Med-High,Tiered,130% · q 0.64,151% · q 0.70,133% · q 0.54,True,True,True,True
+v2,Three-Offer Cohort,$17–$19.99 → $24.99,1. Low,Midpoint,109% · q 0.77,25%,78%,True,False,False,False
+v2,Three-Offer Cohort,$17–$19.99 → $24.99,2. Med-Low,Tiered,114% · q 0.77,14%,76%,True,False,False,False
+v2,Three-Offer Cohort,$5–$9.99 → $14.99,2. Med-Low,Midpoint,"106% (n 27/18, not tested)","98% (n 22/14, not tested)",103% · q 0.95,False,False,True,False
+v2,Three-Offer Cohort,$5–$9.99 → $14.99,3. Medium,Midpoint,"69% (n 26/27, not tested)","556% (n 32/29, not tested)",127% · q 0.64,False,False,True,False
+v2,Three-Offer Cohort,≤$4.99 → $9.99,4. Med-High,Tiered,"183% (n 20/23, not tested)","102% (n 24/23, not tested)",133% · q 0.11,False,False,True,False
+v2,Three-Offer Cohort,$17–$19.99 → $24.99,3. Medium,Tiered,43%,262% · q 0.50,58%,False,True,False,False

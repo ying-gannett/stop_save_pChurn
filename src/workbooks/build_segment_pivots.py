@@ -47,12 +47,12 @@ CALCULATED = [
     ("calc_save_rate_180", "IFERROR('retained_day_180'/'contacts_day_180',0)"),
     ("calc_projected_cnrc_180", "IFERROR('projection_revenue_day_180'/'projection_contacts',0)"),
     ("calc_share_projected", "IFERROR(1-'projection_observed_revenue'/'projection_revenue_day_180',0)"),
-    # No IFERROR: shows #DIV/0! where the arm has no projected contacts or Control's Projected CNRC is $0.
+    # No IFERROR: shows #DIV/0! where the treatment has no projected contacts or Control's Projected CNRC is $0.
     ("calc_pct_of_control", "('projection_revenue_day_180'/'projection_contacts')/"
                             "('ctrl_projection_revenue_day_180'/'ctrl_projection_contacts')"),
 ]
 
-# Measures copied from Control onto every arm's row of the same segment, so "% of Control" is a calculated field
+# Measures copied from Control onto every treatment's row of the same segment, so "% of Control" is a calculated field
 # that sums Control over exactly the segments in each pivot cell (Excel's "Show Values As: % Of" mishandles
 # totals when Control is $0).
 CONTROL_MEASURES = ["projection_contacts", "projection_revenue_day_180"]
@@ -75,24 +75,24 @@ SCALE_ROWS = 3000  # pivot rows covered by the color scale
 
 # Optional keys: "descending" (fields sorted Z→A), "hide" (field → items hidden from the pivot)
 PIVOTS = [
-    {"sheet": "By arm", "name": "ByArm",
+    {"sheet": "By treatment", "name": "ByTreatment",
      "pages": [("user_group", "Regular User"), ("first_contact_channel", None)],
      "rows": ["cohort", "treatment"], "cols": []},
-    {"sheet": "Path by arm", "name": "PathByArm",
+    {"sheet": "Path by treatment", "name": "PathByTreatment",
      "pages": [("user_group", "Regular User"), ("src_risk_tier", None)],
      "rows": ["cohort", "first_contact_channel", "path"], "cols": ["treatment"]},
-    {"sheet": "Path x tier by arm", "name": "PathTierByArm",
+    {"sheet": "Path x tier by treatment", "name": "PathTierByTreatment",
      "pages": [("user_group", "Regular User")],
      "rows": ["cohort", "first_contact_channel", "path", "src_risk_tier"], "cols": ["treatment"]},
-    {"sheet": "Price x tier by arm", "name": "PriceTierByArm",
+    {"sheet": "Price x tier by treatment", "name": "PriceTierByTreatment",
      "pages": [("user_group", "Regular User")],
      "rows": ["cohort", "first_contact_channel", "start_price_group", "step_up_price"],
      "cols": ["treatment", "src_risk_tier"],
      "descending": ["treatment"], "hide": {"cohort": ["Two-Offer Cohort"]}},
-    {"sheet": "Path v2 by arm", "name": "PathV2ByArm",
+    {"sheet": "Path v2 by treatment", "name": "PathV2ByTreatment",
      "pages": [("user_group", "Regular User"), ("src_risk_tier", None)],
      "rows": ["cohort", "first_contact_channel", "path_v2"], "cols": ["treatment"]},
-    {"sheet": "Path v2 x tier by arm", "name": "PathV2TierByArm",
+    {"sheet": "Path v2 x tier by treatment", "name": "PathV2TierByTreatment",
      "pages": [("user_group", "Regular User")],
      "rows": ["cohort", "first_contact_channel", "path_v2", "src_risk_tier"], "cols": ["treatment"]},
 ]
@@ -112,10 +112,10 @@ ABOUT = [
     ("Segment scan pivots", None),
     ("Source", "outputs/{cutoff}/06_segment_scan/tables/segment_cube.csv (notebook 06_segment_scan), "
                "data through {cutoff}. The cube is on the 'segment cube' sheet as the table segment_cube."),
-    ("Rows", "One row per cohort × arm × pChurn tier × start price × step-up price × first contact channel × "
-             "contact period × user group, with counts and revenue sums only. Each segment has a row for every arm "
-             "of its cohort (zeros where an arm has no contacts there), and ctrl_projection_contacts and "
-             "ctrl_projection_revenue_day_180 repeat Control's values for that segment on every arm's row."),
+    ("Rows", "One row per cohort × treatment × pChurn tier × start price × step-up price × first contact channel × "
+             "contact period × user group, with counts and revenue sums only. Each segment has a row for every treatment "
+             "of its cohort (zeros where a treatment has no contacts there), and ctrl_projection_contacts and "
+             "ctrl_projection_revenue_day_180 repeat Control's values for that segment on every treatment's row."),
     ("Price path", "path = start-price group → step-up price, e.g. '$17–$19.99 → $24.99'."),
     ("Price path v2", "path_v2 (sheets 'Path v2 …'): start prices grouped as ≤$4.99, $5–$9.99, $10–$16.99 and "
                       "$17–$19.99 (start_price_group_v2). Step-ups keep their exact price (step_up_group_v2), except "
@@ -129,10 +129,10 @@ ABOUT = [
     ("Projected CNRC, day 180", "projection_revenue_day_180 / projection_contacts: day-180 revenue per contact for "
                                 "all Regular Users followed at least 30 days, using standardized revenue "
                                 "(observed through the cutoff plus the retention-curve projection for the rest)."),
-    ("Projected CNRC, % of Control", "The arm's Projected CNRC ÷ Control's Projected CNRC over the same segments "
+    ("Projected CNRC, % of Control", "The treatment's Projected CNRC ÷ Control's Projected CNRC over the same segments "
                                      "(Control = 100%), from the ctrl_ columns. #DIV/0! where Control's Projected "
-                                     "CNRC is $0 or the arm has no projected contacts. Ignore it on total rows and "
-                                     "columns that pool the arms. Cells are "
+                                     "CNRC is $0 or the treatment has no projected contacts. Ignore it on total rows and "
+                                     "columns that pool the treatments. Cells are "
                                      "white below 100% and shade green from 100% to 200% (darkest at 200% and above). "
                                      "The shading is a pivot conditional format, so it follows the value when the pivot "
                                      "is rearranged."),
@@ -144,7 +144,7 @@ ABOUT = [
                     "Save rate where Contacts at day 180 is 0)."),
     ("Groups", "Day-180 measures cover only contacts followed 180 days; Projected CNRC covers everyone followed 30+ "
                "days, so the two describe different groups of contacts."),
-    ("Small cells", "Most path × tier × arm cells have fewer than 30 contacts. Check segment_vs_control.csv for the "
+    ("Small cells", "Most path × tier × treatment cells have fewer than 30 contacts. Check segment_vs_control.csv for the "
                     "interval, q-value and backtest status of each comparison before relying on a cell."),
     ("Other measures", "Days 30 and 90, stops and raw-payment revenue are in the cube; add calculated fields the same "
                        "way, e.g. revenue_day_90 / contacts_day_90."),
@@ -189,12 +189,12 @@ def item_order(cube: pd.DataFrame, field: str) -> list:
 
 
 def add_control_columns(cube: pd.DataFrame) -> pd.DataFrame:
-    """Give every segment a row for each arm of its cohort and copy Control's measures onto each of them."""
+    """Give every segment a row for each treatment of its cohort and copy Control's measures onto each of them."""
     measures = [c for c in cube.columns if c not in TEXT_FIELDS]
     keys = [c for c in cube.columns if c not in measures and c != "treatment"] + ["start_price", "step_up_price"]
     measures = [c for c in measures if c not in keys]
-    arms = cube[["cohort", "treatment"]].drop_duplicates()
-    grid = cube[keys].drop_duplicates().merge(arms, on="cohort")
+    treatments = cube[["cohort", "treatment"]].drop_duplicates()
+    grid = cube[keys].drop_duplicates().merge(treatments, on="cohort")
     full = grid.merge(cube, on=keys + ["treatment"], how="left")
     full[measures] = full[measures].fillna(0)
     control = (cube.loc[cube["treatment"].eq("Control"), keys + CONTROL_MEASURES]

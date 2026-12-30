@@ -62,6 +62,14 @@ Notebooks: **01** `01_experiment_results`, **02** `02_opportunities`, **03** `03
 | 43 | How to read the staging outcomes | 02 · 6 | `payment_rows_last_14_days.csv` |
 | 44–47 | Test design references | — | — |
 
+## Follow-up after the readout
+
+| Topic | Notebook · section | Output (`outputs/2026-12-06/06_segment_scan/`) |
+| --- | --- | --- |
+| "% of Control" view of slides 15–16 (alternative CNRC ÷ Control CNRC, same contacts, same day) | 03 · 5 | `same_customers_share_of_control_by_tier.csv` in `03_pchurn_tiers_and_price_paths` |
+| Segment scan: every channel × price path × pChurn tier vs Control | 06 · 4–7 | `segment_vs_control.csv`, `leads_table_<grouping>.csv/.png`, `heatmap_*_offer[_v2].png`, `top_lead_trends[_v2].png` |
+| Pivot workbook for drill-down | 06 · 8 + `src/workbooks/build_segment_pivots.py` | `segment_scan_pivots.xlsx` (from `segment_cube.csv`) |
+
 ## Known differences from the deck
 
 - Rounding on the deck: ladder $70K–$90K a year (exact $68K–$88K), online save flow $55K–$65K (exact $55K–$67K),
